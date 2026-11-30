@@ -1,4 +1,4 @@
-name: Corevia Preview payout lifecycle test
+name: Corevia Preview Paystack transfer reconciliation
 
 on:
   workflow_dispatch:
@@ -14,7 +14,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  reconcile-and-test:
+  reconcile-preview-transfers:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment: Preview
@@ -29,7 +29,7 @@ jobs:
           test -n "$PREVIEW_CRON_SECRET" || { echo "::error::PREVIEW_CRON_SECRET is missing"; exit 1; }
           test -n "$VERCEL_AUTOMATION_BYPASS_SECRET" || { echo "::error::VERCEL_AUTOMATION_BYPASS_SECRET is missing from GitHub Preview environment secrets"; exit 1; }
 
-      - name: Reconcile Preview Paystack sandbox transfers
+      - name: Reconcile verified Preview Paystack sandbox transfers (no new transfers submitted)
         env:
           PREVIEW_CRON_SECRET: ${{ secrets.PREVIEW_CRON_SECRET }}
           VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
