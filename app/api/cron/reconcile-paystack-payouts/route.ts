@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import type { Prisma } from "@/app/generated/prisma/client";
 import { applyPaystackTransferOutcome } from "@/lib/paystack-transfer-settlement";
 import { isPaystackKeyCompatibleWithDeployment } from "@/lib/paystack-key-environment.mjs";
+import { buildPaystackPayoutReference } from "@/lib/paystack-payout-reference.mjs";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -47,12 +48,24 @@ export async function GET(request: Request) {
   }>;
   let processing: ReconciliationWithdrawal[];
   let paidForReverification: ReconciliationWithdrawal[];
+  let pendingRecovery: ReconciliationWithdrawal[];
   try {
-    [processing, paidForReverification] = await Promise.all([
+    [processing, pendingRecovery, paidForReverification] = await Promise.all([
       prisma.withdrawal.findMany({
         where: {
           status: "PROCESSING",
           payoutReference: { not: null },
+          createdAt: { lte: staleBefore },
+        },
+        orderBy: { createdAt: "asc" },
+        take: 25,
+        select: candidateSelect,
+      }),
+      prisma.withdrawal.findMany({
+        where: {
+          status: "PENDING",
+          payoutReference: null,
+          processorStatus: "queued",
           createdAt: { lte: staleBefore },
         },
         orderBy: { createdAt: "asc" },
@@ -86,11 +99,13 @@ export async function GET(request: Request) {
     );
   }
 
-  const candidates = [...processing, ...paidForReverification];
+  const candidates = [...processing, ...pendingRecovery, ...paidForReverification];
   const outcomes: Array<{ reference: string; outcome: string }> = [];
 
   for (const withdrawal of candidates) {
-    const reference = withdrawal.payoutReference;
+    const isPendingRecovery = withdrawal.status === "PENDING" && !withdrawal.payoutReference;
+    const reference = withdrawal.payoutReference ??
+      (isPendingRecovery ? buildPaystackPayoutReference(withdrawal.reference) : null);
     if (!reference) continue;
 
     try {
@@ -130,6 +145,26 @@ export async function GET(request: Request) {
 
       const providerStatus = String(transfer.status ?? "").toLowerCase();
       if (["pending", "otp", "processing"].includes(providerStatus)) {
+        if (isPendingRecovery) {
+          const claimed = await prisma.withdrawal.updateMany({
+            where: {
+              id: withdrawal.id,
+              status: "PENDING",
+              payoutReference: null,
+              processorStatus: "queued",
+            },
+            data: {
+              status: "PROCESSING",
+              payoutReference: reference,
+              processorStatus: providerStatus,
+              initiatedAt: new Date(),
+            },
+          });
+          if (claimed.count !== 1) {
+            outcomes.push({ reference, outcome: "pending_recovery_claim_lost" });
+            continue;
+          }
+        }
         if (withdrawal.status === "PAID") {
           await prisma.withdrawal.updateMany({
             where: { id: withdrawal.id, status: "PAID" },
@@ -156,6 +191,25 @@ export async function GET(request: Request) {
       }
 
       const result = await prisma.$transaction(async (tx) => {
+        if (isPendingRecovery) {
+          const claimed = await tx.withdrawal.updateMany({
+            where: {
+              id: withdrawal.id,
+              status: "PENDING",
+              payoutReference: null,
+              processorStatus: "queued",
+            },
+            data: {
+              status: "PROCESSING",
+              payoutReference: reference,
+              processorStatus: "verified_transfer_recovery",
+              initiatedAt: new Date(),
+            },
+          });
+          if (claimed.count !== 1) {
+            return { processed: false, outcome: "pending_recovery_claim_lost" };
+          }
+        }
         const settlement = await applyPaystackTransferOutcome(
           tx,
           {
@@ -195,6 +249,7 @@ export async function GET(request: Request) {
   return NextResponse.json({
     checked: candidates.length,
     processingChecked: processing.length,
+    pendingRecoveryChecked: pendingRecovery.length,
     paidRechecked: paidForReverification.length,
     outcomes,
   });
