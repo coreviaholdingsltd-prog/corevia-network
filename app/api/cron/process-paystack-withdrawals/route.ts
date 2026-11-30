@@ -9,6 +9,7 @@ import {
   isPaystackPreviewTestMode,
 } from "@/lib/paystack-payout-guard.mjs";
 import { isPaystackKeyCompatibleWithDeployment } from "@/lib/paystack-key-environment.mjs";
+import { buildPaystackPayoutReference } from "@/lib/paystack-payout-reference.mjs";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -301,11 +302,7 @@ export async function GET(request: Request) {
           };
         }
 
-        const payoutReference =
-          "cvp-" +
-          candidate.reference
-            .replace(/[^a-zA-Z0-9_-]/g, "")
-            .slice(-40);
+        const payoutReference = buildPaystackPayoutReference(candidate.reference);
 
         // Commit the deterministic reference before contacting Paystack.
         const claimed = await tx.withdrawal.updateMany({
