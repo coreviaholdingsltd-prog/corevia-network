@@ -50,7 +50,7 @@ export async function GET(request: Request) {
   let paidForReverification: ReconciliationWithdrawal[];
   let pendingRecovery: ReconciliationWithdrawal[];
   try {
-    [processing, paidForReverification, pendingRecovery] = await Promise.all([
+    [processing, pendingRecovery, paidForReverification] = await Promise.all([
       prisma.withdrawal.findMany({
         where: {
           status: "PROCESSING",
@@ -249,6 +249,7 @@ export async function GET(request: Request) {
   return NextResponse.json({
     checked: candidates.length,
     processingChecked: processing.length,
+    pendingRecoveryChecked: pendingRecovery.length,
     paidRechecked: paidForReverification.length,
     outcomes,
   });
