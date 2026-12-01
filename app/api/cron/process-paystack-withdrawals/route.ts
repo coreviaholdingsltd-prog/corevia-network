@@ -78,6 +78,10 @@ export async function GET(request: Request) {
   const previewTestMode =
     keyCompatible &&
     isPaystackPreviewTestMode(process.env, deploymentEnv, secretKey);
+  const dryRun =
+    deploymentEnv === "preview" &&
+    previewTestMode &&
+    new URL(request.url).searchParams.get("dryRun") === "true";
 
   const lifecycleApproved =
     isPayoutLifecycleVerified(process.env) || previewTestMode;
@@ -235,16 +239,18 @@ export async function GET(request: Request) {
           Math.abs(amount - fee - netAmount) > 0.01 ||
           !/^254[17]\d{8}$/.test(phone)
         ) {
-          await tx.withdrawal.updateMany({
-            where: {
-              id: candidate.id,
-              status: "PENDING",
-            },
-            data: {
-              processorStatus:
-                "invalid_queue_record_manual_review",
-            },
-          });
+          if (!dryRun) {
+            await tx.withdrawal.updateMany({
+              where: {
+                id: candidate.id,
+                status: "PENDING",
+              },
+              data: {
+                processorStatus:
+                  "invalid_queue_record_manual_review",
+              },
+            });
+          }
 
           return {
             skipped: "invalid_queue_record_manual_review" as const,
@@ -302,6 +308,20 @@ export async function GET(request: Request) {
           };
         }
 
+        if (dryRun) {
+          return {
+            dryRun: {
+              outcome: "dry_run_ready" as const,
+              reference: candidate.reference,
+              amountKsh: amount,
+              feeKsh: fee,
+              netAmountKsh: netAmount,
+              availableKsh: floatCheck.availableKsh,
+              requiredKsh: floatCheck.requiredKsh,
+            },
+          };
+        }
+
         const payoutReference = buildPaystackPayoutReference(candidate.reference);
 
         // Commit the deterministic reference before contacting Paystack.
@@ -346,6 +366,10 @@ export async function GET(request: Request) {
         timeout: 15000,
       },
     );
+
+    if ("dryRun" in claimResult && claimResult.dryRun) {
+      return NextResponse.json(claimResult.dryRun);
+    }
 
     if (!("claimed" in claimResult) || claimResult.claimed == null) {
       return NextResponse.json(claimResult);
