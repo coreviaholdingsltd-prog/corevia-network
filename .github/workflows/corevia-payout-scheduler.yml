@@ -30,14 +30,21 @@ jobs:
         env:
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
         run: |
-          curl --fail-with-body --silent --show-error --max-time 45 \
+          response=$(curl --fail-with-body --silent --show-error --max-time 45 \
             -H "Authorization: Bearer $CRON_SECRET" \
-            "https://network.coreviaholdingltd.com/api/cron/reconcile-paystack-payouts"
+            "https://network.coreviaholdingltd.com/api/cron/reconcile-paystack-payouts")
+          echo "$response"
+          echo "$response" | jq -e 'type == "object" and (.error == null)' >/dev/null
 
       - name: Process at most one queued member withdrawal
         env:
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
         run: |
-          curl --fail-with-body --silent --show-error --max-time 45 \
+          response=$(curl --fail-with-body --silent --show-error --max-time 45 \
             -H "Authorization: Bearer $CRON_SECRET" \
-            "https://network.coreviaholdingltd.com/api/cron/process-paystack-withdrawals"
+            "https://network.coreviaholdingltd.com/api/cron/process-paystack-withdrawals")
+          echo "$response"
+          if ! echo "$response" | jq -e 'type == "object" and (.enabled != false) and (.error == null)' >/dev/null; then
+            echo "::error::Production payout worker is disabled or returned an error; inspect safeguards before retrying."
+            exit 1
+          fi
