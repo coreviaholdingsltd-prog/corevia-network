@@ -45,3 +45,23 @@ jobs:
             exit 1
           fi
 
+
+      - name: Dry-run Preview member payout worker (no transfer submission)
+        env:
+          PREVIEW_CRON_SECRET: ${{ secrets.PREVIEW_CRON_SECRET }}
+          VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
+        run: |
+          echo "::add-mask::$VERCEL_AUTOMATION_BYPASS_SECRET"
+          status=$(curl --silent --show-error --max-time 45 -o response.json -w "%{http_code}" \
+            -H "Authorization: Bearer $PREVIEW_CRON_SECRET" \
+            -H "x-vercel-protection-bypass: $VERCEL_AUTOMATION_BYPASS_SECRET" \
+            "https://corevia-network-git-main-okerimaxwell8-2828.vercel.app/api/cron/process-paystack-withdrawals?dryRun=true")
+          cat response.json
+          if [ "$status" -lt 200 ] || [ "$status" -ge 300 ]; then
+            echo "::error::Preview payout dry-run returned HTTP $status"
+            exit 1
+          fi
+          jq -e '.skipped == "no_pending_member_withdrawals" or .outcome == "dry_run_ready"' response.json >/dev/null || {
+            echo "::error::Preview payout dry-run did not return an expected read-only result"
+            exit 1
+          }
