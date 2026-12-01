@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { evaluateCoreviaTillFloat, matchesTillTransfer } from "@/lib/corevia-till-settlement";
+import { isPaystackKeyCompatibleWithDeployment } from "@/lib/paystack-key-environment.mjs";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -39,6 +40,19 @@ export async function GET(request: Request) {
   const feeReserve = Number(process.env.COREVIA_TILL_TRANSFER_FEE_RESERVE_KSH);
   if (!secretKey || !recipientCode || !Number.isFinite(feeReserve) || feeReserve <= 0) {
     return NextResponse.json({ error: "Till recipient, Paystack key, and positive transfer-fee reserve are required." }, { status: 503 });
+  }
+
+  // Never allow a test key in Production or a live key in Preview.
+  if (!isPaystackKeyCompatibleWithDeployment(process.env.VERCEL_ENV, secretKey)) {
+    console.error("Corevia Till settlement blocked: Paystack key mode does not match this deployment environment.");
+    return NextResponse.json({ error: "Paystack key mode does not match this deployment environment." }, { status: 503 });
+  }
+
+  if (
+    process.env.COREVIA_TILL_FEE_TRANSFER_READY !== "true" ||
+    process.env.COREVIA_PAYSTACK_FLOAT_READY !== "true"
+  ) {
+    return NextResponse.json({ error: "Till settlement readiness and protected float approval are required." }, { status: 503 });
   }
 
   try {
