@@ -61,29 +61,34 @@ jobs:
                 echo "Transfer is still reconciling; waiting before checking again."
                 sleep 60
                 ;;
+              manual_review_blocks_further_till_transfers|existing_transfer_verification_unconfirmed)
+                echo "::error::Company settlement requires reconciliation or manual review. Further transfers are stopped."
+                exit 1
+                ;;
               "")
                 case "$outcome" in
                   submitted_pending_provider_confirmation|provider_response_ambiguous_reconcile_by_reference)
                     echo "Provider submission requires reconciliation before another settlement."
                     sleep 60
                     ;;
-                  settled|failed|reversed|provider_rejected_review|provider_response_mismatch_review)
-                    if [ "$outcome" = "provider_rejected_review" ] || [ "$outcome" = "provider_response_mismatch_review" ]; then
-                      echo "::error::Company settlement entered review. Further transfers are stopped."
-                      exit 1
-                    fi
+                  settled|failed|reversed)
+                    ;;
+                  provider_rejected_review|provider_response_mismatch_review)
+                    echo "::error::Company settlement entered review. Further transfers are stopped."
+                    exit 1
                     ;;
                   *)
-                    echo "Worker returned no recognized terminal result; stopping safely."
+                    echo "::error::Worker returned no recognized terminal result; stopping safely."
                     exit 1
                     ;;
                 esac
                 ;;
               *)
-                echo "Settlement deferred safely: $skipped"
-                exit 0
+                echo "::error::Company settlement deferred or blocked: $skipped. No further transfer will be attempted in this run."
+                exit 1
                 ;;
             esac
           done
 
           echo "Settlement cycle limit reached. Remaining items stay queued for reconciliation; no blind retry will be made."
+          exit 1
