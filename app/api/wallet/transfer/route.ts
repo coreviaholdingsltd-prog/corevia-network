@@ -350,6 +350,25 @@ export async function POST(request: Request) {
         ],
       });
 
+      // Queue only the company-owned fee. Member principal and recipient
+      // balances remain in their existing wallet flow.
+      const companyFeeLedger = await tx.ledgerEntry.findUnique({
+        where: { reference: `${reference}-FEE-COREVIA` },
+        select: { id: true, amount: true },
+      });
+      if (!companyFeeLedger || Number(companyFeeLedger.amount) !== fee) {
+        throw new Error("COREVIA_FEE_LEDGER_MISMATCH");
+      }
+      await tx.coreviaTillSettlement.upsert({
+        where: { ledgerEntryId: companyFeeLedger.id },
+        create: {
+          ledgerEntryId: companyFeeLedger.id,
+          amount: companyFeeLedger.amount,
+          reference: `cvt-wallet-fee-${reference}`,
+        },
+        update: {},
+      });
+
       const updatedSenderWallet = await tx.wallet.findUnique({
         where: { userId: sender.id },
         select: { balance: true },
