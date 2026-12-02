@@ -1,8 +1,0 @@
-{
-  "crons": [
-    {
-      "path": "/api/cron/settle-corevia-till",
-      "schedule": "15 2 * * *"
-    }
-  ]
-}

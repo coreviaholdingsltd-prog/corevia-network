@@ -1,0 +1,89 @@
+name: Corevia weekly company Till settlement
+
+on:
+  # 02:30 Monday in Kenya (EAT, UTC+3) = 23:30 Sunday UTC.
+  schedule:
+    - cron: "30 23 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: corevia-weekly-company-till-settlement
+  cancel-in-progress: false
+
+jobs:
+  settle-company-revenue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Verify scheduler secret is configured
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          if [ -z "$CRON_SECRET" ]; then
+            echo "::error::CRON_SECRET is not configured."
+            exit 1
+          fi
+
+      - name: Reconcile and drain eligible company settlements
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          max_cycles=30
+          for cycle in $(seq 1 "$max_cycles"); do
+            echo "Company settlement cycle $cycle/$max_cycles"
+            response=$(curl --fail-with-body --silent --show-error --max-time 60 \
+              -H "Authorization: Bearer $CRON_SECRET" \
+              "https://network.coreviaholdingltd.com/api/cron/settle-corevia-till")
+            echo "$response"
+            echo "$response" | jq -e 'type == "object" and (.error == null)' >/dev/null
+
+            enabled=$(echo "$response" | jq -r '.enabled // empty')
+            if [ "$enabled" = "false" ]; then
+              echo "Company Till settlement is intentionally disabled; no transfer attempted."
+              exit 0
+            fi
+
+            skipped=$(echo "$response" | jq -r '.skipped // empty')
+            outcome=$(echo "$response" | jq -r '.outcome // empty')
+
+            if [ "$skipped" = "no_pending_company_settlements" ]; then
+              echo "All currently eligible company settlements have been processed."
+              exit 0
+            fi
+
+            case "$skipped" in
+              existing_transfer_still_pending|existing_transfer_verification_pending|another_worker_running|settlement_claim_lost)
+                echo "Transfer is still reconciling; waiting before checking again."
+                sleep 60
+                ;;
+              "")
+                case "$outcome" in
+                  submitted_pending_provider_confirmation|provider_response_ambiguous_reconcile_by_reference)
+                    echo "Provider submission requires reconciliation before another settlement."
+                    sleep 60
+                    ;;
+                  settled|failed|reversed|provider_rejected_review|provider_response_mismatch_review)
+                    if [ "$outcome" = "provider_rejected_review" ] || [ "$outcome" = "provider_response_mismatch_review" ]; then
+                      echo "::error::Company settlement entered review. Further transfers are stopped."
+                      exit 1
+                    fi
+                    ;;
+                  *)
+                    echo "Worker returned no recognized terminal result; stopping safely."
+                    exit 1
+                    ;;
+                esac
+                ;;
+              *)
+                echo "Settlement deferred safely: $skipped"
+                exit 0
+                ;;
+            esac
+          done
+
+          echo "Settlement cycle limit reached. Remaining items stay queued for reconciliation; no blind retry will be made."
