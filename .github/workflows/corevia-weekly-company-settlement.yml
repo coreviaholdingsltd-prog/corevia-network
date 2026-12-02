@@ -42,6 +42,12 @@ jobs:
             echo "$response"
             echo "$response" | jq -e 'type == "object" and (.error == null)' >/dev/null
 
+            enabled=$(echo "$response" | jq -r '.enabled // empty')
+            if [ "$enabled" = "false" ]; then
+              echo "Company Till settlement is intentionally disabled; no transfer attempted."
+              exit 0
+            fi
+
             skipped=$(echo "$response" | jq -r '.skipped // empty')
             outcome=$(echo "$response" | jq -r '.outcome // empty')
 
