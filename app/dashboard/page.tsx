@@ -200,7 +200,7 @@ export default function Dashboard() {
     return (
       <main className="flex min-h-screen items-center justify-center bg-[#f6f4ee] p-6 text-[#172d2a]">
         <div className="w-full max-w-md rounded-3xl border border-[#172d2a]/10 bg-white p-8 shadow-xl shadow-[#172d2a]/5">
-          <p className="text-xs font-bold uppercase tracking-[.24em] text-[#d36d91]">Corevia Rise</p>
+          <p className="text-xs font-bold uppercase tracking-[.24em] text-[#967a46]">Corevia Rise</p>
           <h1 className="mt-3 text-2xl font-semibold">Member dashboard</h1>
           <p role="alert" className="mt-4 text-sm text-red-700">{error}</p>
           <div className="mt-6 flex gap-3">
@@ -220,7 +220,7 @@ export default function Dashboard() {
   return (
     <main className="min-h-screen bg-[radial-gradient(circle_at_top_left,_#eee7d9_0,_transparent_32%),radial-gradient(circle_at_bottom_right,_#e4ebe4_0,_transparent_35%),_#f6f4ee] text-[#263b36]">
       <div className="mx-auto flex min-h-screen max-w-[1600px]">
-        <aside className="hidden w-[258px] shrink-0 flex-col border-r border-[#172d2a]/10 bg-[#30264f] px-5 py-7 text-white lg:flex">
+        <aside className="hidden w-[258px] shrink-0 flex-col border-r border-[#172d2a]/10 bg-[#142f2a] px-5 py-7 text-white lg:flex">
           <Link href="/dashboard" className="flex items-center gap-3 px-2">
             <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#dfc58d]/45 bg-white/10 text-xl font-semibold text-[#d6bd82]">C</div>
             <div>
@@ -343,7 +343,7 @@ export default function Dashboard() {
                   <p className="break-all text-xs leading-6 text-[#263b36]/80 sm:text-sm">{referralLink}</p>
                 </div>
                 <div className="mt-4 flex flex-wrap items-center gap-3">
-                  <button type="button" onClick={handleCopyReferralLink} className="rounded-xl bg-[#172d2a] px-5 py-3 text-xs font-bold text-white transition hover:bg-[#5d4b8a]">{copied ? "✓ Copied" : "Copy referral link"}</button>
+                  <button type="button" onClick={handleCopyReferralLink} className="rounded-xl bg-[#172d2a] px-5 py-3 text-xs font-bold text-white transition hover:bg-[#1c4b40]">{copied ? "✓ Copied" : "Copy referral link"}</button>
                   <span className="text-xs text-[#263b36]/50">Code: <strong className="text-[#263b36]">{user.referralCode}</strong></span>
                 </div>
                 {copyMessage && <p role="status" className={`mt-3 text-xs ${copied ? "text-green-700" : "text-amber-800"}`}>{copyMessage}</p>}
@@ -391,7 +391,7 @@ export default function Dashboard() {
               </div>
             </section>
 
-            <section className="mt-7 overflow-hidden rounded-[28px] border border-white/80 bg-white/85 p-5 shadow-lg shadow-[#b96b91]/[.07] backdrop-blur sm:p-6">
+            <section className="mt-7 overflow-hidden rounded-[28px] border border-white/80 bg-white/85 p-5 shadow-lg shadow-[#c5a66b]/[.07] backdrop-blur sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <p className="text-[10px] font-extrabold uppercase tracking-[.2em] text-[#967a46]">A little inspiration</p>
@@ -483,7 +483,7 @@ export default function Dashboard() {
           </div>
         </div>
       </div>
-      <nav aria-label="Mobile navigation" className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-[#172d2a]/10 bg-[#fffefa]/95 px-1 pb-[max(env(safe-area-inset-bottom),6px)] pt-2 shadow-[0_-8px_30px_rgba(21,59,48,.08)] backdrop-blur lg:hidden">
+      <nav aria-label="Mobile navigation" className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-[#172d2a]/10 bg-[#f6f4ee]/95 px-1 pb-[max(env(safe-area-inset-bottom),6px)] pt-2 shadow-[0_-8px_30px_rgba(21,59,48,.08)] backdrop-blur lg:hidden">
         {[
           { href: "/dashboard", label: "Home", icon: "⌂" },
           { href: "/wallet", label: "Wallet", icon: "◈" },
