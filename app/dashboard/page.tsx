@@ -187,9 +187,9 @@ export default function Dashboard() {
 
   if (loading && !user) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-[#f5f3ec] p-6 text-[#153b30]">
+      <main className="flex min-h-screen items-center justify-center bg-[#fff7fb] p-6 text-[#352a55]">
         <div className="text-center">
-          <div className="mx-auto h-11 w-11 animate-spin rounded-full border-4 border-[#153b30]/15 border-t-[#c5a66a]" />
+          <div className="mx-auto h-11 w-11 animate-spin rounded-full border-4 border-[#352a55]/15 border-t-[#f0a6c4]" />
           <p className="mt-4 text-sm font-semibold tracking-wide">Preparing your Corevia experience...</p>
         </div>
       </main>
@@ -198,14 +198,14 @@ export default function Dashboard() {
 
   if (error && !user) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-[#f5f3ec] p-6 text-[#153b30]">
-        <div className="w-full max-w-md rounded-3xl border border-[#153b30]/10 bg-white p-8 shadow-xl shadow-[#153b30]/5">
-          <p className="text-xs font-bold uppercase tracking-[.24em] text-[#b08d4d]">Corevia Rise</p>
+      <main className="flex min-h-screen items-center justify-center bg-[#fff7fb] p-6 text-[#352a55]">
+        <div className="w-full max-w-md rounded-3xl border border-[#352a55]/10 bg-white p-8 shadow-xl shadow-[#352a55]/5">
+          <p className="text-xs font-bold uppercase tracking-[.24em] text-[#d36d91]">Corevia Rise</p>
           <h1 className="mt-3 text-2xl font-semibold">Member dashboard</h1>
           <p role="alert" className="mt-4 text-sm text-red-700">{error}</p>
           <div className="mt-6 flex gap-3">
-            <Link href="/login" className="rounded-xl bg-[#153b30] px-5 py-3 text-sm font-semibold text-white">Sign in</Link>
-            <button type="button" onClick={() => void loadDashboard()} className="rounded-xl border border-[#153b30]/20 px-5 py-3 text-sm font-semibold">Try again</button>
+            <Link href="/login" className="rounded-xl bg-[#352a55] px-5 py-3 text-sm font-semibold text-white">Sign in</Link>
+            <button type="button" onClick={() => void loadDashboard()} className="rounded-xl border border-[#352a55]/20 px-5 py-3 text-sm font-semibold">Try again</button>
           </div>
         </div>
       </main>
@@ -218,18 +218,18 @@ export default function Dashboard() {
   const membershipActive = user.membershipStatus.toUpperCase() === "ACTIVE";
 
   return (
-    <main className="min-h-screen bg-[#f5f3ec] text-[#183a30]">
+    <main className="min-h-screen bg-[radial-gradient(circle_at_top_left,_#ffe8f1_0,_transparent_32%),radial-gradient(circle_at_bottom_right,_#e8e2ff_0,_transparent_35%),_#fff7fb] text-[#302b4a]">
       <div className="mx-auto flex min-h-screen max-w-[1600px]">
-        <aside className="hidden w-[258px] shrink-0 flex-col border-r border-[#153b30]/10 bg-[#12372d] px-5 py-7 text-white lg:flex">
+        <aside className="hidden w-[258px] shrink-0 flex-col border-r border-[#352a55]/10 bg-[#30264f] px-5 py-7 text-white lg:flex">
           <Link href="/dashboard" className="flex items-center gap-3 px-2">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#d7bd86]/45 bg-white/10 text-xl font-semibold text-[#e2ca96]">C</div>
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#ffd0a8]/45 bg-white/10 text-xl font-semibold text-[#e2ca96]">C</div>
             <div>
               <p className="text-[15px] font-bold tracking-[.16em]">COREVIA</p>
-              <p className="mt-0.5 text-[9px] font-semibold uppercase tracking-[.28em] text-[#d7bd86]">Rise Network</p>
+              <p className="mt-0.5 text-[9px] font-semibold uppercase tracking-[.28em] text-[#ffd0a8]">Rise Network</p>
             </div>
           </Link>
           <div className="mx-2 mt-9 rounded-2xl border border-white/10 bg-white/[.06] p-4">
-            <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#d7bd86]">Member space</p>
+            <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#ffd0a8]">Member space</p>
             <p className="mt-2 text-sm font-semibold">Your growth, connected.</p>
             <p className="mt-1 text-xs leading-5 text-white/55">Learn. Connect. Grow.</p>
           </div>
@@ -239,60 +239,60 @@ export default function Dashboard() {
               const active = item.href === "/dashboard";
               return (
                 <Link key={item.href} href={item.href} aria-current={active ? "page" : undefined}
-                  className={`group flex items-center gap-3 rounded-xl px-3 py-3 text-[13px] font-medium transition ${active ? "bg-[#d2b477] text-[#17382e] shadow-lg shadow-black/10" : "text-white/70 hover:bg-white/[.08] hover:text-white"}`}>
-                  <span className={`flex h-7 w-7 items-center justify-center rounded-lg text-lg ${active ? "bg-white/25" : "bg-white/[.07] text-[#d7bd86]"}`}>{item.icon}</span>
+                  className={`group flex items-center gap-3 rounded-xl px-3 py-3 text-[13px] font-medium transition ${active ? "bg-[#ffc4a6] text-[#17382e] shadow-lg shadow-black/10" : "text-white/70 hover:bg-white/[.08] hover:text-white"}`}>
+                  <span className={`flex h-7 w-7 items-center justify-center rounded-lg text-lg ${active ? "bg-white/25" : "bg-white/[.07] text-[#ffd0a8]"}`}>{item.icon}</span>
                   {item.label}
                   {active && <span className="ml-auto h-1.5 w-1.5 rounded-full bg-[#17382e]" />}
                 </Link>
               );
             })}
           </nav>
-          <div className="mt-auto rounded-2xl border border-[#d7bd86]/20 bg-[#0d2b23] p-4">
-            <p className="text-xs font-semibold text-[#e0c58e]">Building Trust Through Excellence.</p>
+          <div className="mt-auto rounded-2xl border border-[#ffd0a8]/20 bg-[#251d40] p-4">
+            <p className="text-xs font-semibold text-[#ffe1bd]">Building Trust Through Excellence.</p>
             <p className="mt-2 text-[10px] leading-4 text-white/45">A platform by COREVIA HOLDINGS LTD</p>
           </div>
         </aside>
 
         <div className="min-w-0 flex-1">
-          <header className="sticky top-0 z-20 flex items-center justify-between border-b border-[#153b30]/10 bg-[#f5f3ec]/95 px-4 py-4 backdrop-blur-md sm:px-7 lg:px-10">
+          <header className="sticky top-0 z-20 flex items-center justify-between border-b border-[#352a55]/10 bg-[#fff7fb]/95 px-4 py-4 backdrop-blur-md sm:px-7 lg:px-10">
             <div className="flex items-center gap-3">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#153b30] text-sm font-bold text-[#d8bd85] lg:hidden">C</div>
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#352a55] text-sm font-bold text-[#d8bd85] lg:hidden">C</div>
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#a1844e]">Corevia Rise</p>
-                <p className="text-sm font-semibold text-[#183a30]">Member workspace</p>
+                <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#bd6d91]">Corevia Rise</p>
+                <p className="text-sm font-semibold text-[#302b4a]">Member workspace</p>
               </div>
             </div>
             <div className="flex items-center gap-2 sm:gap-4">
               <button type="button" onClick={() => void loadDashboard()} disabled={loading}
-                className="rounded-xl border border-[#153b30]/15 bg-white px-3 py-2 text-xs font-semibold text-[#183a30] transition hover:border-[#b99a58] disabled:opacity-50 sm:px-4 sm:text-sm">
+                className="rounded-xl border border-[#352a55]/15 bg-white px-3 py-2 text-xs font-semibold text-[#302b4a] transition hover:border-[#db8ba8] disabled:opacity-50 sm:px-4 sm:text-sm">
                 {loading ? "Refreshing..." : "↻ Refresh"}
               </button>
-              <div className="flex h-9 w-9 items-center justify-center rounded-full border border-[#c5a66a]/60 bg-[#e9e1cf] text-xs font-bold text-[#153b30]">{initials}</div>
-              <button type="button" onClick={handleSignOut} className="hidden text-xs font-semibold text-[#7b5148] hover:text-red-800 sm:block">Sign out</button>
+              <div className="flex h-9 w-9 items-center justify-center rounded-full border border-[#f0a6c4]/60 bg-[#f6dff0] text-xs font-bold text-[#352a55]">{initials}</div>
+              <button type="button" onClick={handleSignOut} className="hidden text-xs font-semibold text-[#b85b78] hover:text-red-800 sm:block">Sign out</button>
             </div>
           </header>
 
           <div className="px-4 py-6 sm:px-7 sm:py-8 lg:px-10 lg:py-10">
-            <section className="relative overflow-hidden rounded-[28px] bg-[#153b30] px-6 py-8 text-white shadow-xl shadow-[#153b30]/10 sm:px-9 sm:py-10">
-              <div className="pointer-events-none absolute -right-12 -top-24 h-72 w-72 rounded-full border border-[#d7bd86]/20" />
-              <div className="pointer-events-none absolute -right-1 -top-12 h-52 w-52 rounded-full border border-[#d7bd86]/15" />
+            <section className="relative overflow-hidden rounded-[32px] bg-gradient-to-br from-[#49366f] via-[#76558f] to-[#df829f] px-6 py-8 text-white shadow-2xl shadow-[#76558f]/20 sm:px-9 sm:py-10">
+              <div className="pointer-events-none absolute -right-12 -top-24 h-72 w-72 rounded-full border-[28px] border-white/10" />
+              <div className="pointer-events-none absolute -right-1 -top-12 h-52 w-52 rounded-full border-[18px] border-[#ffe0c7]/20" />
               <div className="relative z-10 max-w-2xl">
-                <div className="inline-flex items-center gap-2 rounded-full border border-[#d7bd86]/30 bg-white/[.07] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[.18em] text-[#e3cb98]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#d7bd86]" /> Your member dashboard
+                <div className="inline-flex items-center gap-2 rounded-full border border-[#ffd0a8]/30 bg-white/[.07] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[.18em] text-[#ffe1bd]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#ffd0a8]" /> Your member dashboard
                 </div>
                 <h1 className="mt-5 text-3xl font-semibold tracking-tight sm:text-4xl">Welcome back, {firstName}.</h1>
                 <p className="mt-3 max-w-xl text-sm leading-6 text-white/70 sm:text-[15px]">
                   Your Corevia journey starts here. Manage your membership, grow your network and discover new opportunities.
                 </p>
                 <div className="mt-7 flex flex-wrap items-center gap-3">
-                  <Link href="/wallet" className="rounded-xl bg-[#d4b77d] px-5 py-3 text-sm font-bold text-[#17382e] shadow-lg shadow-black/10 transition hover:bg-[#e2c995]">Open my wallet <span aria-hidden="true">→</span></Link>
+                  <Link href="/wallet" className="rounded-xl bg-[#ffd1a8] px-5 py-3 text-sm font-bold text-[#17382e] shadow-lg shadow-black/10 transition hover:bg-[#ffe0c7]">Open my wallet <span aria-hidden="true">→</span></Link>
                   <Link href="/opportunities" className="rounded-xl border border-white/20 bg-white/[.07] px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/[.13]">Explore opportunities</Link>
                 </div>
               </div>
               <div className="relative z-10 mt-8 flex flex-wrap gap-3 border-t border-white/10 pt-5 sm:absolute sm:bottom-8 sm:right-8 sm:mt-0 sm:border-0 sm:pt-0">
                 <div className="rounded-xl border border-white/10 bg-white/[.07] px-4 py-3">
                   <p className="text-[9px] font-bold uppercase tracking-[.18em] text-white/45">Membership</p>
-                  <p className="mt-1 text-sm font-semibold text-[#e3cb98]">{user.membershipStatus}</p>
+                  <p className="mt-1 text-sm font-semibold text-[#ffe1bd]">{user.membershipStatus}</p>
                 </div>
                 <div className="rounded-xl border border-white/10 bg-white/[.07] px-4 py-3">
                   <p className="text-[9px] font-bold uppercase tracking-[.18em] text-white/45">Referral code</p>
@@ -304,10 +304,10 @@ export default function Dashboard() {
             <section className="mt-8">
               <div className="mb-4 flex items-end justify-between gap-3">
                 <div>
-                  <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#a1844e]">At a glance</p>
+                  <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#bd6d91]">At a glance</p>
                   <h2 className="mt-1 text-xl font-semibold tracking-tight">Your network overview</h2>
                 </div>
-                <span className="text-[11px] text-[#183a30]/45">Live account information</span>
+                <span className="text-[11px] text-[#302b4a]/45">Live account information</span>
               </div>
               {referralError && <div role="alert" className="mb-4 rounded-xl border border-red-200 bg-white p-4 text-sm text-red-700">{referralError}</div>}
               <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
@@ -317,59 +317,59 @@ export default function Dashboard() {
                   { label: "Pending members", value: referrals ? String(referrals.pending) : "—", note: "Awaiting activation", icon: "◷" },
                   { label: "Recorded rewards", value: referrals ? money(totalRewards) : "—", note: "Rewards recorded to date", icon: "◇" },
                 ].map((stat) => (
-                  <article key={stat.label} className="rounded-2xl border border-[#153b30]/[.08] bg-white p-4 shadow-sm shadow-[#153b30]/[.03] sm:p-5">
+                  <article key={stat.label} className="rounded-2xl border border-[#352a55]/[.08] bg-white p-4 shadow-sm shadow-[#352a55]/[.03] sm:p-5">
                     <div className="flex items-center justify-between">
-                      <p className="text-[11px] font-semibold text-[#183a30]/60 sm:text-xs">{stat.label}</p>
-                      <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#f1ecdf] text-base text-[#a1844e]">{stat.icon}</span>
+                      <p className="text-[11px] font-semibold text-[#302b4a]/60 sm:text-xs">{stat.label}</p>
+                      <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#f3e8ff] text-base text-[#bd6d91]">{stat.icon}</span>
                     </div>
-                    <p className="mt-4 break-words text-2xl font-semibold tracking-tight text-[#153b30] sm:text-[27px]">{stat.value}</p>
-                    <p className="mt-1 text-[10px] text-[#183a30]/45 sm:text-[11px]">{stat.note}</p>
+                    <p className="mt-4 break-words text-2xl font-semibold tracking-tight text-[#352a55] sm:text-[27px]">{stat.value}</p>
+                    <p className="mt-1 text-[10px] text-[#302b4a]/45 sm:text-[11px]">{stat.note}</p>
                   </article>
                 ))}
               </div>
             </section>
 
             <section className="mt-8 grid gap-5 xl:grid-cols-[1.35fr_.85fr]">
-              <article className="rounded-2xl border border-[#153b30]/[.08] bg-white p-5 shadow-sm sm:p-6">
+              <article className="rounded-2xl border border-[#352a55]/[.08] bg-white p-5 shadow-sm sm:p-6">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
-                    <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#a1844e]">Grow your network</p>
+                    <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#bd6d91]">Grow your network</p>
                     <h2 className="mt-1 text-lg font-semibold">Your personal referral link</h2>
-                    <p className="mt-1 text-xs leading-5 text-[#183a30]/55">Invite people to join Corevia Rise using your unique link.</p>
+                    <p className="mt-1 text-xs leading-5 text-[#302b4a]/55">Invite people to join Corevia Rise using your unique link.</p>
                   </div>
-                  <span className="rounded-full bg-[#f1ecdf] px-3 py-1 text-[10px] font-bold text-[#8d713f]">PERSONAL LINK</span>
+                  <span className="rounded-full bg-[#f3e8ff] px-3 py-1 text-[10px] font-bold text-[#9664b7]">PERSONAL LINK</span>
                 </div>
-                <div className="mt-5 rounded-xl border border-dashed border-[#b99a58]/50 bg-[#faf8f2] p-4">
-                  <p className="break-all text-xs leading-6 text-[#183a30]/80 sm:text-sm">{referralLink}</p>
+                <div className="mt-5 rounded-xl border border-dashed border-[#db8ba8]/50 bg-[#fff0f4] p-4">
+                  <p className="break-all text-xs leading-6 text-[#302b4a]/80 sm:text-sm">{referralLink}</p>
                 </div>
                 <div className="mt-4 flex flex-wrap items-center gap-3">
-                  <button type="button" onClick={handleCopyReferralLink} className="rounded-xl bg-[#153b30] px-5 py-3 text-xs font-bold text-white transition hover:bg-[#205444]">{copied ? "✓ Copied" : "Copy referral link"}</button>
-                  <span className="text-xs text-[#183a30]/50">Code: <strong className="text-[#183a30]">{user.referralCode}</strong></span>
+                  <button type="button" onClick={handleCopyReferralLink} className="rounded-xl bg-[#352a55] px-5 py-3 text-xs font-bold text-white transition hover:bg-[#5d4b8a]">{copied ? "✓ Copied" : "Copy referral link"}</button>
+                  <span className="text-xs text-[#302b4a]/50">Code: <strong className="text-[#302b4a]">{user.referralCode}</strong></span>
                 </div>
                 {copyMessage && <p role="status" className={`mt-3 text-xs ${copied ? "text-green-700" : "text-amber-800"}`}>{copyMessage}</p>}
               </article>
 
-              <article className="flex flex-col justify-between rounded-2xl border border-[#d3bd8c]/35 bg-[#eee7d8] p-5 sm:p-6">
+              <article className="flex flex-col justify-between rounded-2xl border border-[#f0c4dd]/35 bg-[#e9f7f1] p-5 sm:p-6">
                 <div>
-                  <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#8d713f]">Account standing</p>
-                  <h2 className="mt-2 text-lg font-semibold text-[#153b30]">Membership status</h2>
-                  <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-[#153b30]/10 bg-white/75 px-3 py-2 text-xs font-bold text-[#153b30]">
+                  <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#9664b7]">Account standing</p>
+                  <h2 className="mt-2 text-lg font-semibold text-[#352a55]">Membership status</h2>
+                  <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-[#352a55]/10 bg-white/75 px-3 py-2 text-xs font-bold text-[#352a55]">
                     <span className={`h-2 w-2 rounded-full ${membershipActive ? "bg-emerald-600" : "bg-amber-500"}`} />
                     {user.membershipStatus}
                   </div>
-                  <p className="mt-4 text-xs leading-6 text-[#183a30]/65">
+                  <p className="mt-4 text-xs leading-6 text-[#302b4a]/65">
                     {membershipActive ? "Your membership is active. Your Corevia member services are ready to explore." : "Review your membership and wallet to see the steps required to activate your account."}
                   </p>
                 </div>
-                <Link href="/wallet" className="mt-6 inline-flex items-center justify-center rounded-xl border border-[#153b30]/15 bg-white px-4 py-3 text-xs font-bold text-[#153b30] transition hover:border-[#b99a58]">View membership and wallet →</Link>
+                <Link href="/wallet" className="mt-6 inline-flex items-center justify-center rounded-xl border border-[#352a55]/15 bg-white px-4 py-3 text-xs font-bold text-[#352a55] transition hover:border-[#db8ba8]">View membership and wallet →</Link>
               </article>
             </section>
 
             <section className="mt-8">
               <div className="mb-4">
-                <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#a1844e]">Explore Corevia</p>
+                <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#bd6d91]">Explore Corevia</p>
                 <h2 className="mt-1 text-xl font-semibold tracking-tight">Your growth opportunities</h2>
-                <p className="mt-1 text-xs text-[#183a30]/55">Learning, work and professional development in one connected space.</p>
+                <p className="mt-1 text-xs text-[#302b4a]/55">Learning, work and professional development in one connected space.</p>
               </div>
               <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
                 {[
@@ -378,51 +378,79 @@ export default function Dashboard() {
                   { href: "/missions", icon: "◎", title: "Skill Missions", desc: "Put your skills into action through guided missions.", label: "GROW" },
                   { href: "/gigs", icon: "▣", title: "Rise Gigs", desc: "Explore gigs and practical work opportunities.", label: "WORK" },
                 ].map((item) => (
-                  <Link key={item.href} href={item.href} className="group rounded-2xl border border-[#153b30]/[.08] bg-white p-5 transition hover:-translate-y-0.5 hover:border-[#c5a66a]/60 hover:shadow-lg hover:shadow-[#153b30]/[.06]">
+                  <Link key={item.href} href={item.href} className="group rounded-2xl border border-[#352a55]/[.08] bg-white p-5 transition hover:-translate-y-0.5 hover:border-[#f0a6c4]/60 hover:shadow-lg hover:shadow-[#352a55]/[.06]">
                     <div className="flex items-center justify-between">
-                      <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#f1ecdf] text-xl text-[#9a7b43]">{item.icon}</span>
-                      <span className="text-[9px] font-bold tracking-[.16em] text-[#a1844e]">{item.label}</span>
+                      <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#f3e8ff] text-xl text-[#a06bc4]">{item.icon}</span>
+                      <span className="text-[9px] font-bold tracking-[.16em] text-[#bd6d91]">{item.label}</span>
                     </div>
-                    <h3 className="mt-5 text-sm font-bold text-[#153b30]">{item.title}</h3>
-                    <p className="mt-2 min-h-[40px] text-xs leading-5 text-[#183a30]/55">{item.desc}</p>
-                    <p className="mt-4 text-xs font-bold text-[#9a7b43] transition group-hover:text-[#153b30]">Explore <span aria-hidden="true">→</span></p>
+                    <h3 className="mt-5 text-sm font-bold text-[#352a55]">{item.title}</h3>
+                    <p className="mt-2 min-h-[40px] text-xs leading-5 text-[#302b4a]/55">{item.desc}</p>
+                    <p className="mt-4 text-xs font-bold text-[#a06bc4] transition group-hover:text-[#352a55]">Explore <span aria-hidden="true">→</span></p>
                   </Link>
                 ))}
               </div>
             </section>
 
-            <section className="mt-8 rounded-2xl bg-[#153b30] p-5 text-white sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-7">
+            <section className="mt-7 overflow-hidden rounded-[28px] border border-white/80 bg-white/85 p-5 shadow-lg shadow-[#b96b91]/[.07] backdrop-blur sm:p-6">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <p className="text-[10px] font-extrabold uppercase tracking-[.2em] text-[#bd6d91]">A little inspiration</p>
+                  <h2 className="mt-1 text-xl font-bold tracking-tight text-[#302b4a]">Your next little win ✨</h2>
+                  <p className="mt-1 text-xs text-[#302b4a]/60">Choose one small step to keep your momentum growing.</p>
+                </div>
+                <span className="rounded-full bg-[#fff0f4] px-3 py-2 text-[11px] font-bold text-[#bd6d91]">GROW AT YOUR PACE 🌷</span>
+              </div>
+              <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+                {[
+                  { href: "/academy", emoji: "📚", title: "Learn something", note: "Build a skill today", tint: "bg-[#f3e8ff]" },
+                  { href: "/opportunities", emoji: "🌈", title: "Find an opportunity", note: "See what is possible", tint: "bg-[#fff0f4]" },
+                  { href: "/gigs", emoji: "💼", title: "Explore a gig", note: "Put your skills to work", tint: "bg-[#e9f7f1]" },
+                  { href: "/portfolio", emoji: "🌟", title: "Show your growth", note: "Visit your portfolio", tint: "bg-[#fff4df]" },
+                ].map((item) => (
+                  <Link key={item.href} href={item.href} className="group flex items-center gap-3 rounded-2xl border border-[#302b4a]/[.06] bg-white p-4 transition hover:-translate-y-1 hover:shadow-md">
+                    <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-2xl ${item.tint}`}>{item.emoji}</span>
+                    <span className="min-w-0">
+                      <span className="block text-sm font-bold text-[#302b4a]">{item.title}</span>
+                      <span className="mt-1 block text-[11px] text-[#302b4a]/55">{item.note}</span>
+                    </span>
+                    <span className="ml-auto text-lg text-[#bd6d91] transition group-hover:translate-x-1">→</span>
+                  </Link>
+                ))}
+              </div>
+            </section>
+
+            <section className="mt-8 rounded-2xl bg-[#352a55] p-5 text-white sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-7">
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#d7bd86]">Corevia learning</p>
+                <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#ffd0a8]">Corevia learning</p>
                 <h2 className="mt-2 text-lg font-semibold">Make your next move count.</h2>
                 <p className="mt-1 max-w-xl text-xs leading-5 text-white/60">Explore digital skills, AI, programming, business and professional learning pathways.</p>
               </div>
-              <Link href="/academy" className="mt-4 inline-flex shrink-0 items-center justify-center rounded-xl bg-[#d4b77d] px-5 py-3 text-xs font-bold text-[#17382e] transition hover:bg-[#e2c995] sm:mt-0">Explore Rise Academy →</Link>
+              <Link href="/academy" className="mt-4 inline-flex shrink-0 items-center justify-center rounded-xl bg-[#ffd1a8] px-5 py-3 text-xs font-bold text-[#17382e] transition hover:bg-[#ffe0c7] sm:mt-0">Explore Rise Academy →</Link>
             </section>
 
             <section className="mt-9">
               <div className="mb-4 flex items-end justify-between gap-3">
                 <div>
-                  <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#a1844e]">Your community</p>
+                  <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#bd6d91]">Your community</p>
                   <h2 className="mt-1 text-xl font-semibold">Referred members</h2>
-                  <p className="mt-1 text-xs text-[#183a30]/55">Registrations and rewards associated with your referral link.</p>
+                  <p className="mt-1 text-xs text-[#302b4a]/55">Registrations and rewards associated with your referral link.</p>
                 </div>
-                <span className="text-[11px] text-[#183a30]/45">{referrals?.clients.length ?? 0} records</span>
+                <span className="text-[11px] text-[#302b4a]/45">{referrals?.clients.length ?? 0} records</span>
               </div>
-              {!referrals && !referralError && <div className="rounded-2xl border border-[#153b30]/[.08] bg-white p-6 text-sm text-[#183a30]/55">Loading your referred members...</div>}
+              {!referrals && !referralError && <div className="rounded-2xl border border-[#352a55]/[.08] bg-white p-6 text-sm text-[#302b4a]/55">Loading your referred members...</div>}
               {referrals && referrals.clients.length === 0 && (
-                <div className="rounded-2xl border border-dashed border-[#153b30]/20 bg-white p-8 text-center">
-                  <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-2xl bg-[#f1ecdf] text-xl text-[#9a7b43]">◎</div>
+                <div className="rounded-2xl border border-dashed border-[#352a55]/20 bg-white p-8 text-center">
+                  <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-2xl bg-[#f3e8ff] text-xl text-[#a06bc4]">◎</div>
                   <h3 className="mt-3 text-sm font-bold">Your network starts with an invitation</h3>
-                  <p className="mx-auto mt-2 max-w-md text-xs leading-5 text-[#183a30]/55">Share your referral link. Members who register through it will appear here when their registrations are recorded.</p>
+                  <p className="mx-auto mt-2 max-w-md text-xs leading-5 text-[#302b4a]/55">Share your referral link. Members who register through it will appear here when their registrations are recorded.</p>
                 </div>
               )}
               {referrals && referrals.clients.length > 0 && (
-                <div className="overflow-hidden rounded-2xl border border-[#153b30]/[.08] bg-white shadow-sm">
-                  <div className="hidden grid-cols-[1.4fr_1fr_.8fr_.8fr] gap-4 border-b border-[#153b30]/[.08] bg-[#faf8f2] px-5 py-3 text-[10px] font-bold uppercase tracking-[.12em] text-[#183a30]/50 sm:grid">
+                <div className="overflow-hidden rounded-2xl border border-[#352a55]/[.08] bg-white shadow-sm">
+                  <div className="hidden grid-cols-[1.4fr_1fr_.8fr_.8fr] gap-4 border-b border-[#352a55]/[.08] bg-[#fff0f4] px-5 py-3 text-[10px] font-bold uppercase tracking-[.12em] text-[#302b4a]/50 sm:grid">
                     <span>Member</span><span>Registered</span><span>Membership</span><span>Reward</span>
                   </div>
-                  <div className="divide-y divide-[#153b30]/[.07]">
+                  <div className="divide-y divide-[#352a55]/[.07]">
                     {referrals.clients.map((client) => {
                       const status = (client.membershipStatus || "PENDING").toUpperCase();
                       const active = status === "ACTIVE";
@@ -430,12 +458,12 @@ export default function Dashboard() {
                         <article key={client.id} className="grid gap-3 px-5 py-4 sm:grid-cols-[1.4fr_1fr_.8fr_.8fr] sm:items-center sm:gap-4">
                           <div>
                             <h3 className="text-sm font-semibold">{client.name || "Network Member"}</h3>
-                            <p className="mt-1 text-[10px] text-[#183a30]/45 sm:hidden">Registered {formatDate(client.registeredAt)}</p>
+                            <p className="mt-1 text-[10px] text-[#302b4a]/45 sm:hidden">Registered {formatDate(client.registeredAt)}</p>
                           </div>
-                          <p className="hidden text-xs text-[#183a30]/60 sm:block">{formatDate(client.registeredAt)}</p>
+                          <p className="hidden text-xs text-[#302b4a]/60 sm:block">{formatDate(client.registeredAt)}</p>
                           <div>
                             <span className={`inline-flex rounded-full px-2.5 py-1 text-[10px] font-bold ${active ? "bg-emerald-50 text-emerald-800" : status === "SUSPENDED" ? "bg-red-50 text-red-700" : "bg-amber-50 text-amber-800"}`}>{status}</span>
-                            <p className="mt-1 text-[10px] text-[#183a30]/45">Paid: {client.membershipPaidAt ? formatDate(client.membershipPaidAt) : "Not yet activated"}</p>
+                            <p className="mt-1 text-[10px] text-[#302b4a]/45">Paid: {client.membershipPaidAt ? formatDate(client.membershipPaidAt) : "Not yet activated"}</p>
                           </div>
                           <p className="text-xs font-semibold">{money(Number(client.rewardEarned) || 0)}</p>
                         </article>
@@ -444,18 +472,18 @@ export default function Dashboard() {
                   </div>
                 </div>
               )}
-              {referralError && <button type="button" onClick={() => void loadDashboard()} className="mt-3 text-xs font-semibold text-[#8d713f] underline">Retry loading referrals</button>}
+              {referralError && <button type="button" onClick={() => void loadDashboard()} className="mt-3 text-xs font-semibold text-[#9664b7] underline">Retry loading referrals</button>}
             </section>
 
-            <footer className="mt-10 flex flex-col gap-2 border-t border-[#153b30]/10 py-6 text-center text-[10px] text-[#183a30]/45 sm:flex-row sm:items-center sm:justify-between sm:text-left">
+            <footer className="mt-10 flex flex-col gap-2 border-t border-[#352a55]/10 py-6 text-center text-[10px] text-[#302b4a]/45 sm:flex-row sm:items-center sm:justify-between sm:text-left">
               <span>© {new Date().getFullYear()} COREVIA HOLDINGS LTD · Corevia Rise</span>
               <span>Building Trust Through Excellence.</span>
-              <button type="button" onClick={handleSignOut} className="font-semibold text-[#8b5d52] sm:hidden">Sign out</button>
+              <button type="button" onClick={handleSignOut} className="font-semibold text-[#b85b78] sm:hidden">Sign out</button>
             </footer>
           </div>
         </div>
       </div>
-      <nav aria-label="Mobile navigation" className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-[#153b30]/10 bg-[#fffefa]/95 px-1 pb-[max(env(safe-area-inset-bottom),6px)] pt-2 shadow-[0_-8px_30px_rgba(21,59,48,.08)] backdrop-blur lg:hidden">
+      <nav aria-label="Mobile navigation" className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-[#352a55]/10 bg-[#fffefa]/95 px-1 pb-[max(env(safe-area-inset-bottom),6px)] pt-2 shadow-[0_-8px_30px_rgba(21,59,48,.08)] backdrop-blur lg:hidden">
         {[
           { href: "/dashboard", label: "Home", icon: "⌂" },
           { href: "/wallet", label: "Wallet", icon: "◈" },
@@ -463,7 +491,7 @@ export default function Dashboard() {
           { href: "/opportunities", label: "Explore", icon: "✧" },
           { href: "/gigs", label: "Gigs", icon: "▣" },
         ].map((item) => (
-          <Link key={item.href} href={item.href} className={`flex flex-col items-center gap-1 rounded-lg py-1 text-[9px] font-semibold ${item.href === "/dashboard" ? "text-[#9a7b43]" : "text-[#183a30]/55"}`}>
+          <Link key={item.href} href={item.href} className={`flex flex-col items-center gap-1 rounded-lg py-1 text-[9px] font-semibold ${item.href === "/dashboard" ? "text-[#a06bc4]" : "text-[#302b4a]/55"}`}>
             <span className="text-lg leading-5">{item.icon}</span>{item.label}
           </Link>
         ))}
