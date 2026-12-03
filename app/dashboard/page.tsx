@@ -484,7 +484,7 @@ export default function Dashboard() {
           </div>
         </div>
       </div>
-      <nav aria-label="Mobile navigation" className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-[#182744]/10 bg-[#fbf6ea]/95 px-1 pb-[max(env(safe-area-inset-bottom),6px)] pt-2 shadow-[0_-8px_30px_rgba(21,59,48,.08)] backdrop-blur lg:hidden">
+      <nav aria-label="Mobile navigation" className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-6 border-t border-[#182744]/10 bg-[#fbf6ea]/95 px-1 pb-[max(env(safe-area-inset-bottom),6px)] pt-2 shadow-[0_-8px_30px_rgba(21,59,48,.08)] backdrop-blur lg:hidden">
         {[
           { href: "/dashboard", label: "Home", icon: "⌂" },
           { href: "/wallet", label: "Wallet", icon: "◈" },
