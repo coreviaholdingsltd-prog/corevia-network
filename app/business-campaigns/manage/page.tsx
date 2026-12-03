@@ -33,11 +33,11 @@ export default function CampaignDeskPage() {
   const [saving, setSaving] = useState("");
 
   const load = useCallback(async () => {
-    setError("");
     try {
       const response = await fetch("/api/business-campaigns", { cache: "no-store" });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Unable to load campaign proposals.");
+      setError("");
       setProposals(data.proposals || []);
       setNotes(Object.fromEntries((data.proposals || []).map((item: Proposal) => [item.id, item.adminNotes || ""])));
       setStatus(Object.fromEntries((data.proposals || []).map((item: Proposal) => [item.id, item.status])));
