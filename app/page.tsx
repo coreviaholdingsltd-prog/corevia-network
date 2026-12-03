@@ -61,6 +61,12 @@ export default function Home() {
               Rise Gigs
             </Link>
             <Link
+              href="/earn"
+              className="rounded-full border border-[#12352c]/15 px-4 py-2.5 text-sm font-semibold"
+            >
+              Earn
+            </Link>
+            <Link
               href="/login"
               className="rounded-full border border-[#12352c]/15 px-4 py-2.5 text-sm font-semibold"
             >
@@ -104,6 +110,12 @@ export default function Home() {
               className="rounded-full border border-[#12352c]/20 px-7 py-3.5 font-semibold"
             >
               Explore Rise Academy
+            </Link>
+            <Link
+              href="/earn"
+              className="rounded-full border border-[#176b4a]/25 px-7 py-3.5 font-semibold text-[#176b4a]"
+            >
+              Explore earning paths
             </Link>
           </div>
 
