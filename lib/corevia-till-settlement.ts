@@ -60,13 +60,17 @@ export function resolveTillWebhookStatus(
 export const PAYSTACK_MIN_TRANSFER_KSH = 5;
 
 export function selectTillBatchAmount(amounts: number[], minimumKsh = PAYSTACK_MIN_TRANSFER_KSH) {
-  if (!Number.isFinite(minimumKsh) || minimumKsh <= 0 || amounts.length === 0) {
+  if (
+    !Number.isFinite(minimumKsh) ||
+    minimumKsh <= 0 ||
+    amounts.length === 0 ||
+    amounts.some((value) => !Number.isFinite(value) || value <= 0)
+  ) {
     return { eligible: false, amountKsh: 0, count: 0 };
   }
   let total = 0;
   let count = 0;
   for (const value of amounts) {
-    if (!Number.isFinite(value) || value <= 0) break;
     total = roundKsh(total + roundKsh(value));
     count += 1;
     if (total >= minimumKsh) return { eligible: true, amountKsh: total, count };
