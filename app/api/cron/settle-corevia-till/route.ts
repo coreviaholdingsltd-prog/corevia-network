@@ -187,42 +187,90 @@ export async function GET(request: Request) {
       });
       if (claimed.count !== selected.length) throw new Error("Company fee batch claim was incomplete; transaction rolled back.");
 
-      const response = await fetch("https://api.paystack.co/transfer", {
-        method: "POST",
-        headers: { Authorization: `Bearer ${secretKey}`, "Content-Type": "application/json" },
-        body: JSON.stringify({
-          source: "balance", amount: Math.round(totalKsh * 100), recipient: recipientCode,
-          reference, reason: "Corevia Holdings Ltd aggregated company revenue remittance to Till 6959300",
-        }),
-        cache: "no-store", signal: AbortSignal.timeout(20000),
-      });
+      // The reservation is committed before any provider POST. A timeout can therefore
+      // never roll back the unique reference and allow a later duplicate transfer.
+      return {
+        submitBatch: {
+          id: batch.id, reference, amountKsh: totalKsh, childCount: selected.length,
+          recipientCode,
+        },
+      };
+    }, { maxWait: 10000, timeout: 45000 });
+    if (result && "submitBatch" in result && result.submitBatch) {
+      const batch = result.submitBatch;
+      let response: Response;
       let payload: TransferPayload | null = null;
-      try { payload = await response.json() as TransferPayload; } catch { /* ambiguous provider response */ }
+      try {
+        response = await fetch("https://api.paystack.co/transfer", {
+          method: "POST",
+          headers: { Authorization: `Bearer ${secretKey}`, "Content-Type": "application/json" },
+          body: JSON.stringify({
+            source: "balance", amount: Math.round(batch.amountKsh * 100),
+            recipient: batch.recipientCode, reference: batch.reference,
+            reason: "Corevia Holdings Ltd aggregated company revenue remittance to Till 6959300",
+          }),
+          cache: "no-store", signal: AbortSignal.timeout(20000),
+        });
+        try { payload = await response.json() as TransferPayload; } catch { /* ambiguous response */ }
+      } catch {
+        // Network errors and timeouts are ambiguous: keep the committed reservation PROCESSING.
+        return NextResponse.json({
+          outcome: "provider_response_ambiguous_reconcile_by_reference",
+          reference: batch.reference, amountKsh: batch.amountKsh,
+        });
+      }
+
       if (!response.ok || payload?.status !== true || !payload.data?.reference) {
         if (response.status >= 400 && response.status < 500 && payload?.status === false) {
           const error = String(payload.message ?? "Paystack rejected company Till batch.");
-          await tx.coreviaTillSettlementBatch.update({ where: { id: batch.id }, data: { status: "REVIEW", lastError: error } });
-          await tx.coreviaTillSettlement.updateMany({ where: { batchId: batch.id, status: "PROCESSING" }, data: { status: "REVIEW", lastError: error } });
-          return { outcome: "provider_rejected_review", reference, amountKsh: totalKsh };
+          await prisma.$transaction(async (tx) => {
+            await tx.coreviaTillSettlementBatch.updateMany({
+              where: { id: batch.id, status: "PROCESSING" },
+              data: { status: "REVIEW", lastError: error },
+            });
+            await tx.coreviaTillSettlement.updateMany({
+              where: { batchId: batch.id, status: "PROCESSING" },
+              data: { status: "REVIEW", lastError: error },
+            });
+          });
+          return NextResponse.json({
+            outcome: "provider_rejected_review", reference: batch.reference, amountKsh: batch.amountKsh,
+          });
         }
-        return { outcome: "provider_response_ambiguous_reconcile_by_reference", reference, amountKsh: totalKsh };
+        // 5xx, malformed responses and other ambiguous outcomes must not release the reservation.
+        return NextResponse.json({
+          outcome: "provider_response_ambiguous_reconcile_by_reference",
+          reference: batch.reference, amountKsh: batch.amountKsh,
+        });
       }
+
       if (!matchesTillTransfer(
-        { reference, amountKsh: totalKsh, currency: "KES" },
+        { reference: batch.reference, amountKsh: batch.amountKsh, currency: "KES" },
         { reference: payload.data.reference, amount: payload.data.amount, currency: payload.data.currency ?? "KES" },
       )) {
         const error = "Provider response did not match batch reference, amount, or currency.";
-        await tx.coreviaTillSettlementBatch.update({
-          where: { id: batch.id }, data: { status: "REVIEW", transferCode: payload.data.transfer_code ?? null, lastError: error },
+        await prisma.$transaction(async (tx) => {
+          await tx.coreviaTillSettlementBatch.updateMany({
+            where: { id: batch.id, status: "PROCESSING" },
+            data: { status: "REVIEW", transferCode: payload?.data?.transfer_code ?? null, lastError: error },
+          });
+          await tx.coreviaTillSettlement.updateMany({
+            where: { batchId: batch.id, status: "PROCESSING" },
+            data: { status: "REVIEW", lastError: error },
+          });
         });
-        await tx.coreviaTillSettlement.updateMany({ where: { batchId: batch.id, status: "PROCESSING" }, data: { status: "REVIEW", lastError: error } });
-        return { outcome: "provider_response_mismatch_review", reference };
+        return NextResponse.json({ outcome: "provider_response_mismatch_review", reference: batch.reference });
       }
-      await tx.coreviaTillSettlementBatch.update({
-        where: { id: batch.id }, data: { transferCode: payload.data.transfer_code ?? null, lastError: null },
+
+      await prisma.coreviaTillSettlementBatch.updateMany({
+        where: { id: batch.id, status: "PROCESSING" },
+        data: { transferCode: payload.data.transfer_code ?? null, lastError: null },
       });
-      return { outcome: "submitted_pending_provider_confirmation", reference, amountKsh: totalKsh, childCount: selected.length };
-    }, { maxWait: 10000, timeout: 45000 });
+      return NextResponse.json({
+        outcome: "submitted_pending_provider_confirmation",
+        reference: batch.reference, amountKsh: batch.amountKsh, childCount: batch.childCount,
+      });
+    }
     return NextResponse.json(result);
   } catch (error) {
     console.error("Corevia Till batch settlement worker failed:", error);
