@@ -75,6 +75,7 @@ export default function EarnPage() {
           <nav aria-label="Earn navigation" className="flex flex-wrap items-center gap-2 text-sm font-semibold">
             <Link href="/gigs" className="rounded-full border border-[#182744]/15 px-4 py-2">Rise Gigs</Link>
             <Link href="/opportunities" className="rounded-full border border-[#182744]/15 px-4 py-2">Opportunities</Link>
+            <Link href="/business-campaigns" className="rounded-full border border-[#176b4a]/25 px-4 py-2 text-[#176b4a]">For Businesses</Link>
             <Link href="/login" className="rounded-full border border-[#182744]/15 px-4 py-2">Sign in</Link>
             <Link href="/register" className="rounded-full bg-[#182744] px-4 py-2 text-white">Join Corevia Rise</Link>
           </nav>
