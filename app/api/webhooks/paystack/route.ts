@@ -43,6 +43,77 @@ async function processTransferWebhook(event: {
   });
 
   if (!withdrawal) {
+    const tillBatch = await prisma.coreviaTillSettlementBatch.findUnique({
+      where: { reference },
+      select: {
+        id: true,
+        amount: true,
+        currency: true,
+        status: true,
+      },
+    });
+
+    if (tillBatch) {
+      if (!matchesTillTransfer(
+        { reference, amountKsh: Number(tillBatch.amount), currency: tillBatch.currency },
+        transfer ?? {},
+      )) {
+        throw new Error("Till batch webhook amount or currency did not match the batch transfer.");
+      }
+
+      const payloadHash = crypto.createHash("sha256").update(rawBody).digest("hex");
+      const terminalStatus = resolveTillBatchWebhookStatus(
+        tillBatch.status as import("@/lib/corevia-till-settlement").TillBatchStatus,
+        eventType,
+      );
+      try {
+        return await prisma.$transaction(async (tx) => {
+          await tx.paystackTransferWebhook.create({
+            data: { eventType, transferReference: reference, payloadHash },
+          });
+          if (!terminalStatus) {
+            return { tillBatch: true, processed: false, ignoredTransition: true, currentStatus: tillBatch.status };
+          }
+          const changed = await tx.coreviaTillSettlementBatch.updateMany({
+            where: { id: tillBatch.id, status: tillBatch.status },
+            data: {
+              status: terminalStatus,
+              transferCode: transfer?.transfer_code ?? undefined,
+              settledAt: new Date(),
+              lastError: null,
+            },
+          });
+          if (changed.count !== 1) {
+            return { tillBatch: true, processed: false, concurrentTransition: true };
+          }
+          const childStatuses = terminalStatus === "REVERSED"
+            ? ["PROCESSING", "REVIEW", "SETTLED"]
+            : ["PROCESSING", "REVIEW"];
+          const children = await tx.coreviaTillSettlement.updateMany({
+            where: { batchId: tillBatch.id, status: { in: childStatuses } },
+            data: {
+              status: terminalStatus,
+              transferCode: transfer?.transfer_code ?? undefined,
+              settledAt: new Date(),
+              lastError: null,
+            },
+          });
+          return { tillBatch: true, processed: true, outcome: terminalStatus, childCount: children.count };
+        });
+      } catch (error) {
+        const code = typeof error === "object" && error !== null && "code" in error
+          ? String((error as { code?: unknown }).code) : "";
+        if (code === "P2002") {
+          const existing = await prisma.paystackTransferWebhook.findFirst({
+            where: { OR: [{ payloadHash }, { transferReference: reference, eventType }] },
+            select: { id: true },
+          });
+          if (existing) return { duplicate: true };
+        }
+        throw error;
+      }
+    }
+
     const tillSettlement = await prisma.coreviaTillSettlement.findUnique({
       where: { reference },
       select: { id: true, amount: true, currency: true, status: true },
