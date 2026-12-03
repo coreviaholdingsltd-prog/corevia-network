@@ -78,6 +78,7 @@ async function processTransferWebhook(event: {
             where: { id: tillBatch.id, status: tillBatch.status },
             data: {
               status: terminalStatus,
+              transferCode: transfer?.transfer_code ?? undefined,
               settledAt: new Date(),
               lastError: null,
             },
@@ -92,7 +93,6 @@ async function processTransferWebhook(event: {
             where: { batchId: tillBatch.id, status: { in: childStatuses } },
             data: {
               status: terminalStatus,
-              transferCode: transfer?.transfer_code ?? undefined,
               settledAt: new Date(),
               lastError: null,
             },
