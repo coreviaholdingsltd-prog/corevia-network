@@ -71,7 +71,7 @@ export default function BusinessCampaignsPage() {
           <div className="rounded-3xl bg-[#182744] p-7 text-white">
             <h2 className="text-2xl font-black">Important safeguards</h2>
             <p className="mt-4 text-sm leading-7 text-white/75">No recruitment rewards, joining fees, guaranteed income or unfunded campaign promises. No contributor payout is initiated by this enquiry page. Payment collection, reconciliation and payout automation will only be enabled after the legal, operational and payment controls are approved and tested.</p>
-            <a href={`mailto:coreviaholdingsltd@gmail.com?subject=${subject}&body=${body}`} className="mt-6 inline-flex rounded-full bg-[#f4d982] px-6 py-3 font-bold text-[#182744]">Contact Corevia business team</a>
+            <a href="#proposal-form" className="mt-6 inline-flex rounded-full bg-[#f4d982] px-6 py-3 font-bold text-[#182744]">Contact Corevia business team</a>
           </div>
         </div>
       </section>
