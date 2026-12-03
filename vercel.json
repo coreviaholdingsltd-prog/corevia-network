@@ -1,0 +1,12 @@
+{
+  "crons": [
+    {
+      "path": "/api/cron/reconcile-paystack-payouts",
+      "schedule": "0 2 * * *"
+    },
+    {
+      "path": "/api/cron/process-paystack-withdrawals",
+      "schedule": "30 2 * * *"
+    }
+  ]
+}
