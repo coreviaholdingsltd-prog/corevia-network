@@ -112,6 +112,15 @@ export default function ManageGigsClient() {
   const [signedOut, setSignedOut] = useState(false);
   const [busyKey, setBusyKey] = useState("");
 
+  const applicationStats = {
+    total: data?.myApplications.length ?? 0,
+    submitted: data?.myApplications.filter((item) => item.status === "SUBMITTED").length ?? 0,
+    shortlisted: data?.myApplications.filter((item) => item.status === "SHORTLISTED").length ?? 0,
+    accepted: data?.myApplications.filter((item) => item.status === "ACCEPTED").length ?? 0,
+    declined: data?.myApplications.filter((item) => item.status === "DECLINED").length ?? 0,
+    posted: data?.postedGigs.length ?? 0,
+  };
+
   const load = useCallback(async () => {
     setLoading(true);
     setError("");
@@ -258,6 +267,33 @@ export default function ManageGigsClient() {
           you have applied. The platform does not collect or hold client
           payments.
         </p>
+
+        <section aria-label="Work activity summary" className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="rounded-2xl bg-white p-5 ring-1 ring-[#12352c]/10">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#12352c]/55">Applications</p>
+            <p className="mt-2 text-3xl font-black">{applicationStats.total}</p>
+            <p className="mt-1 text-xs text-[#12352c]/55">All your submissions</p>
+          </div>
+          <div className="rounded-2xl bg-white p-5 ring-1 ring-[#12352c]/10">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#12352c]/55">Shortlisted</p>
+            <p className="mt-2 text-3xl font-black">{applicationStats.shortlisted}</p>
+            <p className="mt-1 text-xs text-[#12352c]/55">Awaiting client decision</p>
+          </div>
+          <div className="rounded-2xl bg-white p-5 ring-1 ring-[#12352c]/10">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#12352c]/55">Accepted</p>
+            <p className="mt-2 text-3xl font-black">{applicationStats.accepted}</p>
+            <p className="mt-1 text-xs text-[#12352c]/55">Agree scope and terms next</p>
+          </div>
+          <div className="rounded-2xl bg-[#182744] p-5 text-white">
+            <p className="text-xs font-bold uppercase tracking-wider text-white/65">Verified earnings</p>
+            <p className="mt-2 text-xl font-black">Not tracked yet</p>
+            <p className="mt-1 text-xs text-white/65">Gig budgets are not confirmed income</p>
+          </div>
+        </section>
+
+        <div className="mt-4 rounded-2xl border border-[#d7a62a]/35 bg-[#fffaf0] p-4 text-sm leading-6 text-[#182744]">
+          <strong>Payment clarity:</strong> A listed budget or accepted application is not proof that a client has paid. Confirm the deliverables, payment amount, due date and payer directly before starting. Corevia does not currently hold client funds or guarantee payment.
+        </div>
 
         {notice && (
           <p
@@ -596,6 +632,14 @@ export default function ManageGigsClient() {
                   <p className="mt-3 text-xs text-[#12352c]/55">
                     Listing status: {application.gig.status}
                   </p>
+                  <p className="mt-2 rounded-lg bg-[#fffaf0] px-3 py-2 text-xs leading-5 text-[#182744]/75">
+                    Advertised budget: {money(application.gig.budgetKsh, application.gig.budgetType)}. This is the client&apos;s listing figure, not verified earnings or a payment guarantee.
+                  </p>
+                  {application.status === "ACCEPTED" && (
+                    <p className="mt-2 text-xs font-semibold leading-5 text-emerald-800">
+                      Next step: agree the final scope, delivery evidence and payment terms with the client before beginning.
+                    </p>
+                  )}
                 </article>
               ))}
             </div>
