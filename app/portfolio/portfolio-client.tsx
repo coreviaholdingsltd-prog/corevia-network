@@ -300,7 +300,7 @@ export default function PortfolioClient() {
 
   if (loading) {
     return (
-      <main className="min-h-screen bg-[#f7f5ef] p-8 text-[#12352c]">
+      <main className="min-h-screen bg-[#fbf6ea] p-8 text-[#182744]">
         Loading your portfolio…
       </main>
     );
@@ -308,18 +308,18 @@ export default function PortfolioClient() {
 
   if (signedOut) {
     return (
-      <main className="min-h-screen bg-[#f7f5ef] p-6 text-[#12352c]">
+      <main className="min-h-screen bg-[#fbf6ea] p-6 text-[#182744]">
         <div className="mx-auto max-w-xl rounded-3xl bg-white p-7">
           <h1 className="text-2xl font-black">
             Sign in to build your portfolio
           </h1>
-          <p className="mt-2 text-sm leading-6 text-[#12352c]/65">
+          <p className="mt-2 text-sm leading-6 text-[#182744]/65">
             Use your existing Corevia Network account. Your email and phone
             are not displayed on your public portfolio.
           </p>
           <Link
             href="/login?next=%2Fportfolio"
-            className="mt-5 inline-flex rounded-full bg-[#12352c] px-5 py-3 font-bold text-white"
+            className="mt-5 inline-flex rounded-full bg-[#182744] px-5 py-3 font-bold text-white"
           >
             Sign in
           </Link>
@@ -329,29 +329,29 @@ export default function PortfolioClient() {
   }
 
   return (
-    <main className="min-h-screen bg-[#f7f5ef] text-[#12352c]">
-      <header className="border-b border-[#12352c]/10 bg-white">
+    <main className="min-h-screen bg-[#fbf6ea] text-[#182744]">
+      <header className="border-b border-[#182744]/10 bg-white">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-4 sm:px-8">
           <Link href="/dashboard" className="text-lg font-black">
             COREVIA NETWORK{" "}
-            <span className="text-[#a88949]">/ PORTFOLIO</span>
+            <span className="text-[#b88618]">/ PORTFOLIO</span>
           </Link>
           <nav className="flex flex-wrap gap-2 text-sm font-semibold">
             <Link
               href="/dashboard"
-              className="rounded-full border border-[#12352c]/15 px-4 py-2"
+              className="rounded-full border border-[#182744]/15 px-4 py-2"
             >
               Dashboard
             </Link>
             <Link
               href="/gigs"
-              className="rounded-full border border-[#12352c]/15 px-4 py-2"
+              className="rounded-full border border-[#182744]/15 px-4 py-2"
             >
               Browse Gigs
             </Link>
             <Link
               href="/gigs/manage"
-              className="rounded-full bg-[#12352c] px-4 py-2 text-white"
+              className="rounded-full bg-[#182744] px-4 py-2 text-white"
             >
               My Gigs
             </Link>
@@ -360,13 +360,13 @@ export default function PortfolioClient() {
       </header>
 
       <div className="mx-auto max-w-6xl px-5 py-8 sm:px-8">
-        <p className="text-xs font-black uppercase tracking-[0.22em] text-[#a88949]">
+        <p className="text-xs font-black uppercase tracking-[0.22em] text-[#b88618]">
           Show what you can do
         </p>
         <h1 className="mt-2 text-3xl font-black sm:text-4xl">
           My professional portfolio
         </h1>
-        <p className="mt-3 max-w-3xl leading-7 text-[#12352c]/70">
+        <p className="mt-3 max-w-3xl leading-7 text-[#182744]/70">
           Create an honest skills profile and add real work samples from
           courses, Skill Missions or client projects. A portfolio can help
           employers understand your work; it does not guarantee selection
@@ -390,11 +390,11 @@ export default function PortfolioClient() {
           </p>
         )}
 
-        <section className="mt-7 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-[#12352c]/10 sm:p-7">
+        <section className="mt-7 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-[#182744]/10 sm:p-7">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <h2 className="text-xl font-black">Your profile</h2>
-              <p className="mt-1 text-sm text-[#12352c]/60">
+              <p className="mt-1 text-sm text-[#182744]/60">
                 Avoid adding private contact details to your bio.
               </p>
             </div>
@@ -405,7 +405,7 @@ export default function PortfolioClient() {
                   "",
                 )}
                 target="_blank"
-                className="rounded-full border border-[#12352c]/20 px-4 py-2 text-sm font-bold"
+                className="rounded-full border border-[#182744]/20 px-4 py-2 text-sm font-bold"
               >
                 View public profile ↗
               </Link>
@@ -425,7 +425,7 @@ export default function PortfolioClient() {
                   setForm({ ...form, headline: e.target.value })
                 }
                 placeholder="e.g. Junior graphic designer | Canva and brand layouts"
-                className="rounded-xl border border-[#12352c]/20 p-3 font-normal"
+                className="rounded-xl border border-[#182744]/20 p-3 font-normal"
               />
             </label>
 
@@ -438,7 +438,7 @@ export default function PortfolioClient() {
                   setForm({ ...form, location: e.target.value })
                 }
                 placeholder="e.g. Kisii, Kenya or Remote"
-                className="rounded-xl border border-[#12352c]/20 p-3 font-normal"
+                className="rounded-xl border border-[#182744]/20 p-3 font-normal"
               />
             </label>
 
@@ -452,7 +452,7 @@ export default function PortfolioClient() {
                   setForm({ ...form, bio: e.target.value })
                 }
                 placeholder="Explain the work you enjoy, the problems you can help solve and the type of projects you are ready to try."
-                className="rounded-xl border border-[#12352c]/20 p-3 font-normal"
+                className="rounded-xl border border-[#182744]/20 p-3 font-normal"
               />
             </label>
 
@@ -465,7 +465,7 @@ export default function PortfolioClient() {
                   setForm({ ...form, skills: e.target.value })
                 }
                 placeholder="Excel, Canva, customer support, writing"
-                className="rounded-xl border border-[#12352c]/20 p-3 font-normal"
+                className="rounded-xl border border-[#182744]/20 p-3 font-normal"
               />
             </label>
 
@@ -478,7 +478,7 @@ export default function PortfolioClient() {
                   setForm({ ...form, websiteUrl: e.target.value })
                 }
                 placeholder="https://your-site.example"
-                className="rounded-xl border border-[#12352c]/20 p-3 font-normal"
+                className="rounded-xl border border-[#182744]/20 p-3 font-normal"
               />
             </label>
 
@@ -491,7 +491,7 @@ export default function PortfolioClient() {
                   setForm({ ...form, linkedinUrl: e.target.value })
                 }
                 placeholder="https://www.linkedin.com/in/…"
-                className="rounded-xl border border-[#12352c]/20 p-3 font-normal"
+                className="rounded-xl border border-[#182744]/20 p-3 font-normal"
               />
             </label>
 
@@ -504,11 +504,11 @@ export default function PortfolioClient() {
                   setForm({ ...form, githubUrl: e.target.value })
                 }
                 placeholder="https://github.com/…"
-                className="rounded-xl border border-[#12352c]/20 p-3 font-normal"
+                className="rounded-xl border border-[#182744]/20 p-3 font-normal"
               />
             </label>
 
-            <label className="flex items-start gap-3 rounded-xl bg-[#f7f5ef] p-4 text-sm md:col-span-2">
+            <label className="flex items-start gap-3 rounded-xl bg-[#fbf6ea] p-4 text-sm md:col-span-2">
               <input
                 type="checkbox"
                 checked={form.isPublic}
@@ -519,7 +519,7 @@ export default function PortfolioClient() {
               />
               <span>
                 <strong>Make my portfolio public</strong>
-                <span className="mt-1 block text-[#12352c]/65">
+                <span className="mt-1 block text-[#182744]/65">
                   When enabled, anyone with your portfolio link can view your
                   name, headline, bio, skills, links and published work
                   samples. Your email, phone and referral data stay private.
@@ -530,7 +530,7 @@ export default function PortfolioClient() {
             <div className="md:col-span-2">
               <button
                 disabled={busy}
-                className="rounded-xl bg-[#12352c] px-6 py-3 font-bold text-white disabled:opacity-60"
+                className="rounded-xl bg-[#182744] px-6 py-3 font-bold text-white disabled:opacity-60"
               >
                 {busy ? "Saving…" : "Save profile"}
               </button>
@@ -538,9 +538,9 @@ export default function PortfolioClient() {
           </form>
         </section>
 
-        <section className="mt-7 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-[#12352c]/10 sm:p-7">
+        <section className="mt-7 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-[#182744]/10 sm:p-7">
           <h2 className="text-xl font-black">Work samples</h2>
-          <p className="mt-1 text-sm text-[#12352c]/60">
+          <p className="mt-1 text-sm text-[#182744]/60">
             Add work you created or have permission to share. Do not publish
             private client files or personal information.
           </p>
@@ -560,7 +560,7 @@ export default function PortfolioClient() {
                   setItemForm({ ...itemForm, title: e.target.value })
                 }
                 placeholder="e.g. Sample business flyer"
-                className="rounded-xl border border-[#12352c]/20 p-3 font-normal"
+                className="rounded-xl border border-[#182744]/20 p-3 font-normal"
               />
             </label>
 
@@ -573,7 +573,7 @@ export default function PortfolioClient() {
                   setItemForm({ ...itemForm, category: e.target.value })
                 }
                 placeholder="e.g. Design, spreadsheets, writing"
-                className="rounded-xl border border-[#12352c]/20 p-3 font-normal"
+                className="rounded-xl border border-[#182744]/20 p-3 font-normal"
               />
             </label>
 
@@ -592,7 +592,7 @@ export default function PortfolioClient() {
                   })
                 }
                 placeholder="Summarize your contribution, tools used and the result. Be specific and honest."
-                className="rounded-xl border border-[#12352c]/20 p-3 font-normal"
+                className="rounded-xl border border-[#182744]/20 p-3 font-normal"
               />
             </label>
 
@@ -608,14 +608,14 @@ export default function PortfolioClient() {
                   })
                 }
                 placeholder="https://…"
-                className="rounded-xl border border-[#12352c]/20 p-3 font-normal"
+                className="rounded-xl border border-[#182744]/20 p-3 font-normal"
               />
             </label>
 
             <div className="md:col-span-2">
               <button
                 disabled={busyItem === "new"}
-                className="rounded-xl bg-[#b99a58] px-6 py-3 font-bold text-[#12352c] disabled:opacity-60"
+                className="rounded-xl bg-[#d7a62a] px-6 py-3 font-bold text-[#182744] disabled:opacity-60"
               >
                 {busyItem === "new" ? "Adding…" : "Add work sample"}
               </button>
@@ -623,17 +623,17 @@ export default function PortfolioClient() {
           </form>
 
           {items.length === 0 ? (
-            <div className="mt-6 rounded-2xl border border-dashed border-[#12352c]/20 p-7 text-center">
+            <div className="mt-6 rounded-2xl border border-dashed border-[#182744]/20 p-7 text-center">
               <h3 className="font-bold">
                 Your portfolio is ready for its first work sample.
               </h3>
-              <p className="mt-2 text-sm text-[#12352c]/65">
+              <p className="mt-2 text-sm text-[#182744]/65">
                 Try completing a Skill Mission and documenting what you
                 learned.
               </p>
               <Link
                 href="/missions"
-                className="mt-4 inline-flex rounded-full bg-[#12352c] px-5 py-3 text-sm font-bold text-white"
+                className="mt-4 inline-flex rounded-full bg-[#182744] px-5 py-3 text-sm font-bold text-white"
               >
                 Open Skill Missions
               </Link>
@@ -643,11 +643,11 @@ export default function PortfolioClient() {
               {items.map((item) => (
                 <article
                   key={item.id}
-                  className="rounded-2xl border border-[#12352c]/10 bg-[#f7f5ef] p-5"
+                  className="rounded-2xl border border-[#182744]/10 bg-[#fbf6ea] p-5"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <p className="text-xs font-bold uppercase tracking-wide text-[#a88949]">
+                      <p className="text-xs font-bold uppercase tracking-wide text-[#b88618]">
                         {item.category || "Work sample"}
                       </p>
                       <h3 className="mt-2 text-lg font-black">
@@ -664,7 +664,7 @@ export default function PortfolioClient() {
                     </button>
                   </div>
 
-                  <p className="mt-3 whitespace-pre-line text-sm leading-6 text-[#12352c]/75">
+                  <p className="mt-3 whitespace-pre-line text-sm leading-6 text-[#182744]/75">
                     {item.description}
                   </p>
 
@@ -679,7 +679,7 @@ export default function PortfolioClient() {
                     </a>
                   )}
 
-                  <p className="mt-3 text-xs text-[#12352c]/50">
+                  <p className="mt-3 text-xs text-[#182744]/50">
                     Added {dateLabel(item.createdAt)}
                   </p>
                 </article>
@@ -688,7 +688,7 @@ export default function PortfolioClient() {
           )}
         </section>
 
-        <p className="mt-7 text-xs leading-5 text-[#12352c]/55">
+        <p className="mt-7 text-xs leading-5 text-[#182744]/55">
           Corevia Network does not independently certify the accuracy of
           user-submitted project claims. Share only work you own or have
           permission to display. Never include passwords, identity documents

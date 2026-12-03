@@ -203,7 +203,7 @@ export default function SkillMissionsPage() {
       "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\">" +
       "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">" +
       "<title>Corevia Rise Practice Portfolio</title>" +
-      "<style>body{font:16px/1.6 system-ui,sans-serif;max-width:850px;margin:40px auto;padding:0 20px;color:#12352c}h1{line-height:1.15}small{color:#596b64}.panel{background:#f7f5ef;padding:18px;border-radius:14px}li{margin:16px 0}span{color:#596b64}</style>" +
+      "<style>body{font:16px/1.6 system-ui,sans-serif;max-width:850px;margin:40px auto;padding:0 20px;color:#182744}h1{line-height:1.15}small{color:#5f6680}.panel{background:#fbf6ea;padding:18px;border-radius:14px}li{margin:16px 0}span{color:#5f6680}</style>" +
       "<body><p><strong>COREVIA RISE · SKILL MISSIONS</strong></p>" +
       "<h1>My Practice Portfolio</h1><p class=\"panel\">Progress: " +
       completedCount +
@@ -236,33 +236,33 @@ export default function SkillMissionsPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#f7f5ef] text-[#12352c]">
-      <header className="border-b border-[#12352c]/10 bg-white">
+    <main className="min-h-screen bg-[#fbf6ea] text-[#182744]">
+      <header className="border-b border-[#182744]/10 bg-white">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-5 py-4 sm:px-8">
           <Link href="/" className="text-lg font-black tracking-tight">
             COREVIA RISE{" "}
-            <span className="text-[#a88949]">/ SKILL MISSIONS</span>
+            <span className="text-[#b88618]">/ SKILL MISSIONS</span>
           </Link>
           <nav
             aria-label="Skill mission navigation"
             className="flex flex-wrap gap-2 text-sm font-semibold"
           >
-            <Link href="/opportunities" className="rounded-full border border-[#12352c]/15 px-4 py-2 hover:bg-[#f7f5ef]">
+            <Link href="/opportunities" className="rounded-full border border-[#182744]/15 px-4 py-2 hover:bg-[#fbf6ea]">
               Opportunities
             </Link>
-            <Link href="/academy" className="rounded-full border border-[#12352c]/15 px-4 py-2 hover:bg-[#f7f5ef]">
+            <Link href="/academy" className="rounded-full border border-[#182744]/15 px-4 py-2 hover:bg-[#fbf6ea]">
               Academy
             </Link>
-            <Link href="/register" className="rounded-full bg-[#12352c] px-4 py-2 text-white hover:bg-[#1b493c]">
+            <Link href="/register" className="rounded-full bg-[#182744] px-4 py-2 text-white hover:bg-[#176b4a]">
               Join Corevia Rise
             </Link>
           </nav>
         </div>
       </header>
 
-      <section className="bg-[#12352c] text-white">
+      <section className="bg-[#182744] text-white">
         <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16">
-          <p className="text-xs font-black uppercase tracking-[0.25em] text-[#d6bb7e]">
+          <p className="text-xs font-black uppercase tracking-[0.25em] text-[#f0d98e]">
             Learn by doing · Keep your evidence
           </p>
           <h1 className="mt-4 max-w-4xl text-4xl font-black leading-tight sm:text-6xl">
@@ -274,7 +274,7 @@ export default function SkillMissionsPage() {
             without paying or signing in.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href="#missions" className="rounded-full bg-[#d6bb7e] px-6 py-3 font-bold text-[#12352c] hover:bg-[#e5d1a2]">
+            <a href="#missions" className="rounded-full bg-[#f0d98e] px-6 py-3 font-bold text-[#182744] hover:bg-[#f0d98e]">
               Choose a mission
             </a>
             <button type="button" onClick={downloadPortfolio} className="rounded-full border border-white/30 px-6 py-3 font-bold text-white hover:bg-white/10">
@@ -285,20 +285,20 @@ export default function SkillMissionsPage() {
       </section>
 
       <section className="mx-auto max-w-7xl px-5 py-8 sm:px-8 sm:py-10">
-        <div className="rounded-3xl border border-[#12352c]/10 bg-white p-5 sm:p-7">
+        <div className="rounded-3xl border border-[#182744]/10 bg-white p-5 sm:p-7">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <p className="text-xs font-black uppercase tracking-[0.2em] text-[#a88949]">
+              <p className="text-xs font-black uppercase tracking-[0.2em] text-[#b88618]">
                 Your progress
               </p>
               <h2 className="mt-2 text-2xl font-black">
                 {completedCount} of {missions.length} missions completed
               </h2>
             </div>
-            <p className="text-3xl font-black text-[#a88949]">{progress}%</p>
+            <p className="text-3xl font-black text-[#b88618]">{progress}%</p>
           </div>
           <div
-            className="mt-4 h-3 overflow-hidden rounded-full bg-[#12352c]/10"
+            className="mt-4 h-3 overflow-hidden rounded-full bg-[#182744]/10"
             role="progressbar"
             aria-label="Skill mission progress"
             aria-valuemin={0}
@@ -306,17 +306,17 @@ export default function SkillMissionsPage() {
             aria-valuenow={progress}
           >
             <div
-              className="h-full rounded-full bg-[#b99a58] transition-all"
+              className="h-full rounded-full bg-[#d7a62a] transition-all"
               style={{ width: progress + "%" }}
             />
           </div>
-          <p className="mt-3 text-sm leading-6 text-[#12352c]/65">
+          <p className="mt-3 text-sm leading-6 text-[#182744]/65">
             Progress is saved in this browser on this device; it is not yet
             synced to your Corevia account. Mark a mission completed only after
             you create its work sample.
           </p>
           {message && (
-            <p role="status" className="mt-3 text-sm font-semibold text-[#12352c]">
+            <p role="status" className="mt-3 text-sm font-semibold text-[#182744]">
               {message}
             </p>
           )}
@@ -326,19 +326,19 @@ export default function SkillMissionsPage() {
       <section id="missions" className="mx-auto max-w-7xl px-5 pb-12 sm:px-8 sm:pb-16">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-black uppercase tracking-[0.2em] text-[#a88949]">
+            <p className="text-xs font-black uppercase tracking-[0.2em] text-[#b88618]">
               Choose your first challenge
             </p>
             <h2 className="mt-2 text-3xl font-black">
               Seven practical missions
             </h2>
-            <p className="mt-3 max-w-2xl leading-7 text-[#12352c]/70">
+            <p className="mt-3 max-w-2xl leading-7 text-[#182744]/70">
               These are starter projects—not proof of employment or professional
               certification. Keep your original files so employers or clients
               can inspect the actual work.
             </p>
           </div>
-          <Link href="/academy" className="font-bold underline decoration-[#b99a58] decoration-2 underline-offset-4">
+          <Link href="/academy" className="font-bold underline decoration-[#d7a62a] decoration-2 underline-offset-4">
             Find related lessons ↗
           </Link>
         </div>
@@ -353,32 +353,32 @@ export default function SkillMissionsPage() {
                 className={
                   "rounded-3xl border bg-white p-5 sm:p-6 " +
                   (isCompleted
-                    ? "border-[#b99a58] ring-1 ring-[#b99a58]/30"
-                    : "border-[#12352c]/10")
+                    ? "border-[#d7a62a] ring-1 ring-[#d7a62a]/30"
+                    : "border-[#182744]/10")
                 }
               >
                 <div className="flex items-start justify-between gap-3">
-                  <span className="rounded-full bg-[#f7f5ef] px-3 py-1.5 text-xs font-bold">
+                  <span className="rounded-full bg-[#fbf6ea] px-3 py-1.5 text-xs font-bold">
                     {mission.category}
                   </span>
-                  <span className="text-sm font-black text-[#b99a58]">
+                  <span className="text-sm font-black text-[#d7a62a]">
                     {mission.number} / 07
                   </span>
                 </div>
                 <h3 className="mt-4 text-xl font-extrabold">
                   {mission.title}
                 </h3>
-                <p className="mt-2 text-sm leading-6 text-[#12352c]/75">
+                <p className="mt-2 text-sm leading-6 text-[#182744]/75">
                   {mission.brief}
                 </p>
-                <div className="mt-4 rounded-xl bg-[#f7f5ef] p-4">
-                  <p className="text-xs font-black uppercase tracking-wide text-[#a88949]">
+                <div className="mt-4 rounded-xl bg-[#fbf6ea] p-4">
+                  <p className="text-xs font-black uppercase tracking-wide text-[#b88618]">
                     Deliverable · {mission.time}
                   </p>
                   <p className="mt-1 text-sm font-semibold">
                     {mission.deliverable}
                   </p>
-                  <p className="mt-2 text-sm leading-6 text-[#12352c]/65">
+                  <p className="mt-2 text-sm leading-6 text-[#182744]/65">
                     {mission.proof}
                   </p>
                 </div>
@@ -388,15 +388,15 @@ export default function SkillMissionsPage() {
                     aria-pressed={isCompleted}
                     onClick={() => toggleMission(mission.id)}
                     className={
-                      "rounded-xl px-4 py-2.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-[#b99a58] focus:ring-offset-2 " +
+                      "rounded-xl px-4 py-2.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-[#d7a62a] focus:ring-offset-2 " +
                       (isCompleted
-                        ? "border border-[#12352c]/20 bg-white"
-                        : "bg-[#12352c] text-white")
+                        ? "border border-[#182744]/20 bg-white"
+                        : "bg-[#182744] text-white")
                     }
                   >
                     {isCompleted ? "✓ Completed — undo" : "Mark mission completed"}
                   </button>
-                  <span className="text-xs font-semibold text-[#12352c]/50">
+                  <span className="text-xs font-semibold text-[#182744]/50">
                     {isCompleted
                       ? "Added to your portfolio"
                       : "Keep your work sample"}
@@ -408,37 +408,37 @@ export default function SkillMissionsPage() {
         </div>
       </section>
 
-      <section className="border-y border-[#12352c]/10 bg-white">
+      <section className="border-y border-[#182744]/10 bg-white">
         <div className="mx-auto grid max-w-7xl gap-5 px-5 py-10 sm:px-8 sm:py-14 md:grid-cols-2">
-          <article className="rounded-3xl bg-[#f7f5ef] p-6">
+          <article className="rounded-3xl bg-[#fbf6ea] p-6">
             <h2 className="text-xl font-black">
               Want to build the skill behind a mission?
             </h2>
-            <p className="mt-3 text-sm leading-6 text-[#12352c]/70">
+            <p className="mt-3 text-sm leading-6 text-[#182744]/70">
               Explore structured courses in Microsoft Office, data analysis,
               computer support, programming, engineering foundations and
               business skills.
             </p>
-            <Link href="/academy" className="mt-5 inline-flex rounded-xl bg-[#12352c] px-5 py-3 font-bold text-white">
+            <Link href="/academy" className="mt-5 inline-flex rounded-xl bg-[#182744] px-5 py-3 font-bold text-white">
               Explore Academy
             </Link>
           </article>
-          <article className="rounded-3xl border border-[#12352c]/10 p-6">
+          <article className="rounded-3xl border border-[#182744]/10 p-6">
             <h2 className="text-xl font-black">
               Ready to find opportunities?
             </h2>
-            <p className="mt-3 text-sm leading-6 text-[#12352c]/70">
+            <p className="mt-3 text-sm leading-6 text-[#182744]/70">
               Browse official Kenyan job portals and youth-support programmes.
               Confirm requirements directly with each provider before applying.
             </p>
-            <Link href="/opportunities" className="mt-5 inline-flex rounded-xl border border-[#12352c]/20 px-5 py-3 font-bold">
+            <Link href="/opportunities" className="mt-5 inline-flex rounded-xl border border-[#182744]/20 px-5 py-3 font-bold">
               Explore opportunities
             </Link>
           </article>
         </div>
       </section>
 
-      <footer className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-5 py-7 text-sm text-[#12352c]/60 sm:px-8">
+      <footer className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-5 py-7 text-sm text-[#182744]/60 sm:px-8">
         <span>COREVIA HOLDINGS LTD · Building Trust Through Excellence.</span>
         <Link href="/" className="font-bold underline underline-offset-4">
           Back to Corevia Rise

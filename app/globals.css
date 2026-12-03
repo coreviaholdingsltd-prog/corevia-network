@@ -2,15 +2,18 @@
 
 :root {
   color-scheme: light;
-  --background: #f6f4ee;
-  --foreground: #172d2a;
-  --corevia-ink: #172d2a;
-  --corevia-forest: #1c4b40;
-  --corevia-gold: #c5a66b;
-  --corevia-ivory: #f6f4ee;
-  --corevia-muted: #68766e;
-  --corevia-border: rgba(23, 45, 42, 0.11);
-  --corevia-surface: #ffffff;
+  --background: #fbf6ea;
+  --foreground: #182744;
+  --corevia-ink: #182744;
+  --corevia-royal: #174e86;
+  --corevia-emerald: #176b4a;
+  --corevia-crimson: #a52e3f;
+  --corevia-purple: #62408a;
+  --corevia-gold: #d7a62a;
+  --corevia-ivory: #fbf6ea;
+  --corevia-muted: #5f6680;
+  --corevia-border: rgba(24, 39, 68, 0.14);
+  --corevia-surface: #fffdf7;
 }
 
 @theme inline {
@@ -28,7 +31,7 @@ body {
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
-::selection { background: #dfc58d; color: #172d2a; }
+::selection { background: #f0d98e; color: #182744; }
 :focus-visible {
   outline: 2px solid var(--corevia-gold);
   outline-offset: 3px;

@@ -314,32 +314,32 @@ export default function GigsClient() {
   }
 
   return (
-    <main className="min-h-screen bg-[#f7f5ef] text-[#12352c]">
-      <header className="border-b border-[#12352c]/10 bg-white">
+    <main className="min-h-screen bg-[#fbf6ea] text-[#182744]">
+      <header className="border-b border-[#182744]/10 bg-white">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-5 py-4 sm:px-8">
           <Link href="/" className="text-lg font-black tracking-tight">
-            COREVIA RISE <span className="text-[#a88949]">/ GIGS</span>
+            COREVIA RISE <span className="text-[#b88618]">/ GIGS</span>
           </Link>
 
           <nav
             aria-label="Gigs navigation"
             className="flex flex-wrap gap-2 text-sm font-semibold"
           >
-            <Link href="/opportunities" className="rounded-full border border-[#12352c]/15 px-4 py-2">
+            <Link href="/opportunities" className="rounded-full border border-[#182744]/15 px-4 py-2">
               Opportunities
             </Link>
-            <Link href="/missions" className="rounded-full border border-[#12352c]/15 px-4 py-2">
+            <Link href="/missions" className="rounded-full border border-[#182744]/15 px-4 py-2">
               Skill missions
             </Link>
-            <Link href="/academy" className="rounded-full border border-[#12352c]/15 px-4 py-2">
+            <Link href="/academy" className="rounded-full border border-[#182744]/15 px-4 py-2">
               Academy
             </Link>
-            <Link href="/portfolio" className="rounded-full border border-[#12352c]/15 px-4 py-2">
+            <Link href="/portfolio" className="rounded-full border border-[#182744]/15 px-4 py-2">
               My Portfolio
             </Link>
             <Link
               href={member ? "/gigs/manage" : "/login"}
-              className="rounded-full bg-[#12352c] px-4 py-2 text-white"
+              className="rounded-full bg-[#182744] px-4 py-2 text-white"
             >
               My Gigs
             </Link>
@@ -347,14 +347,14 @@ export default function GigsClient() {
         </div>
       </header>
 
-      <section className="relative overflow-hidden bg-[#12352c] text-white">
+      <section className="relative overflow-hidden bg-[#182744] text-white">
         <div
           aria-hidden="true"
-          className="absolute -right-20 -top-24 h-80 w-80 rounded-full border-[36px] border-[#d6bb7e]/15"
+          className="absolute -right-20 -top-24 h-80 w-80 rounded-full border-[36px] border-[#f0d98e]/15"
         />
 
         <div className="relative mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20">
-          <p className="text-xs font-black uppercase tracking-[0.25em] text-[#d6bb7e]">
+          <p className="text-xs font-black uppercase tracking-[0.25em] text-[#f0d98e]">
             Real work. Practical proof.
           </p>
 
@@ -371,7 +371,7 @@ export default function GigsClient() {
           <div className="mt-8 flex flex-wrap gap-3">
             <a
               href="#available-gigs"
-              className="rounded-full bg-[#d6bb7e] px-6 py-3 font-bold text-[#12352c]"
+              className="rounded-full bg-[#f0d98e] px-6 py-3 font-bold text-[#182744]"
             >
               Browse gigs
             </a>
@@ -415,14 +415,14 @@ export default function GigsClient() {
         )}
 
         {showPost && member && (
-          <section className="mb-8 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-[#12352c]/10 sm:p-7">
+          <section className="mb-8 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-[#182744]/10 sm:p-7">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <p className="text-xs font-black uppercase tracking-[0.2em] text-[#a88949]">
+                <p className="text-xs font-black uppercase tracking-[0.2em] text-[#b88618]">
                   For employers and clients
                 </p>
                 <h2 className="mt-2 text-2xl font-black">Post a gig</h2>
-                <p className="mt-2 text-sm leading-6 text-[#12352c]/65">
+                <p className="mt-2 text-sm leading-6 text-[#182744]/65">
                   Listings are reviewed before becoming public. Write a
                   clear scope and realistic budget. Do not ask applicants
                   to pay fees.
@@ -451,7 +451,7 @@ export default function GigsClient() {
                   value={draft.title}
                   onChange={(e) => updateDraft("title", e.target.value)}
                   placeholder="Example: Design a 5-page business brochure"
-                  className="rounded-xl border border-[#12352c]/20 p-3 font-normal"
+                  className="rounded-xl border border-[#182744]/20 p-3 font-normal"
                 />
               </label>
 
@@ -460,7 +460,7 @@ export default function GigsClient() {
                 <select
                   value={draft.category}
                   onChange={(e) => updateDraft("category", e.target.value)}
-                  className="rounded-xl border border-[#12352c]/20 bg-white p-3 font-normal"
+                  className="rounded-xl border border-[#182744]/20 bg-white p-3 font-normal"
                 >
                   {categories.map((item) => (
                     <option key={item}>{item}</option>
@@ -473,7 +473,7 @@ export default function GigsClient() {
                 <select
                   value={draft.workMode}
                   onChange={(e) => updateDraft("workMode", e.target.value)}
-                  className="rounded-xl border border-[#12352c]/20 bg-white p-3 font-normal"
+                  className="rounded-xl border border-[#182744]/20 bg-white p-3 font-normal"
                 >
                   <option value="REMOTE">Remote</option>
                   <option value="HYBRID">Hybrid</option>
@@ -488,7 +488,7 @@ export default function GigsClient() {
                   value={draft.location}
                   onChange={(e) => updateDraft("location", e.target.value)}
                   placeholder="Nairobi, Kenya or Remote"
-                  className="rounded-xl border border-[#12352c]/20 p-3 font-normal"
+                  className="rounded-xl border border-[#182744]/20 p-3 font-normal"
                 />
               </label>
 
@@ -497,7 +497,7 @@ export default function GigsClient() {
                 <select
                   value={draft.budgetType}
                   onChange={(e) => updateDraft("budgetType", e.target.value)}
-                  className="rounded-xl border border-[#12352c]/20 bg-white p-3 font-normal"
+                  className="rounded-xl border border-[#182744]/20 bg-white p-3 font-normal"
                 >
                   <option value="NEGOTIABLE">Negotiable</option>
                   <option value="FIXED">Fixed price (KES)</option>
@@ -515,7 +515,7 @@ export default function GigsClient() {
                   value={draft.budgetKsh}
                   onChange={(e) => updateDraft("budgetKsh", e.target.value)}
                   placeholder="e.g. 5000"
-                  className="rounded-xl border border-[#12352c]/20 p-3 font-normal"
+                  className="rounded-xl border border-[#182744]/20 p-3 font-normal"
                 />
               </label>
 
@@ -526,7 +526,7 @@ export default function GigsClient() {
                   value={draft.deadline}
                   onChange={(e) => updateDraft("deadline", e.target.value)}
                   min={new Date().toISOString().slice(0, 10)}
-                  className="rounded-xl border border-[#12352c]/20 p-3 font-normal md:max-w-xs"
+                  className="rounded-xl border border-[#182744]/20 p-3 font-normal md:max-w-xs"
                 />
               </label>
 
@@ -540,14 +540,14 @@ export default function GigsClient() {
                   value={draft.description}
                   onChange={(e) => updateDraft("description", e.target.value)}
                   placeholder="Describe the task, expected deliverables, relevant skills and how the work will be reviewed."
-                  className="rounded-xl border border-[#12352c]/20 p-3 font-normal"
+                  className="rounded-xl border border-[#182744]/20 p-3 font-normal"
                 />
               </label>
 
               <div className="md:col-span-2">
                 <button
                   disabled={busy}
-                  className="rounded-xl bg-[#12352c] px-6 py-3 font-bold text-white disabled:opacity-60"
+                  className="rounded-xl bg-[#182744] px-6 py-3 font-bold text-white disabled:opacity-60"
                 >
                   {busy ? "Submitting…" : "Submit gig for review"}
                 </button>
@@ -559,23 +559,23 @@ export default function GigsClient() {
         <section id="available-gigs">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-xs font-black uppercase tracking-[0.2em] text-[#a88949]">
+              <p className="text-xs font-black uppercase tracking-[0.2em] text-[#b88618]">
                 Browse
               </p>
               <h2 className="mt-2 text-3xl font-black">Open gigs</h2>
-              <p className="mt-2 text-sm text-[#12352c]/65">
+              <p className="mt-2 text-sm text-[#182744]/65">
                 Only approved listings appear here. Availability is not a
                 promise of selection or earnings.
               </p>
             </div>
 
-            <span className="rounded-full border border-[#12352c]/15 bg-white px-4 py-2 text-xs font-bold">
+            <span className="rounded-full border border-[#182744]/15 bg-white px-4 py-2 text-xs font-bold">
               {gigs.length} listed
             </span>
           </div>
 
-          <div className="mt-5 grid gap-3 rounded-2xl border border-[#12352c]/10 bg-white p-4 sm:grid-cols-[1fr_220px_170px]">
-            <label className="grid gap-1 text-xs font-bold uppercase tracking-wide text-[#12352c]/60">
+          <div className="mt-5 grid gap-3 rounded-2xl border border-[#182744]/10 bg-white p-4 sm:grid-cols-[1fr_220px_170px]">
+            <label className="grid gap-1 text-xs font-bold uppercase tracking-wide text-[#182744]/60">
               Search
               <input
                 value={query}
@@ -584,11 +584,11 @@ export default function GigsClient() {
                   setQuery(e.target.value);
                 }}
                 placeholder="Try Excel, design, writing…"
-                className="rounded-xl border border-[#12352c]/15 p-3 text-sm font-normal normal-case tracking-normal text-[#12352c]"
+                className="rounded-xl border border-[#182744]/15 p-3 text-sm font-normal normal-case tracking-normal text-[#182744]"
               />
             </label>
 
-            <label className="grid gap-1 text-xs font-bold uppercase tracking-wide text-[#12352c]/60">
+            <label className="grid gap-1 text-xs font-bold uppercase tracking-wide text-[#182744]/60">
               Category
               <select
                 value={category}
@@ -596,7 +596,7 @@ export default function GigsClient() {
                   setLoading(true);
                   setCategory(e.target.value);
                 }}
-                className="rounded-xl border border-[#12352c]/15 bg-white p-3 text-sm font-normal normal-case tracking-normal text-[#12352c]"
+                className="rounded-xl border border-[#182744]/15 bg-white p-3 text-sm font-normal normal-case tracking-normal text-[#182744]"
               >
                 <option value="all">All categories</option>
                 {categories.map((item) => (
@@ -605,7 +605,7 @@ export default function GigsClient() {
               </select>
             </label>
 
-            <label className="grid gap-1 text-xs font-bold uppercase tracking-wide text-[#12352c]/60">
+            <label className="grid gap-1 text-xs font-bold uppercase tracking-wide text-[#182744]/60">
               Work mode
               <select
                 value={workMode}
@@ -613,7 +613,7 @@ export default function GigsClient() {
                   setLoading(true);
                   setWorkMode(e.target.value);
                 }}
-                className="rounded-xl border border-[#12352c]/15 bg-white p-3 text-sm font-normal normal-case tracking-normal text-[#12352c]"
+                className="rounded-xl border border-[#182744]/15 bg-white p-3 text-sm font-normal normal-case tracking-normal text-[#182744]"
               >
                 <option value="all">Any mode</option>
                 <option value="REMOTE">Remote</option>
@@ -628,18 +628,18 @@ export default function GigsClient() {
               Loading open gigs…
             </div>
           ) : gigs.length === 0 ? (
-            <div className="mt-5 rounded-2xl border border-dashed border-[#12352c]/20 bg-white p-8 text-center">
+            <div className="mt-5 rounded-2xl border border-dashed border-[#182744]/20 bg-white p-8 text-center">
               <h3 className="text-lg font-black">
                 No approved gigs match yet.
               </h3>
-              <p className="mx-auto mt-2 max-w-xl text-sm leading-6 text-[#12352c]/65">
+              <p className="mx-auto mt-2 max-w-xl text-sm leading-6 text-[#182744]/65">
                 Check again later or browse the public opportunity directory
                 and build a sample project while Corevia reviews incoming
                 listings.
               </p>
               <Link
                 href="/opportunities"
-                className="mt-4 inline-flex rounded-full bg-[#12352c] px-5 py-3 text-sm font-bold text-white"
+                className="mt-4 inline-flex rounded-full bg-[#182744] px-5 py-3 text-sm font-bold text-white"
               >
                 Explore public opportunities
               </Link>
@@ -649,20 +649,20 @@ export default function GigsClient() {
               {gigs.map((gig) => (
                 <article
                   key={gig.id}
-                  className="flex flex-col rounded-3xl border border-[#12352c]/10 bg-white p-5 shadow-sm"
+                  className="flex flex-col rounded-3xl border border-[#182744]/10 bg-white p-5 shadow-sm"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="rounded-full bg-[#f7f5ef] px-3 py-1.5 text-xs font-bold">
+                    <span className="rounded-full bg-[#fbf6ea] px-3 py-1.5 text-xs font-bold">
                       {gig.category}
                     </span>
-                    <span className="text-xs text-[#12352c]/55">
+                    <span className="text-xs text-[#182744]/55">
                       {modeLabel(gig.workMode)}
                     </span>
                   </div>
 
                   <h3 className="mt-4 text-xl font-black">{gig.title}</h3>
 
-                  <p className="mt-2 whitespace-pre-line text-sm leading-6 text-[#12352c]/70">
+                  <p className="mt-2 whitespace-pre-line text-sm leading-6 text-[#182744]/70">
                     {gig.description}
                   </p>
 
@@ -672,18 +672,18 @@ export default function GigsClient() {
                     </p>
 
                     {gig.location && (
-                      <p className="text-[#12352c]/60">
+                      <p className="text-[#182744]/60">
                         Location: {gig.location}
                       </p>
                     )}
 
-                    <p className="text-xs text-[#12352c]/55">
+                    <p className="text-xs text-[#182744]/55">
                       Posted by {gig.ownerName} · {gig.applicationsCount}{" "}
                       application{gig.applicationsCount === 1 ? "" : "s"}
                     </p>
 
                     {gig.deadline && (
-                      <p className="text-xs text-[#12352c]/55">
+                      <p className="text-xs text-[#182744]/55">
                         Deadline:{" "}
                         {new Date(gig.deadline).toLocaleDateString("en-KE")}
                       </p>
@@ -709,7 +709,7 @@ export default function GigsClient() {
                             : memberPortfolioUrl,
                         );
                       }}
-                      className="w-full rounded-xl bg-[#12352c] px-5 py-3 font-bold text-white"
+                      className="w-full rounded-xl bg-[#182744] px-5 py-3 font-bold text-white"
                     >
                       {member
                         ? applyGig?.id === gig.id
@@ -721,7 +721,7 @@ export default function GigsClient() {
                     {applyGig?.id === gig.id && member && (
                       <form
                         onSubmit={submitApplication}
-                        className="mt-4 grid gap-3 rounded-xl bg-[#f7f5ef] p-4"
+                        className="mt-4 grid gap-3 rounded-xl bg-[#fbf6ea] p-4"
                       >
                         <label className="grid gap-1 text-xs font-bold">
                           Why are you a good fit?
@@ -733,7 +733,7 @@ export default function GigsClient() {
                             value={proposal}
                             onChange={(e) => setProposal(e.target.value)}
                             placeholder="Describe your relevant skills, approach and what you would deliver."
-                            className="rounded-lg border border-[#12352c]/15 bg-white p-3 text-sm font-normal"
+                            className="rounded-lg border border-[#182744]/15 bg-white p-3 text-sm font-normal"
                           />
                         </label>
 
@@ -746,18 +746,18 @@ export default function GigsClient() {
                               setPortfolioUrl(e.target.value)
                             }
                             placeholder="https://…"
-                            className="rounded-lg border border-[#12352c]/15 bg-white p-3 text-sm font-normal"
+                            className="rounded-lg border border-[#182744]/15 bg-white p-3 text-sm font-normal"
                           />
                         </label>
 
                         <button
                           disabled={busy}
-                          className="rounded-lg bg-[#b99a58] px-4 py-3 text-sm font-black text-[#12352c] disabled:opacity-60"
+                          className="rounded-lg bg-[#d7a62a] px-4 py-3 text-sm font-black text-[#182744] disabled:opacity-60"
                         >
                           {busy ? "Submitting…" : "Submit application"}
                         </button>
 
-                        <p className="text-xs leading-5 text-[#12352c]/60">
+                        <p className="text-xs leading-5 text-[#182744]/60">
                           Applying is free. Never send money to secure an
                           interview or a job.
                         </p>
@@ -771,7 +771,7 @@ export default function GigsClient() {
         </section>
       </div>
 
-      <footer className="border-t border-[#12352c]/10 bg-white px-5 py-7 text-center text-xs text-[#12352c]/55">
+      <footer className="border-t border-[#182744]/10 bg-white px-5 py-7 text-center text-xs text-[#182744]/55">
         <p className="font-bold">COREVIA HOLDINGS LTD</p>
         <p className="mt-1">
           Building Trust Through Excellence · Corevia Rise Gigs
