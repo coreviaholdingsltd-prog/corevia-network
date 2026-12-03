@@ -633,7 +633,7 @@ export default function ManageGigsClient() {
                     Listing status: {application.gig.status}
                   </p>
                   <p className="mt-2 rounded-lg bg-[#fffaf0] px-3 py-2 text-xs leading-5 text-[#182744]/75">
-                    Advertised budget: {money(application.gig.budgetKsh, application.gig.budgetType)}. This is the client's listing figure, not verified earnings or a payment guarantee.
+                    Advertised budget: {money(application.gig.budgetKsh, application.gig.budgetType)}. This is the client&apos;s listing figure, not verified earnings or a payment guarantee.
                   </p>
                   {application.status === "ACCEPTED" && (
                     <p className="mt-2 text-xs font-semibold leading-5 text-emerald-800">
