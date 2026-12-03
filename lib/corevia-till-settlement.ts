@@ -56,3 +56,43 @@ export function resolveTillWebhookStatus(
     ? "REVERSED"
     : null;
 }
+
+export const PAYSTACK_MIN_TRANSFER_KSH = 5;
+
+export function selectTillBatchAmount(amounts: number[], minimumKsh = PAYSTACK_MIN_TRANSFER_KSH) {
+  if (!Number.isFinite(minimumKsh) || minimumKsh <= 0 || amounts.length === 0) {
+    return { eligible: false, amountKsh: 0, count: 0 };
+  }
+  let total = 0;
+  let count = 0;
+  for (const value of amounts) {
+    if (!Number.isFinite(value) || value <= 0) break;
+    total = roundKsh(total + roundKsh(value));
+    count += 1;
+    if (total >= minimumKsh) return { eligible: true, amountKsh: total, count };
+  }
+  return { eligible: false, amountKsh: total, count };
+}
+
+export function buildTillBatchReference(batchId: string) {
+  const safe = batchId.replace(/[^a-zA-Z0-9_-]/g, "").toLowerCase();
+  if (!safe) throw new Error("A valid batch identifier is required.");
+  return `cvt-batch-${safe}`.slice(0, 60);
+}
+
+export type TillBatchStatus = "PROCESSING" | "REVIEW" | "SETTLED" | "FAILED" | "REVERSED";
+
+export function resolveTillBatchWebhookStatus(
+  current: TillBatchStatus,
+  event: TillTransferEvent,
+): TillBatchStatus | null {
+  if (event === "transfer.failed") {
+    return current === "PROCESSING" || current === "REVIEW" ? "FAILED" : null;
+  }
+  if (event === "transfer.success") {
+    return current === "PROCESSING" || current === "REVIEW" ? "SETTLED" : null;
+  }
+  return current === "PROCESSING" || current === "REVIEW" || current === "SETTLED"
+    ? "REVERSED"
+    : null;
+}
