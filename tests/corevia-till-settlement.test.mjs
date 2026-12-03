@@ -4,6 +4,9 @@ import {
   evaluateCoreviaTillFloat,
   matchesTillTransfer,
   resolveTillWebhookStatus,
+  selectTillBatchAmount,
+  buildTillBatchReference,
+  resolveTillBatchWebhookStatus,
 } from "../lib/corevia-till-settlement.ts";
 
 test("protects member wallet liabilities, pending payouts, company queue and fee reserve", () => {
@@ -69,11 +72,6 @@ test("accepts a late reversal after settlement and prevents duplicate reversals"
   assert.equal(resolveTillWebhookStatus("REVERSED", "transfer.reversed"), null);
 });
 
-import {
-  selectTillBatchAmount,
-  buildTillBatchReference,
-  resolveTillBatchWebhookStatus,
-} from "../lib/corevia-till-settlement.ts";
 
 test("defers small company fees until the provider minimum is reached", () => {
   assert.deepEqual(selectTillBatchAmount([2.5]), { eligible: false, amountKsh: 2.5, count: 1 });
@@ -83,6 +81,7 @@ test("defers small company fees until the provider minimum is reached", () => {
 
 test("fails closed on invalid company fee batch amounts", () => {
   assert.equal(selectTillBatchAmount([2.5, Number.NaN]).eligible, false);
+  assert.equal(selectTillBatchAmount([5, Number.NaN]).eligible, false);
   assert.equal(selectTillBatchAmount([0, 5]).eligible, false);
   assert.equal(selectTillBatchAmount([2.5], 0).eligible, false);
 });
