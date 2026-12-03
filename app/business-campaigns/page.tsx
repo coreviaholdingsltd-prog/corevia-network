@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import BusinessCampaignForm from "./BusinessCampaignForm";
 
 export const metadata: Metadata = {
   title: "Business Campaigns | Corevia Rise",
@@ -15,10 +16,7 @@ const stages = [
 ];
 
 export default function BusinessCampaignsPage() {
-  const subject = encodeURIComponent("Corevia Rise — Business Campaign Proposal");
-  const body = encodeURIComponent(
-    "Business name:\nContact person:\nBusiness email and phone:\nCampaign objective:\nTarget audience/location:\nDeliverables required:\nEstimated total budget (KES):\nPreferred campaign dates:\nHow results will be measured:\n"
-  );
+
 
   return (
     <main className="min-h-screen bg-[#fbf6ea] text-[#182744]">
@@ -34,7 +32,7 @@ export default function BusinessCampaignsPage() {
           <p className="text-xs font-black uppercase tracking-[.24em] text-[#f4d982]">For businesses and organisations</p>
           <h1 className="mt-5 max-w-4xl text-4xl font-black leading-tight sm:text-6xl">Turn your business goals into paid opportunities.</h1>
           <p className="mt-6 max-w-2xl text-lg leading-8 text-white/80">Bring Corevia a real business objective. We help shape a clear campaign brief, connect suitable contributors and measure agreed deliverables. Your campaign budget funds the work and Corevia earns a disclosed service fee.</p>
-          <a href={`mailto:coreviaholdingsltd@gmail.com?subject=${subject}&body=${body}`} className="mt-8 inline-flex rounded-full bg-[#f4d982] px-7 py-3.5 font-bold text-[#182744]">Propose a business campaign</a>
+          <a href="#proposal-form" className="mt-8 inline-flex rounded-full bg-[#f4d982] px-7 py-3.5 font-bold text-[#182744]">Propose a business campaign</a>
           <p className="mt-4 text-xs text-white/60">Submitting an enquiry is free and does not commit you to a campaign.</p>
         </div>
       </section>
@@ -56,6 +54,8 @@ export default function BusinessCampaignsPage() {
         </div>
       </section>
 
+      <BusinessCampaignForm />
+
       <section className="border-y border-[#182744]/10 bg-white">
         <div className="mx-auto grid max-w-6xl gap-8 px-5 py-12 md:grid-cols-2">
           <div>
@@ -71,7 +71,7 @@ export default function BusinessCampaignsPage() {
           <div className="rounded-3xl bg-[#182744] p-7 text-white">
             <h2 className="text-2xl font-black">Important safeguards</h2>
             <p className="mt-4 text-sm leading-7 text-white/75">No recruitment rewards, joining fees, guaranteed income or unfunded campaign promises. No contributor payout is initiated by this enquiry page. Payment collection, reconciliation and payout automation will only be enabled after the legal, operational and payment controls are approved and tested.</p>
-            <a href={`mailto:coreviaholdingsltd@gmail.com?subject=${subject}&body=${body}`} className="mt-6 inline-flex rounded-full bg-[#f4d982] px-6 py-3 font-bold text-[#182744]">Contact Corevia business team</a>
+            <a href="#proposal-form" className="mt-6 inline-flex rounded-full bg-[#f4d982] px-6 py-3 font-bold text-[#182744]">Contact Corevia business team</a>
           </div>
         </div>
       </section>
