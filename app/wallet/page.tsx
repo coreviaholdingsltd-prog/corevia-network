@@ -693,7 +693,7 @@ export default function Wallet() {
 
   if (loading) {
     return (
-      <main className="min-h-screen bg-[#f7f5ef] p-6 text-[#12352c]">
+      <main className="min-h-screen bg-[#fbf6ea] p-6 text-[#182744]">
         <div className="mx-auto max-w-3xl">
           <p>Loading your Corevia Rise wallet...</p>
         </div>
@@ -703,7 +703,7 @@ export default function Wallet() {
 
   if (!user) {
     return (
-      <main className="min-h-screen bg-[#f7f5ef] p-6 text-[#12352c]">
+      <main className="min-h-screen bg-[#fbf6ea] p-6 text-[#182744]">
         <div className="mx-auto max-w-3xl">
           <h1 className="text-3xl font-bold">Wallet</h1>
           <p className="mt-3 text-red-700">
@@ -711,7 +711,7 @@ export default function Wallet() {
           </p>
           <a
             href="/login"
-            className="mt-6 inline-block rounded-xl bg-[#12352c] px-5 py-3 font-semibold text-white"
+            className="mt-6 inline-block rounded-xl bg-[#182744] px-5 py-3 font-semibold text-white"
           >
             Sign In
           </a>
@@ -744,19 +744,19 @@ export default function Wallet() {
     transferError || pendingTransferState.error;
 
   return (
-    <main className="min-h-screen bg-[#f7f5ef] p-4 text-[#12352c] sm:p-6">
+    <main className="min-h-screen bg-[#fbf6ea] p-4 text-[#182744] sm:p-6">
       <div className="mx-auto max-w-3xl">
-        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#b99a58]">
+        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#d7a62a]">
           Corevia Rise
         </p>
 
         <h1 className="mt-2 text-3xl font-bold">Wallet</h1>
-        <p className="mt-2 text-sm text-[#12352c]/70">
+        <p className="mt-2 text-sm text-[#182744]/70">
           Manage your membership and member wallet transactions.
         </p>
 
-        <section className="mt-8 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-[#12352c]/10 sm:p-6">
-          <p className="text-sm text-[#12352c]/60">
+        <section className="mt-8 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-[#182744]/10 sm:p-6">
+          <p className="text-sm text-[#182744]/60">
             Membership status
           </p>
           <p className="mt-2 text-2xl font-bold">
@@ -777,11 +777,11 @@ export default function Wallet() {
               </div>
             </div>
           ) : (
-            <div className="mt-6 rounded-2xl border border-[#b99a58]/30 bg-[#f7f5ef] p-5">
+            <div className="mt-6 rounded-2xl border border-[#d7a62a]/30 bg-[#fbf6ea] p-5">
               <h2 className="text-xl font-bold">
                 Activate Membership
               </h2>
-              <p className="mt-2 text-sm leading-6 text-[#12352c]/70">
+              <p className="mt-2 text-sm leading-6 text-[#182744]/70">
                 The one-time Corevia Rise activation fee is KES 1,000.
                 If you have already paid, verify that payment before
                 paying again.
@@ -791,7 +791,7 @@ export default function Wallet() {
                 type="button"
                 onClick={activateMembership}
                 disabled={busy}
-                className="mt-5 w-full rounded-xl bg-[#12352c] px-5 py-3.5 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60"
+                className="mt-5 w-full rounded-xl bg-[#182744] px-5 py-3.5 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {paying
                   ? "Opening Paystack..."
@@ -802,7 +802,7 @@ export default function Wallet() {
                 type="button"
                 onClick={checkPaidMembership}
                 disabled={busy}
-                className="mt-3 w-full rounded-xl border-2 border-[#b99a58] bg-white px-5 py-3.5 font-semibold text-[#12352c] disabled:cursor-not-allowed disabled:opacity-60"
+                className="mt-3 w-full rounded-xl border-2 border-[#d7a62a] bg-white px-5 py-3.5 font-semibold text-[#182744] disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {checkingPayment
                   ? "Checking Payment..."
@@ -832,10 +832,10 @@ export default function Wallet() {
 
         {active && (
           <>
-            <section className="mt-6 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-[#12352c]/10 sm:p-6">
+            <section className="mt-6 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-[#182744]/10 sm:p-6">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <p className="text-sm text-[#12352c]/60">
+                  <p className="text-sm text-[#182744]/60">
                     Available wallet balance
                   </p>
 
@@ -870,7 +870,7 @@ export default function Wallet() {
                       });
                   }}
                   disabled={walletSummaryLoading}
-                  className="rounded-xl border border-[#12352c]/20 px-4 py-2 text-sm font-semibold disabled:opacity-60"
+                  className="rounded-xl border border-[#182744]/20 px-4 py-2 text-sm font-semibold disabled:opacity-60"
                 >
                   {walletSummaryLoading ? "Refreshing..." : "Refresh"}
                 </button>
@@ -882,18 +882,18 @@ export default function Wallet() {
                 </div>
               )}
 
-              <p className="mt-4 text-xs leading-5 text-[#12352c]/60">
+              <p className="mt-4 text-xs leading-5 text-[#182744]/60">
                 Your displayed balance is read from the wallet service.
                 A transfer is only confirmed when the server returns a
                 successful response.
               </p>
             </section>
 
-            <section className="mt-6 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-[#12352c]/10 sm:p-6">
+            <section className="mt-6 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-[#182744]/10 sm:p-6">
               <h2 className="text-xl font-bold">
                 Send Money to a Member
               </h2>
-              <p className="mt-2 text-sm leading-6 text-[#12352c]/70">
+              <p className="mt-2 text-sm leading-6 text-[#182744]/70">
                 Enter the recipient&apos;s referral code and the amount
                 they should receive. The 0.50% transfer fee is charged
                 on top of the amount you send.
@@ -926,7 +926,7 @@ export default function Wallet() {
                     }
                     disabled={sendingTransfer || Boolean(pendingTransfer)}
                     required
-                    className="w-full rounded-xl border border-[#12352c]/20 bg-white px-4 py-3 text-[#12352c] outline-none focus:border-[#b99a58] disabled:bg-gray-100"
+                    className="w-full rounded-xl border border-[#182744]/20 bg-white px-4 py-3 text-[#182744] outline-none focus:border-[#d7a62a] disabled:bg-gray-100"
                   />
                 </div>
 
@@ -950,12 +950,12 @@ export default function Wallet() {
                     }
                     disabled={sendingTransfer || Boolean(pendingTransfer)}
                     required
-                    className="w-full rounded-xl border border-[#12352c]/20 bg-white px-4 py-3 text-[#12352c] outline-none focus:border-[#b99a58] disabled:bg-gray-100"
+                    className="w-full rounded-xl border border-[#182744]/20 bg-white px-4 py-3 text-[#182744] outline-none focus:border-[#d7a62a] disabled:bg-gray-100"
                   />
                 </div>
 
                 {amountTextIsValid && (
-                  <div className="rounded-2xl bg-[#f7f5ef] p-4 text-sm">
+                  <div className="rounded-2xl bg-[#fbf6ea] p-4 text-sm">
                     <div className="flex justify-between gap-4">
                       <span>Recipient receives</span>
                       <span className="font-semibold">
@@ -968,7 +968,7 @@ export default function Wallet() {
                         {formatKES(previewFeeCents / 100)}
                       </span>
                     </div>
-                    <div className="mt-3 flex justify-between gap-4 border-t border-[#12352c]/15 pt-3">
+                    <div className="mt-3 flex justify-between gap-4 border-t border-[#182744]/15 pt-3">
                       <span className="font-bold">
                         Total debited from you
                       </span>
@@ -996,7 +996,7 @@ export default function Wallet() {
                     !recipientCode.trim() ||
                     !transferAmount.trim()
                   }
-                  className="w-full rounded-xl bg-[#12352c] px-5 py-3.5 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60"
+                  className="w-full rounded-xl bg-[#182744] px-5 py-3.5 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {sendingTransfer
                     ? "Processing Transfer..."
@@ -1025,18 +1025,18 @@ export default function Wallet() {
               )}
             </section>
 
-            <section className="mt-6 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-[#12352c]/10 sm:p-6">
+            <section className="mt-6 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-[#182744]/10 sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-xl font-bold">
                   Recent Wallet Transactions
                 </h2>
-                <span className="text-xs text-[#12352c]/60">
+                <span className="text-xs text-[#182744]/60">
                   Latest 20
                 </span>
               </div>
 
               {isWalletSummaryLoading && (
-                <p className="mt-4 text-sm text-[#12352c]/70">
+                <p className="mt-4 text-sm text-[#182744]/70">
                   Loading transactions...
                 </p>
               )}
@@ -1044,7 +1044,7 @@ export default function Wallet() {
               {!isWalletSummaryLoading &&
                 walletSummary &&
                 walletSummary.transactions.length === 0 && (
-                  <p className="mt-4 text-sm text-[#12352c]/70">
+                  <p className="mt-4 text-sm text-[#182744]/70">
                     No wallet transactions have been recorded yet.
                   </p>
                 )}
@@ -1052,7 +1052,7 @@ export default function Wallet() {
               {!isWalletSummaryLoading &&
                 walletSummary &&
                 walletSummary.transactions.length > 0 && (
-                  <div className="mt-4 divide-y divide-[#12352c]/10">
+                  <div className="mt-4 divide-y divide-[#182744]/10">
                     {walletSummary.transactions.map((transaction) => (
                       <div
                         key={transaction.id}
@@ -1064,12 +1064,12 @@ export default function Wallet() {
                               {transaction.description ||
                                 transactionLabel(transaction.type)}
                             </p>
-                            <p className="mt-1 text-xs text-[#12352c]/60">
+                            <p className="mt-1 text-xs text-[#182744]/60">
                               {new Date(
                                 transaction.createdAt,
                               ).toLocaleString("en-KE")}
                             </p>
-                            <p className="mt-1 break-all text-xs text-[#12352c]/60">
+                            <p className="mt-1 break-all text-xs text-[#182744]/60">
                               Ref: {transaction.reference}
                             </p>
                           </div>
@@ -1097,7 +1097,7 @@ export default function Wallet() {
                 )}
 
               {!walletSummary && !isWalletSummaryLoading && (
-                <p className="mt-4 text-sm text-[#12352c]/70">
+                <p className="mt-4 text-sm text-[#182744]/70">
                   Wallet information is not available. Use Refresh to try again.
                 </p>
               )}
@@ -1107,7 +1107,7 @@ export default function Wallet() {
 
         <a
           href="/dashboard"
-          className="mt-6 block rounded-xl border border-[#12352c]/15 bg-white px-5 py-3 text-center text-sm font-semibold underline"
+          className="mt-6 block rounded-xl border border-[#182744]/15 bg-white px-5 py-3 text-center text-sm font-semibold underline"
         >
           Back to Dashboard
         </a>
