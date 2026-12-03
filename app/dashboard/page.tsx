@@ -124,6 +124,7 @@ const navigation = [
   { href: "/opportunities", label: "Opportunities", icon: "✧" },
   { href: "/missions", label: "Skill Missions", icon: "◎" },
   { href: "/gigs", label: "Rise Gigs", icon: "▣" },
+  { href: "/earn", label: "Corevia Earn", icon: "↗" },
   { href: "/gigs/manage", label: "My Applications", icon: "☷" },
   { href: "/portfolio", label: "My Portfolio", icon: "▧" },
 ];
@@ -489,6 +490,7 @@ export default function Dashboard() {
           { href: "/wallet", label: "Wallet", icon: "◈" },
           { href: "/academy", label: "Learn", icon: "▤" },
           { href: "/opportunities", label: "Explore", icon: "✧" },
+          { href: "/earn", label: "Earn", icon: "↗" },
           { href: "/gigs", label: "Gigs", icon: "▣" },
         ].map((item) => (
           <Link key={item.href} href={item.href} className={`flex flex-col items-center gap-1 rounded-lg py-1 text-[9px] font-semibold ${item.href === "/dashboard" ? "text-[#986b14]" : "text-[#263c61]/55"}`}>
