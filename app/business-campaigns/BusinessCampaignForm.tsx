@@ -21,7 +21,8 @@ export default function BusinessCampaignForm() {
     event.preventDefault();
     setBusy(true);
     setResult(null);
-    const form = new FormData(event.currentTarget);
+    const formElement = event.currentTarget;
+    const form = new FormData(formElement);
     const payload = Object.fromEntries(form.entries());
     try {
       const response = await fetch("/api/business-campaigns", {
@@ -32,7 +33,7 @@ export default function BusinessCampaignForm() {
       const data = await response.json() as Submission;
       if (!response.ok) throw new Error(data.error || "Submission failed.");
       setResult(data);
-      if (data.submitted) event.currentTarget.reset();
+      if (data.submitted) formElement.reset();
     } catch (error) {
       setResult({ error: error instanceof Error ? error.message : "Please try again." });
     } finally {
