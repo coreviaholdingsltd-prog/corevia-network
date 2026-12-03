@@ -6,7 +6,9 @@ if (process.platform === "win32") {
   setDefaultResultOrder("ipv4first");
 }
 
-// Runtime queries prefer the pooled URL; PRISMA_DATABASE_URL is reserved for direct migrations.\nconst connectionString = process.env.DATABASE_URL || process.env.PRISMA_DATABASE_URL;
+// Runtime queries prefer the pooled URL; PRISMA_DATABASE_URL is reserved for direct migrations.
+const connectionString =
+  process.env.DATABASE_URL || process.env.PRISMA_DATABASE_URL;
 
 if (!connectionString) {
   throw new Error("DATABASE_URL is not configured for Prisma.");
