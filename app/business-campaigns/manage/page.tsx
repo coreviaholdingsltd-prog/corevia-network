@@ -33,7 +33,6 @@ export default function CampaignDeskPage() {
   const [saving, setSaving] = useState("");
 
   const load = useCallback(async () => {
-    setLoading(true);
     setError("");
     try {
       const response = await fetch("/api/business-campaigns", { cache: "no-store" });
@@ -75,7 +74,7 @@ export default function CampaignDeskPage() {
       <header className="border-b border-[#182744]/10 bg-white">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4">
           <Link href="/business-campaigns" className="font-black">COREVIA / CAMPAIGN DESK</Link>
-          <button onClick={() => void load()} className="rounded-full border border-[#182744]/20 px-4 py-2 text-sm font-semibold">Refresh</button>
+          <button onClick={() => { setLoading(true); void load(); }} className="rounded-full border border-[#182744]/20 px-4 py-2 text-sm font-semibold">Refresh</button>
         </div>
       </header>
       <section className="mx-auto max-w-7xl px-5 py-10">
