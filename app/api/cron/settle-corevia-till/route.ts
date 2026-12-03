@@ -1,6 +1,12 @@
+import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { evaluateCoreviaTillFloat, matchesTillTransfer } from "@/lib/corevia-till-settlement";
+import {
+  buildTillBatchReference,
+  evaluateCoreviaTillFloat,
+  matchesTillTransfer,
+  selectTillBatchAmount,
+} from "@/lib/corevia-till-settlement";
 import { isPaystackKeyCompatibleWithDeployment } from "@/lib/paystack-key-environment.mjs";
 
 export const runtime = "nodejs";
@@ -19,18 +25,28 @@ type TransferPayload = {
 };
 
 const money = (value: unknown) => Math.round(Number(value) * 100) / 100;
+const MINIMUM_REJECTION = "The minimum amount you may send in a single transfer at this time is: 5.00 KES.";
 
-/**
- * Company Till remittance is deliberately independent of member withdrawals.
- * It is disabled unless an operator has provisioned the Paystack MPTILL
- * recipient and explicitly enabled this worker after float verification.
- */
+async function verifyTransfer(secretKey: string, reference: string, amount: number) {
+  const response = await fetch(
+    `https://api.paystack.co/transfer/verify/${encodeURIComponent(reference)}`,
+    { headers: { Authorization: `Bearer ${secretKey}` }, cache: "no-store", signal: AbortSignal.timeout(15000) },
+  );
+  if (!response.ok) return null;
+  const payload = await response.json() as TransferPayload;
+  const transfer = payload.data;
+  if (payload.status !== true || !transfer || !matchesTillTransfer(
+    { reference, amountKsh: amount, currency: "KES" }, transfer,
+  )) return null;
+  return String(transfer.status ?? "").toLowerCase();
+}
+
+/** Company-only fee remittance. Member payout processing is deliberately untouched. */
 export async function GET(request: Request) {
   const cronSecret = process.env.CRON_SECRET;
   if (!cronSecret || request.headers.get("authorization") !== `Bearer ${cronSecret}`) {
     return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
   }
-
   if (process.env.COREVIA_TILL_SETTLEMENT_ENABLED !== "true") {
     return NextResponse.json({ enabled: false, message: "Till settlement worker is disabled." });
   }
@@ -41,17 +57,10 @@ export async function GET(request: Request) {
   if (!secretKey || !recipientCode || !Number.isFinite(feeReserve) || feeReserve <= 0) {
     return NextResponse.json({ error: "Till recipient, Paystack key, and positive transfer-fee reserve are required." }, { status: 503 });
   }
-
-  // Never allow a test key in Production or a live key in Preview.
   if (!isPaystackKeyCompatibleWithDeployment(process.env.VERCEL_ENV, secretKey)) {
-    console.error("Corevia Till settlement blocked: Paystack key mode does not match this deployment environment.");
     return NextResponse.json({ error: "Paystack key mode does not match this deployment environment." }, { status: 503 });
   }
-
-  if (
-    process.env.COREVIA_TILL_FEE_TRANSFER_READY !== "true" ||
-    process.env.COREVIA_PAYSTACK_FLOAT_READY !== "true"
-  ) {
+  if (process.env.COREVIA_TILL_FEE_TRANSFER_READY !== "true" || process.env.COREVIA_PAYSTACK_FLOAT_READY !== "true") {
     return NextResponse.json({ error: "Till settlement readiness and protected float approval are required." }, { status: 503 });
   }
 
@@ -62,81 +71,88 @@ export async function GET(request: Request) {
       `;
       if (!locks[0]?.locked) return { skipped: "another_worker_running" };
 
-      // Never resubmit PROCESSING rows. A timed-out provider response is
-      // reconciled by reference on a later run, preventing duplicate transfers.
-      const unresolved = await tx.coreviaTillSettlement.findFirst({
+      const unresolvedBatch = await tx.coreviaTillSettlementBatch.findFirst({
         where: { status: { in: ["PROCESSING", "REVIEW"] } },
         orderBy: { initiatedAt: "asc" },
       });
-      if (unresolved?.status === "REVIEW") {
-        return { skipped: "manual_review_blocks_further_till_transfers", reference: unresolved.reference };
+      if (unresolvedBatch?.status === "REVIEW") {
+        return { skipped: "manual_review_blocks_further_till_transfers", reference: unresolvedBatch.reference };
       }
-      if (unresolved) {
-        const verification = await fetch(
-          `https://api.paystack.co/transfer/verify/${encodeURIComponent(unresolved.reference)}`,
-          {
-            headers: { Authorization: `Bearer ${secretKey}` },
-            cache: "no-store",
-            signal: AbortSignal.timeout(15000),
-          },
-        );
-        if (!verification.ok) {
-          return { skipped: "existing_transfer_verification_pending", reference: unresolved.reference };
-        }
-        const verified = await verification.json() as { status?: boolean; data?: { reference?: string; status?: string; amount?: number; currency?: string } };
-        const transfer = verified.data;
-        if (!transfer || verified.status !== true || !matchesTillTransfer(
-          { reference: unresolved.reference, amountKsh: Number(unresolved.amount), currency: unresolved.currency },
-          transfer,
-        )) {
-          return { skipped: "existing_transfer_verification_unconfirmed", reference: unresolved.reference };
-        }
-        const providerStatus = String(transfer.status ?? "").toLowerCase();
+      if (unresolvedBatch) {
+        const providerStatus = await verifyTransfer(secretKey, unresolvedBatch.reference, money(unresolvedBatch.amount));
+        if (!providerStatus) return { skipped: "existing_batch_verification_unconfirmed", reference: unresolvedBatch.reference };
         const terminal = providerStatus === "success" ? "SETTLED"
           : providerStatus === "failed" ? "FAILED"
           : providerStatus === "reversed" ? "REVERSED" : null;
-        if (terminal) {
-          await tx.coreviaTillSettlement.updateMany({
-            where: { id: unresolved.id, status: "PROCESSING" },
-            data: { status: terminal, settledAt: new Date(), lastError: null },
-          });
-          return { outcome: terminal.toLowerCase(), reference: unresolved.reference };
-        }
-        return { skipped: "existing_transfer_still_pending", reference: unresolved.reference };
+        if (!terminal) return { skipped: "existing_batch_still_pending", reference: unresolvedBatch.reference };
+        await tx.coreviaTillSettlementBatch.updateMany({
+          where: { id: unresolvedBatch.id, status: "PROCESSING" },
+          data: { status: terminal, settledAt: new Date(), lastError: null },
+        });
+        await tx.coreviaTillSettlement.updateMany({
+          where: { batchId: unresolvedBatch.id, status: { in: terminal === "REVERSED" ? ["PROCESSING", "REVIEW", "SETTLED"] : ["PROCESSING", "REVIEW"] } },
+          data: { status: terminal, settledAt: new Date(), lastError: null },
+        });
+        return { outcome: terminal.toLowerCase(), reference: unresolvedBatch.reference };
       }
 
-      const candidate = await tx.coreviaTillSettlement.findFirst({
-        where: { status: "PENDING", currency: "KES" },
-        orderBy: { createdAt: "asc" },
+      const unresolvedChild = await tx.coreviaTillSettlement.findFirst({
+        where: { batchId: null, status: { in: ["PROCESSING", "REVIEW"] } },
+        orderBy: { initiatedAt: "asc" },
       });
-      if (!candidate) return { skipped: "no_pending_company_settlements" };
-
-      const amount = money(candidate.amount);
-      if (!Number.isFinite(amount) || amount <= 0) {
-        await tx.coreviaTillSettlement.update({
-          where: { id: candidate.id },
-          data: { status: "REVIEW", lastError: "Invalid or non-positive settlement amount." },
+      if (unresolvedChild?.status === "PROCESSING") {
+        const providerStatus = await verifyTransfer(secretKey, unresolvedChild.reference, money(unresolvedChild.amount));
+        if (!providerStatus) return { skipped: "existing_transfer_verification_unconfirmed", reference: unresolvedChild.reference };
+        const terminal = providerStatus === "success" ? "SETTLED"
+          : providerStatus === "failed" ? "FAILED"
+          : providerStatus === "reversed" ? "REVERSED" : null;
+        if (!terminal) return { skipped: "existing_transfer_still_pending", reference: unresolvedChild.reference };
+        await tx.coreviaTillSettlement.updateMany({
+          where: { id: unresolvedChild.id, status: "PROCESSING" },
+          data: { status: terminal, settledAt: new Date(), lastError: null },
         });
-        return { skipped: "invalid_settlement_amount" };
+        return { outcome: terminal.toLowerCase(), reference: unresolvedChild.reference };
+      }
+      if (unresolvedChild?.status === "REVIEW") {
+        const safelyRecoverable = unresolvedChild.lastError === MINIMUM_REJECTION && !unresolvedChild.transferCode;
+        if (!safelyRecoverable) {
+          return { skipped: "manual_review_blocks_further_till_transfers", reference: unresolvedChild.reference };
+        }
+        await tx.coreviaTillSettlement.updateMany({
+          where: { id: unresolvedChild.id, status: "REVIEW", transferCode: null, lastError: MINIMUM_REJECTION },
+          data: { status: "PENDING", lastError: null },
+        });
+      }
+
+      const candidates = await tx.coreviaTillSettlement.findMany({
+        where: { status: "PENDING", batchId: null, currency: "KES" },
+        orderBy: [{ createdAt: "asc" }, { id: "asc" }],
+        take: 100,
+      });
+      if (!candidates.length) return { skipped: "no_pending_company_settlements" };
+
+      const amounts = candidates.map((item) => money(item.amount));
+      const selection = selectTillBatchAmount(amounts);
+      if (!selection.eligible) {
+        return { skipped: "below_provider_minimum_deferred", queuedAmountKsh: selection.amountKsh, minimumKsh: 5 };
+      }
+      const selected = candidates.slice(0, selection.count);
+      const totalKsh = money(selected.reduce((sum, item) => sum + money(item.amount), 0));
+      if (totalKsh !== selection.amountKsh || selected.some((item) => !Number.isFinite(money(item.amount)) || money(item.amount) <= 0)) {
+        return { skipped: "invalid_batch_amounts" };
       }
 
       const [balanceResponse, walletLiabilities, pendingPayouts, queuedTill] = await Promise.all([
         fetch("https://api.paystack.co/balance", {
-          headers: { Authorization: `Bearer ${secretKey}` },
-          cache: "no-store",
-          signal: AbortSignal.timeout(12000),
+          headers: { Authorization: `Bearer ${secretKey}` }, cache: "no-store", signal: AbortSignal.timeout(12000),
         }),
         tx.wallet.aggregate({ _sum: { balance: true } }),
-        tx.withdrawal.aggregate({
-          where: { status: { in: ["PENDING", "PROCESSING"] } },
-          _sum: { netAmount: true },
-        }),
+        tx.withdrawal.aggregate({ where: { status: { in: ["PENDING", "PROCESSING"] } }, _sum: { netAmount: true } }),
         tx.coreviaTillSettlement.aggregate({
           where: { status: { in: ["PENDING", "PROCESSING", "REVIEW"] }, currency: "KES" },
           _sum: { amount: true },
         }),
       ]);
-
       if (!balanceResponse.ok) return { skipped: "paystack_balance_unavailable" };
       const balancePayload = await balanceResponse.json();
       const kes = Array.isArray(balancePayload?.data)
@@ -146,92 +162,70 @@ export async function GET(request: Request) {
       const wallets = Number(walletLiabilities._sum.balance ?? 0);
       const payouts = Number(pendingPayouts._sum.netAmount ?? 0);
       const companyQueue = Number(queuedTill._sum.amount ?? 0);
-      if ([balanceSubunits, wallets, payouts, companyQueue].some((v) => !Number.isFinite(v) || v < 0)) {
+      if ([balanceSubunits, wallets, payouts, companyQueue].some((value) => !Number.isFinite(value) || value < 0)) {
         return { skipped: "invalid_float_data" };
       }
-
       const floatCheck = evaluateCoreviaTillFloat({
-        balanceSubunits,
-        walletLiabilitiesKsh: wallets,
-        pendingPayoutsKsh: payouts,
-        queuedTillSettlementsKsh: companyQueue,
-        feeReserveKsh: feeReserve,
+        balanceSubunits, walletLiabilitiesKsh: wallets, pendingPayoutsKsh: payouts,
+        queuedTillSettlementsKsh: companyQueue, feeReserveKsh: feeReserve,
       });
       if (balancePayload?.status !== true || !floatCheck.ok) {
-        return {
-          skipped: floatCheck.reason ?? "insufficient_protected_float",
-          availableKsh: floatCheck.availableKsh,
-          requiredKsh: floatCheck.requiredKsh,
-        };
+        return { skipped: floatCheck.reason ?? "insufficient_protected_float", availableKsh: floatCheck.availableKsh, requiredKsh: floatCheck.requiredKsh };
       }
 
-      const claimed = await tx.coreviaTillSettlement.updateMany({
-        where: { id: candidate.id, status: "PENDING" },
+      const batchId = `cvtb_${randomUUID().replace(/-/g, "")}`;
+      const reference = buildTillBatchReference(batchId);
+      const batch = await tx.coreviaTillSettlementBatch.create({
         data: {
-          status: "PROCESSING",
-          recipientCode,
-          initiatedAt: new Date(),
-          attempts: { increment: 1 },
-          lastError: null,
+          id: batchId, reference, amount: totalKsh, currency: "KES",
+          recipientCode, status: "PROCESSING", initiatedAt: new Date(), attempts: 1,
         },
       });
-      if (claimed.count !== 1) return { skipped: "settlement_claim_lost" };
+      const claimed = await tx.coreviaTillSettlement.updateMany({
+        where: { id: { in: selected.map((item) => item.id) }, status: "PENDING", batchId: null },
+        data: { status: "PROCESSING", batchId: batch.id, recipientCode, initiatedAt: new Date(), attempts: { increment: 1 }, lastError: null },
+      });
+      if (claimed.count !== selected.length) throw new Error("Company fee batch claim was incomplete; transaction rolled back.");
 
-      // The database advisory lock remains held through this request. On a
-      // timeout, keep PROCESSING and verify by reference; never blindly retry.
       const response = await fetch("https://api.paystack.co/transfer", {
         method: "POST",
-        headers: {
-          Authorization: `Bearer ${secretKey}`,
-          "Content-Type": "application/json",
-        },
+        headers: { Authorization: `Bearer ${secretKey}`, "Content-Type": "application/json" },
         body: JSON.stringify({
-          source: "balance",
-          amount: Math.round(amount * 100),
-          recipient: recipientCode,
-          reference: candidate.reference,
-          reason: "Corevia Holdings Ltd company revenue remittance to Till 6959300",
+          source: "balance", amount: Math.round(totalKsh * 100), recipient: recipientCode,
+          reference, reason: "Corevia Holdings Ltd aggregated company revenue remittance to Till 6959300",
         }),
-        cache: "no-store",
-        signal: AbortSignal.timeout(20000),
+        cache: "no-store", signal: AbortSignal.timeout(20000),
       });
-
       let payload: TransferPayload | null = null;
       try { payload = await response.json() as TransferPayload; } catch { /* ambiguous provider response */ }
       if (!response.ok || payload?.status !== true || !payload.data?.reference) {
-        // A provider rejection with a definitive HTTP response is held for
-        // review; transport/parse ambiguity stays PROCESSING for verification.
         if (response.status >= 400 && response.status < 500 && payload?.status === false) {
-          await tx.coreviaTillSettlement.update({
-            where: { id: candidate.id },
-            data: { status: "REVIEW", lastError: String(payload.message ?? "Paystack rejected Till transfer.") },
-          });
-          return { outcome: "provider_rejected_review", reference: candidate.reference };
+          const error = String(payload.message ?? "Paystack rejected company Till batch.");
+          await tx.coreviaTillSettlementBatch.update({ where: { id: batch.id }, data: { status: "REVIEW", lastError: error } });
+          await tx.coreviaTillSettlement.updateMany({ where: { batchId: batch.id, status: "PROCESSING" }, data: { status: "REVIEW", lastError: error } });
+          return { outcome: "provider_rejected_review", reference, amountKsh: totalKsh };
         }
-        return { outcome: "provider_response_ambiguous_reconcile_by_reference", reference: candidate.reference };
+        return { outcome: "provider_response_ambiguous_reconcile_by_reference", reference, amountKsh: totalKsh };
       }
-
       if (!matchesTillTransfer(
-        { reference: candidate.reference, amountKsh: amount, currency: "KES" },
+        { reference, amountKsh: totalKsh, currency: "KES" },
         { reference: payload.data.reference, amount: payload.data.amount, currency: payload.data.currency ?? "KES" },
       )) {
-        await tx.coreviaTillSettlement.update({
-          where: { id: candidate.id },
-          data: { status: "REVIEW", transferCode: payload.data.transfer_code ?? null, lastError: "Provider response did not match settlement reference, amount, or currency." },
+        const error = "Provider response did not match batch reference, amount, or currency.";
+        await tx.coreviaTillSettlementBatch.update({
+          where: { id: batch.id }, data: { status: "REVIEW", transferCode: payload.data.transfer_code ?? null, lastError: error },
         });
-        return { outcome: "provider_response_mismatch_review", reference: candidate.reference };
+        await tx.coreviaTillSettlement.updateMany({ where: { batchId: batch.id, status: "PROCESSING" }, data: { status: "REVIEW", lastError: error } });
+        return { outcome: "provider_response_mismatch_review", reference };
       }
-
-      await tx.coreviaTillSettlement.update({
-        where: { id: candidate.id },
-        data: { transferCode: payload.data.transfer_code ?? null, lastError: null },
+      await tx.coreviaTillSettlementBatch.update({
+        where: { id: batch.id }, data: { transferCode: payload.data.transfer_code ?? null, lastError: null },
       });
-      return { outcome: "submitted_pending_provider_confirmation", reference: candidate.reference, amountKsh: amount };
+      return { outcome: "submitted_pending_provider_confirmation", reference, amountKsh: totalKsh, childCount: selected.length };
     }, { maxWait: 10000, timeout: 45000 });
-
     return NextResponse.json(result);
   } catch (error) {
-    console.error("Corevia Till settlement worker failed:", error);
-    return NextResponse.json({ error: "Till settlement worker failed safely. Any submitted transfer remains reserved for reconciliation." }, { status: 500 });
+    console.error("Corevia Till batch settlement worker failed:", error);
+    return NextResponse.json({ error: "Till settlement worker failed safely. Any submitted batch remains reserved for reconciliation." }, { status: 500 });
   }
 }
