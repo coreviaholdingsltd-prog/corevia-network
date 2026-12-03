@@ -48,6 +48,8 @@ export default function CampaignDeskPage() {
     }
   }, []);
 
+  // This effect starts an asynchronous request; state updates occur only after its network response.
+  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => { void load(); }, [load]);
 
   async function save(id: string) {
