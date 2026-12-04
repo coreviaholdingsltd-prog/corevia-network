@@ -4,7 +4,10 @@ import { FormEvent, useMemo, useState } from "react";
 
 type Submission = { submitted?: boolean; reference?: string; message?: string; error?: string; pricing?: { serviceTier: string; serviceFeePercent: number; contributorBudgetKsh: number; serviceFeeKsh: number; totalAmountKsh: number; currency: string } };
 
-const tiers = [
+type ServiceTier = "STARTER" | "PREMIUM" | "ENTERPRISE";
+type TierOption = { id: ServiceTier; name: string; rate: number; label: string; benefits: readonly string[]; recommended?: boolean };
+
+const tiers: TierOption[] = [
   { id: "STARTER", name: "Starter", rate: 10, label: "Essential support", benefits: ["Campaign listing and basic setup", "Standard content-risk screening", "Basic progress tracking", "Standard support"] },
   { id: "PREMIUM", name: "Premium", rate: 15, label: "Enhanced support", benefits: ["Everything in Starter", "Enhanced campaign presentation", "Priority review and support", "Detailed progress reporting", "Additional campaign guidance"], recommended: true },
   { id: "ENTERPRISE", name: "Enterprise", rate: 20, label: "Advanced business support", benefits: ["Everything in Premium", "Dedicated campaign coordination", "Tailored campaign planning", "Advanced reporting and performance reviews", "Priority coordination for larger campaigns"] },
