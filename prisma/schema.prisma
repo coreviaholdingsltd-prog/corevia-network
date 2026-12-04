@@ -699,7 +699,7 @@ model CampaignDeliverySubmission {
   id             String   @id @default(cuid())
   proposalId     String
   contributorId  String
-  assignmentId   String
+  assignmentId   String?
   title          String
   description    String   @db.Text
   evidenceUrls   String[] @default([])
