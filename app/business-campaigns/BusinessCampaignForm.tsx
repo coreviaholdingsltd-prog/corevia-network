@@ -1,21 +1,32 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useMemo, useState } from "react";
 
-type Submission = { submitted?: boolean; reference?: string; message?: string; error?: string };
+type Submission = { submitted?: boolean; reference?: string; message?: string; error?: string; pricing?: { serviceTier: string; serviceFeePercent: number; contributorBudgetKsh: number; serviceFeeKsh: number; totalAmountKsh: number; currency: string } };
+
+const tiers = [
+  { id: "STARTER", name: "Starter", rate: 10, label: "Essential support", benefits: ["Campaign listing and basic setup", "Standard content-risk screening", "Basic progress tracking", "Standard support"] },
+  { id: "PREMIUM", name: "Premium", rate: 15, label: "Enhanced support", benefits: ["Everything in Starter", "Enhanced campaign presentation", "Priority review and support", "Detailed progress reporting", "Additional campaign guidance"], recommended: true },
+  { id: "ENTERPRISE", name: "Enterprise", rate: 20, label: "Advanced business support", benefits: ["Everything in Premium", "Dedicated campaign coordination", "Tailored campaign planning", "Advanced reporting and performance reviews", "Priority coordination for larger campaigns"] },
+] as const;
+const formatKsh = (value: number) => new Intl.NumberFormat("en-KE", { style: "currency", currency: "KES", maximumFractionDigits: 2 }).format(value);
 
 const fields = [
   { name: "businessName", label: "Business or organisation name", type: "text", required: true },
   { name: "contactName", label: "Contact person", type: "text", required: true },
   { name: "contactEmail", label: "Business contact email", type: "email", required: true },
   { name: "contactPhone", label: "Phone number (optional)", type: "tel", required: false },
-  { name: "budgetKsh", label: "Total proposed campaign budget (KES)", type: "number", required: true },
+  { name: "budgetKsh", label: "Contributor campaign budget (KES)", type: "number", required: true },
   { name: "preferredDates", label: "Preferred campaign dates (optional)", type: "text", required: false },
 ] as const;
 
 export default function BusinessCampaignForm() {
   const [result, setResult] = useState<Submission | null>(null);
   const [busy, setBusy] = useState(false);
+  const [serviceTier, setServiceTier] = useState<"STARTER" | "PREMIUM" | "ENTERPRISE">("PREMIUM");
+  const [budget, setBudget] = useState("10000");
+  const selectedTier = tiers.find((tier) => tier.id === serviceTier)!;
+  const pricing = useMemo(() => { const contributorBudgetKsh = Math.max(0, Number(budget) || 0); const serviceFeeKsh = Math.round((contributorBudgetKsh * selectedTier.rate / 100 + Number.EPSILON) * 100) / 100; return { contributorBudgetKsh, serviceFeeKsh, totalAmountKsh: Math.round((contributorBudgetKsh + serviceFeeKsh) * 100) / 100 }; }, [budget, selectedTier.rate]);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -23,7 +34,7 @@ export default function BusinessCampaignForm() {
     setResult(null);
     const formElement = event.currentTarget;
     const form = new FormData(formElement);
-    const payload = Object.fromEntries(form.entries());
+    const payload = { ...Object.fromEntries(form.entries()), serviceTier };
     try {
       const response = await fetch("/api/business-campaigns", {
         method: "POST",
@@ -46,7 +57,7 @@ export default function BusinessCampaignForm() {
       <div className="max-w-2xl">
         <p className="text-xs font-black uppercase tracking-[.2em] text-[#986b14]">Start a conversation</p>
         <h2 className="mt-3 text-3xl font-black">Submit a business campaign brief.</h2>
-        <p className="mt-3 leading-7 text-[#182744]/70">Share the business objective and proposed budget. Corevia will review the proposal and contact you. Submitting this form does not publish a campaign or create a payment obligation.</p>
+        <p className="mt-3 leading-7 text-[#182744]/70">Share the business objective and contributor budget, then choose the service package. Corevia calculates its fee separately and contacts you to confirm the full terms. Submitting this form does not publish a campaign or create a payment obligation.</p>
       </div>
       <form onSubmit={submit} className="mt-8 rounded-3xl border border-[#182744]/10 bg-white p-6 shadow-sm sm:p-8">
         <div className="grid gap-5 sm:grid-cols-2">
@@ -59,6 +70,8 @@ export default function BusinessCampaignForm() {
                 required={field.required}
                 min={field.name === "budgetKsh" ? "1" : undefined}
                 max={field.name === "budgetKsh" ? "100000000" : undefined}
+                value={field.name === "budgetKsh" ? budget : undefined}
+                onChange={field.name === "budgetKsh" ? (event) => setBudget(event.target.value) : undefined}
                 step={field.name === "budgetKsh" ? "0.01" : undefined}
                 maxLength={field.type === "text" ? 240 : undefined}
                 className="mt-2 w-full rounded-xl border border-[#182744]/20 bg-[#fbf6ea]/40 px-4 py-3 font-normal outline-none focus:border-[#174e86]"
@@ -66,6 +79,11 @@ export default function BusinessCampaignForm() {
             </label>
           ))}
         </div>
+        <section className="mt-7" aria-labelledby="service-tier-heading">
+          <div><p className="text-xs font-black uppercase tracking-[.18em] text-[#986b14]">Choose your service level</p><h3 id="service-tier-heading" className="mt-2 text-2xl font-black">Select a Corevia package</h3><p className="mt-2 text-sm leading-6 text-[#182744]/65">You choose the service fee. It is added to your contributor budget and shown separately before any future checkout.</p></div>
+          <div className="mt-4 grid gap-3 md:grid-cols-3">{tiers.map((tier) => <label key={tier.id} className={`relative cursor-pointer rounded-2xl border p-4 ${serviceTier === tier.id ? "border-[#176b4a] bg-[#176b4a]/5 ring-2 ring-[#176b4a]/20" : "border-[#182744]/15 bg-white"}`}><input type="radio" name="serviceTier" value={tier.id} checked={serviceTier === tier.id} onChange={() => setServiceTier(tier.id)} className="sr-only" /><div className="flex items-start justify-between gap-2"><span className="font-black">{tier.name}</span>{tier.recommended && <span className="rounded-full bg-[#176b4a] px-2 py-1 text-[10px] font-bold text-white">RECOMMENDED</span>}</div><p className="mt-2 text-3xl font-black">{tier.rate}%</p><p className="text-xs font-semibold text-[#986b14]">{tier.label}</p><ul className="mt-3 space-y-2 text-xs leading-5 text-[#182744]/70">{tier.benefits.map((benefit) => <li key={benefit}>✓ {benefit}</li>)}</ul></label>)}</div>
+          <div className="mt-4 rounded-2xl bg-[#182744] p-5 text-white"><p className="text-sm font-bold text-[#f4d982]">Your estimated campaign total</p><div className="mt-3 grid grid-cols-2 gap-3 text-sm"><span className="text-white/70">Contributor budget</span><strong className="text-right">{formatKsh(pricing.contributorBudgetKsh)}</strong><span className="text-white/70">Corevia {selectedTier.name} fee ({selectedTier.rate}%)</span><strong className="text-right">{formatKsh(pricing.serviceFeeKsh)}</strong></div><div className="mt-4 border-t border-white/20 pt-4"><div className="flex items-center justify-between gap-3"><span className="font-bold">Estimated client total</span><strong className="text-2xl">{formatKsh(pricing.totalAmountKsh)}</strong></div></div><p className="mt-3 text-xs leading-5 text-white/60">This is a proposal estimate, not a charge. The contributor budget is kept intact; Corevia’s fee is additional. Final terms and total require your approval before payment.</p></div>
+        </section>
         <label className="mt-5 block text-sm font-semibold">Campaign objective
           <textarea name="objective" required minLength={20} maxLength={3000} rows={3} className="mt-2 w-full rounded-xl border border-[#182744]/20 bg-[#fbf6ea]/40 px-4 py-3 font-normal outline-none focus:border-[#174e86]" placeholder="What business result are you trying to achieve?" />
         </label>
