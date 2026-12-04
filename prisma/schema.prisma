@@ -620,6 +620,10 @@ model BusinessCampaignProposal {
   successMetrics    String   @db.Text
   status            String   @default("SUBMITTED")
   adminNotes        String?  @db.Text
+  riskStatus        String   @default("PENDING_SCREEN")
+  riskScore         Int      @default(0)
+  riskSignals       Json?
+  riskCheckedAt     DateTime?
   reviewedBy        String?
   reviewedAt        DateTime?
   createdAt         DateTime @default(now())
@@ -627,4 +631,5 @@ model BusinessCampaignProposal {
 
   @@index([status, createdAt])
   @@index([contactEmail, createdAt])
+  @@index([riskStatus, createdAt])
 }
