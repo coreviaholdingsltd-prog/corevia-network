@@ -640,6 +640,7 @@ model BusinessCampaignProposal {
   @@index([riskStatus, createdAt])
 
   fundingPayments CampaignFundingPayment[]
+  contributorAssignments CampaignContributorAssignment[]
   deliverySubmissions CampaignDeliverySubmission[]
   payoutAllocations CampaignPayoutAllocation[]
 }
@@ -668,11 +669,36 @@ model CampaignFundingPayment {
 }
 
 
+/// A system-issued contributor offer reserved against a verified campaign budget.
+model CampaignContributorAssignment {
+  id             String   @id @default(cuid())
+  proposalId     String
+  contributorId  String
+  amountKsh      Decimal  @db.Decimal(14, 2)
+  currency       String   @default("KES")
+  status         String   @default("OFFERED")
+  matchScore     Int      @default(0)
+  matchReasons   Json?
+  offeredAt      DateTime @default(now())
+  respondedAt    DateTime?
+  expiresAt      DateTime?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  proposal       BusinessCampaignProposal @relation(fields: [proposalId], references: [id], onDelete: Restrict)
+  contributor    User     @relation(fields: [contributorId], references: [id], onDelete: Restrict)
+  deliveries     CampaignDeliverySubmission[]
+
+  @@unique([proposalId, contributorId])
+  @@index([proposalId, status, createdAt])
+  @@index([contributorId, status, createdAt])
+}
+
 /// Evidence submitted by a contributor for a funded Corevia Rise campaign.
 model CampaignDeliverySubmission {
   id             String   @id @default(cuid())
   proposalId     String
   contributorId  String
+  assignmentId   String
   title          String
   description    String   @db.Text
   evidenceUrls   String[] @default([])
@@ -685,10 +711,12 @@ model CampaignDeliverySubmission {
   updatedAt      DateTime @updatedAt
   proposal       BusinessCampaignProposal @relation(fields: [proposalId], references: [id], onDelete: Restrict)
   contributor    User     @relation(fields: [contributorId], references: [id], onDelete: Restrict)
+  assignment     CampaignContributorAssignment @relation(fields: [assignmentId], references: [id], onDelete: Restrict)
   payout         CampaignPayoutAllocation?
 
   @@index([proposalId, status, submittedAt])
   @@index([contributorId, submittedAt])
+  @@index([assignmentId, submittedAt])
 }
 
 /// A payout reservation is never a transfer. It remains HELD until all gates
