@@ -48,7 +48,7 @@ export async function GET(request: Request) {
           money(payment.totalAmountKsh) !== money(proposal.totalAmountKsh) ||
           money(payment.contributorBudgetKsh) !== money(proposal.budgetKsh) ||
           money(payment.serviceFeeKsh) !== money(proposal.serviceFeeKsh) ||
-          money(payment.totalAmountKsh) !== money(payment.contributorBudgetKsh) + money(payment.serviceFeeKsh)) {
+          money(Number(payment.totalAmountKsh)) !== money(Number(payment.contributorBudgetKsh) + Number(payment.serviceFeeKsh))) {
         skipped++;
         outcomes.push({ proposalId: proposal.id, outcome: "funding_not_uniquely_reconciled" });
         continue;
