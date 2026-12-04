@@ -616,6 +616,10 @@ model BusinessCampaignProposal {
   audienceLocation  String   @db.Text
   deliverables      String   @db.Text
   budgetKsh         Decimal  @db.Decimal(14, 2)
+  serviceTier       String   @default("STARTER")
+  serviceFeePercent Decimal  @default(10) @db.Decimal(5, 2)
+  serviceFeeKsh     Decimal  @default(0) @db.Decimal(14, 2)
+  totalAmountKsh    Decimal  @default(0) @db.Decimal(14, 2)
   preferredDates    String?
   successMetrics    String   @db.Text
   status            String   @default("SUBMITTED")
