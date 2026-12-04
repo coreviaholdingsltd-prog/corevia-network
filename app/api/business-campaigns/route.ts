@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getCampaignAdmin } from "@/lib/campaign-admin-auth";
+import { screenTrustSubmission } from "@/lib/corevia-trust-screening";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -39,20 +40,41 @@ export async function POST(request: Request) {
     if (preferredDates.length > 240) return NextResponse.json({ error: "Preferred dates must be 240 characters or fewer." }, { status: 400 });
     if (successMetrics.length < 10 || successMetrics.length > 2000) return NextResponse.json({ error: "Describe how success will be measured." }, { status: 400 });
 
+    const since = new Date(Date.now() - 24 * 60 * 60 * 1000);
+    const contactMatches = await prisma.businessCampaignProposal.count({
+      where: {
+        createdAt: { gte: since },
+        OR: [
+          { contactEmail },
+          ...(contactPhone ? [{ contactPhone }] : []),
+        ],
+      },
+    });
+    const screening = screenTrustSubmission({
+      businessName, contactName, contactEmail, contactPhone,
+      objective, deliverables, successMetrics,
+      recentSubmissionsFromContact: contactMatches,
+    });
+
     const proposal = await prisma.businessCampaignProposal.create({
       data: {
         businessName, contactName, contactEmail,
         contactPhone: contactPhone || null,
         objective, audienceLocation, deliverables,
         budgetKsh, preferredDates: preferredDates || null, successMetrics,
+        riskStatus: screening.status,
+        riskScore: screening.score,
+        riskSignals: screening.signals,
+        riskCheckedAt: new Date(),
       },
-      select: { id: true, createdAt: true },
+      select: { id: true, createdAt: true, riskStatus: true },
     });
     return NextResponse.json({
       submitted: true,
       reference: proposal.id,
       createdAt: proposal.createdAt,
-      message: "Your proposal has been received for review. It is not yet an approved or funded campaign.",
+      screening: proposal.riskStatus,
+      message: "Your proposal has been received. Automated screening is not identity or business-registration verification; no campaign is public or funded at this stage.",
     }, { status: 201 });
   } catch (error) {
     console.error("Business campaign proposal submission failed:", error);
@@ -91,6 +113,13 @@ export async function PATCH(request: Request) {
   if (adminNotes.length > 4000) return NextResponse.json({ error: "Review notes must be 4,000 characters or fewer." }, { status: 400 });
 
   try {
+    const current = await prisma.businessCampaignProposal.findUnique({
+      where: { id }, select: { riskStatus: true },
+    });
+    if (!current) return NextResponse.json({ error: "Campaign proposal not found." }, { status: 404 });
+    if (status === "APPROVED" && current.riskStatus !== "CLEAR") {
+      return NextResponse.json({ error: "This proposal has not cleared automated content-risk screening. Resolve its risk flags before approval." }, { status: 409 });
+    }
     const proposal = await prisma.businessCampaignProposal.update({
       where: { id },
       data: {
@@ -99,9 +128,9 @@ export async function PATCH(request: Request) {
         reviewedBy: access.user.email,
         reviewedAt: new Date(),
       },
-      select: { id: true, status: true, adminNotes: true, reviewedAt: true },
+      select: { id: true, status: true, adminNotes: true, reviewedAt: true, riskStatus: true },
     });
-    return NextResponse.json({ proposal, message: "Review status saved. Approval does not verify campaign funding or authorise payouts." });
+    return NextResponse.json({ proposal, message: "Review status saved. Content-risk clearance is not proof of identity, registration, funding, or payout eligibility." });
   } catch (error) {
     console.error("Campaign proposal review update failed:", error);
     return NextResponse.json({ error: "Unable to update this proposal. It may no longer exist." }, { status: 404 });
