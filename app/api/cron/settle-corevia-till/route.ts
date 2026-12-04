@@ -42,7 +42,7 @@ async function verifyTransfer(secretKey: string, reference: string, amount: numb
 }
 
 /** Company-only fee remittance. Member payout processing is deliberately untouched. */
-export async function GET(request: Request) {
+async function runTillSettlement(request: Request) {
   const cronSecret = process.env.CRON_SECRET;
   if (!cronSecret || request.headers.get("authorization") !== `Bearer ${cronSecret}`) {
     return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
@@ -276,4 +276,47 @@ export async function GET(request: Request) {
     console.error("Corevia Till batch settlement worker failed:", error);
     return NextResponse.json({ error: "Till settlement worker failed safely. Any submitted batch remains reserved for reconciliation." }, { status: 500 });
   }
+}
+
+
+/**
+ * Durable operational audit for every Till settlement invocation.
+ * This wrapper only records the worker's result; it never submits a payment.
+ */
+export async function GET(request: Request) {
+  const startedAt = new Date();
+  let response: NextResponse;
+  try {
+    response = await runTillSettlement(request);
+  } catch (error) {
+    console.error("Corevia Till settlement invocation failed:", error);
+    response = NextResponse.json({ error: "Till settlement worker failed safely." }, { status: 500 });
+  }
+
+  try {
+    const body = await response.clone().json().catch(() => ({})) as Record<string, unknown>;
+    const reference = typeof body.reference === "string" ? body.reference : null;
+    const amount = Number(body.amountKsh);
+    const outcome = typeof body.outcome === "string" ? body.outcome
+      : typeof body.skipped === "string" ? body.skipped
+      : response.status >= 400 ? "failed" : "completed";
+    await prisma.coreviaTillSettlementRun.create({
+      data: {
+        id: randomUUID(),
+        outcome,
+        httpStatus: response.status,
+        reference,
+        amountKsh: Number.isFinite(amount) && amount >= 0 ? amount : null,
+        details: body as never,
+        error: typeof body.error === "string" ? body.error : null,
+        startedAt,
+        completedAt: new Date(),
+      },
+    });
+  } catch (auditError) {
+    // Audit persistence must never alter or repeat a payment operation.
+    console.error("Corevia Till settlement audit persistence failed:", auditError);
+  }
+
+  return response;
 }
