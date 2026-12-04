@@ -84,6 +84,8 @@ model User {
   postedGigs              Gig[]
   gigApplications         GigApplication[]
   memberProfile           MemberProfile?
+  campaignDeliveries      CampaignDeliverySubmission[]
+  campaignPayouts         CampaignPayoutAllocation[]
 }
 
 model Wallet {
@@ -638,6 +640,8 @@ model BusinessCampaignProposal {
   @@index([riskStatus, createdAt])
 
   fundingPayments CampaignFundingPayment[]
+  deliverySubmissions CampaignDeliverySubmission[]
+  payoutAllocations CampaignPayoutAllocation[]
 }
 
 /// Immutable customer-funded campaign checkout allocation.
@@ -661,4 +665,56 @@ model CampaignFundingPayment {
 
   @@index([proposalId, status, createdAt])
   @@index([status, createdAt])
+}
+
+
+/// Evidence submitted by a contributor for a funded Corevia Rise campaign.
+model CampaignDeliverySubmission {
+  id             String   @id @default(cuid())
+  proposalId     String
+  contributorId  String
+  title          String
+  description    String   @db.Text
+  evidenceUrls   String[] @default([])
+  status         String   @default("SUBMITTED")
+  submittedAt    DateTime @default(now())
+  reviewedAt     DateTime?
+  reviewedBy     String?
+  reviewNotes    String?  @db.Text
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  proposal       BusinessCampaignProposal @relation(fields: [proposalId], references: [id], onDelete: Restrict)
+  contributor    User     @relation(fields: [contributorId], references: [id], onDelete: Restrict)
+  payout         CampaignPayoutAllocation?
+
+  @@index([proposalId, status, submittedAt])
+  @@index([contributorId, submittedAt])
+}
+
+/// A payout reservation is never a transfer. It remains HELD until all gates
+/// and a separate, explicit release approval are recorded.
+model CampaignPayoutAllocation {
+  id                       String   @id @default(cuid())
+  proposalId               String
+  contributorId            String
+  deliverySubmissionId     String   @unique
+  amountKsh                Decimal  @db.Decimal(14, 2)
+  currency                 String   @default("KES")
+  status                   String   @default("HELD")
+  recipientVerifiedAt      DateTime?
+  recipientVerifiedBy      String?
+  releaseApprovedAt       DateTime?
+  releaseApprovedBy       String?
+  payoutReference          String?  @unique
+  providerTransferCode     String?  @unique
+  paidAt                   DateTime?
+  lastError                String?  @db.Text
+  createdAt                DateTime @default(now())
+  updatedAt                DateTime @updatedAt
+  proposal                 BusinessCampaignProposal @relation(fields: [proposalId], references: [id], onDelete: Restrict)
+  contributor              User     @relation(fields: [contributorId], references: [id], onDelete: Restrict)
+  deliverySubmission       CampaignDeliverySubmission @relation(fields: [deliverySubmissionId], references: [id], onDelete: Restrict)
+
+  @@index([proposalId, status, createdAt])
+  @@index([contributorId, status, createdAt])
 }
