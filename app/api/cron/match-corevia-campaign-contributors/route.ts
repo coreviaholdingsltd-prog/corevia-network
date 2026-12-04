@@ -86,7 +86,7 @@ export async function GET(request: Request) {
         const ranked = rankCampaignContributors({
           objective: proposal.objective,
           deliverables: proposal.deliverables,
-          contributors: candidates,
+          contributors: candidates as Array<{ id: string; membershipStatus: string; memberProfile: { skills: string } | null }>,
           limit: 1,
         });
         const best = ranked[0];
