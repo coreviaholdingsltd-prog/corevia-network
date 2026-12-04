@@ -632,4 +632,29 @@ model BusinessCampaignProposal {
   @@index([status, createdAt])
   @@index([contactEmail, createdAt])
   @@index([riskStatus, createdAt])
+
+  fundingPayments CampaignFundingPayment[]
+}
+
+/// Immutable customer-funded campaign checkout allocation.
+/// A successful payment is not, by itself, permission to publish work or pay contributors.
+model CampaignFundingPayment {
+  id                    String   @id @default(cuid())
+  proposalId            String
+  proposal              BusinessCampaignProposal @relation(fields: [proposalId], references: [id], onDelete: Restrict)
+  provider              String   @default("PAYSTACK")
+  providerReference     String   @unique
+  currency              String   @default("KES")
+  totalAmountKsh        Decimal  @db.Decimal(14, 2)
+  contributorBudgetKsh  Decimal  @db.Decimal(14, 2)
+  serviceFeeKsh         Decimal  @db.Decimal(14, 2)
+  status                String   @default("PENDING")
+  paidAt                DateTime?
+  verifiedAt            DateTime?
+  failureReason         String?  @db.Text
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  @@index([proposalId, status, createdAt])
+  @@index([status, createdAt])
 }
