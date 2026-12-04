@@ -43,12 +43,13 @@ export async function POST(request: Request) {
       if (assignment.proposal.status !== "APPROVED" || assignment.proposal.riskStatus !== "CLEAR") {
         return { error: "This campaign is no longer eligible. The offer remains on hold.", statusCode: 409 };
       }
+      const assignmentStatus = action === "ACCEPT" ? "ACCEPTED" : "DECLINED";
       const updated = await tx.campaignContributorAssignment.updateMany({
         where: { id: assignment.id, contributorId: user.id, status: "OFFERED" },
-        data: { assignmentStatus: action === "ACCEPT" ? "ACCEPTED" : "DECLINED", respondedAt: now },
+        data: { status: assignmentStatus, respondedAt: now },
       });
       if (updated.count !== 1) return { error: "The offer was updated elsewhere. Refresh your offers.", statusCode: 409 };
-      return { ok: true, status: action === "ACCEPT" ? "ACCEPTED" : "DECLINED" };
+      return { ok: true as const, assignmentStatus };
     }, { isolationLevel: "Serializable", maxWait: 10000, timeout: 15000 });
 
     if ("error" in result) return NextResponse.json({ error: result.error }, { status: result.statusCode });
