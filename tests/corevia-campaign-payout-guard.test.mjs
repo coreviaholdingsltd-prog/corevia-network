@@ -4,10 +4,10 @@ import { evaluateCampaignPayout } from "../lib/corevia-campaign-payout-guard.mjs
 
 const valid = {
   payoutsEnabled: true,
-  proposal: { status: "APPROVED", riskStatus: "CLEAR" },
-  payment: { status: "PAID", verifiedAt: "2026-12-04T00:00:00Z" },
-  delivery: { status: "ACCEPTED", reviewedAt: "2026-12-04T00:00:00Z", reviewedBy: "reviewer@example.test" },
-  allocation: { amountKsh: 500, recipientVerifiedAt: "2026-12-04T00:00:00Z", recipientVerifiedBy: "reviewer@example.test", releaseApprovedAt: "2026-12-04T00:00:00Z", releaseApprovedBy: "approver@example.test" },
+  proposal: { id: "proposal-1", status: "APPROVED", riskStatus: "CLEAR" },
+  payment: { proposalId: "proposal-1", status: "PAID", currency: "KES", contributorBudgetKsh: 5000, verifiedAt: "2026-12-04T00:00:00Z" },
+  delivery: { id: "delivery-1", proposalId: "proposal-1", contributorId: "member-1", status: "ACCEPTED", reviewedAt: "2026-12-04T00:00:00Z", reviewedBy: "reviewer@example.test" },
+  allocation: { proposalId: "proposal-1", contributorId: "member-1", deliverySubmissionId: "delivery-1", amountKsh: 500, recipientVerifiedAt: "2026-12-04T00:00:00Z", recipientVerifiedBy: "reviewer@example.test", releaseApprovedAt: "2026-12-04T00:00:00Z", releaseApprovedBy: "approver@example.test" },
   remainingContributorBudgetKsh: 500,
 };
 
@@ -19,25 +19,40 @@ test("holds every payout by default when payout processing is disabled", () => {
   assert.equal(result.transferInitiated, false);
 });
 
-test("requires verified campaign funding, not a client-submitted claim", () => {
-  const result = evaluateCampaignPayout({ ...valid, payment: { status: "PAID", verifiedAt: null } });
-  assert.ok(result.blockers.includes("CAMPAIGN_FUNDS_NOT_VERIFIED"));
+test("requires verified KES campaign funding linked to the same proposal", () => {
+  const unverified = evaluateCampaignPayout({ ...valid, payment: { ...valid.payment, verifiedAt: null } });
+  const wrongCurrency = evaluateCampaignPayout({ ...valid, payment: { ...valid.payment, currency: "USD" } });
+  const wrongProposal = evaluateCampaignPayout({ ...valid, payment: { ...valid.payment, proposalId: "another-proposal" } });
+  assert.ok(unverified.blockers.includes("CAMPAIGN_FUNDS_NOT_VERIFIED"));
+  assert.ok(wrongCurrency.blockers.includes("CAMPAIGN_FUNDS_NOT_VERIFIED"));
+  assert.ok(wrongProposal.blockers.includes("CAMPAIGN_FUNDS_NOT_VERIFIED"));
 });
 
 test("requires risk clearance and accepted, reviewed delivery", () => {
-  const risk = evaluateCampaignPayout({ ...valid, proposal: { status: "APPROVED", riskStatus: "REVIEW" } });
-  const delivery = evaluateCampaignPayout({ ...valid, delivery: { status: "SUBMITTED" } });
+  const risk = evaluateCampaignPayout({ ...valid, proposal: { ...valid.proposal, riskStatus: "REVIEW" } });
+  const delivery = evaluateCampaignPayout({ ...valid, delivery: { ...valid.delivery, status: "SUBMITTED" } });
   assert.ok(risk.blockers.includes("CAMPAIGN_RISK_NOT_CLEAR"));
   assert.ok(delivery.blockers.includes("DELIVERY_NOT_ACCEPTED"));
 });
 
-test("prevents allocation above remaining contributor budget", () => {
-  const result = evaluateCampaignPayout({ ...valid, allocation: { ...valid.allocation, amountKsh: 501 } });
-  assert.ok(result.blockers.includes("CONTRIBUTOR_BUDGET_EXCEEDED"));
+test("prevents allocation above the verified contributor budget", () => {
+  const overAllocation = evaluateCampaignPayout({ ...valid, allocation: { ...valid.allocation, amountKsh: 501 } });
+  const remainingExceedsFunded = evaluateCampaignPayout({ ...valid, remainingContributorBudgetKsh: 5001 });
+  assert.ok(overAllocation.blockers.includes("CONTRIBUTOR_BUDGET_EXCEEDED"));
+  assert.ok(remainingExceedsFunded.blockers.includes("CONTRIBUTOR_BUDGET_EXCEEDED"));
+});
+
+test("requires proposal, contributor and delivery identifiers to agree", () => {
+  const wrongContributor = evaluateCampaignPayout({ ...valid, allocation: { ...valid.allocation, contributorId: "another-member" } });
+  const wrongDelivery = evaluateCampaignPayout({ ...valid, allocation: { ...valid.allocation, deliverySubmissionId: "another-delivery" } });
+  const wrongProposal = evaluateCampaignPayout({ ...valid, delivery: { ...valid.delivery, proposalId: "another-proposal" } });
+  assert.ok(wrongContributor.blockers.includes("PAYOUT_RECORD_LINK_MISMATCH"));
+  assert.ok(wrongDelivery.blockers.includes("PAYOUT_RECORD_LINK_MISMATCH"));
+  assert.ok(wrongProposal.blockers.includes("PAYOUT_RECORD_LINK_MISMATCH"));
 });
 
 test("requires recipient verification and a separate release approval", () => {
-  const result = evaluateCampaignPayout({ ...valid, allocation: { amountKsh: 500 } });
+  const result = evaluateCampaignPayout({ ...valid, allocation: { ...valid.allocation, recipientVerifiedAt: null, recipientVerifiedBy: null, releaseApprovedAt: null, releaseApprovedBy: null } });
   assert.ok(result.blockers.includes("RECIPIENT_NOT_VERIFIED"));
   assert.ok(result.blockers.includes("RELEASE_NOT_APPROVED"));
 });
