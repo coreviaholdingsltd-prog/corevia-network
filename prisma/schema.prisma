@@ -662,3 +662,23 @@ model CampaignFundingPayment {
   @@index([proposalId, status, createdAt])
   @@index([status, createdAt])
 }
+
+
+// Durable operational history for scheduled company Till settlement invocations.
+// This records outcomes only and has no payment side effects.
+model CoreviaTillSettlementRun {
+  id          String   @id
+  outcome     String
+  httpStatus  Int
+  reference   String?
+  amountKsh   Decimal? @db.Decimal(14, 2)
+  details     Json?
+  error       String?  @db.Text
+  startedAt   DateTime
+  completedAt DateTime
+  createdAt   DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([outcome, createdAt])
+  @@index([reference])
+}
