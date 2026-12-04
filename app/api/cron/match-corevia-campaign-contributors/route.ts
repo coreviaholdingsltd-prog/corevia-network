@@ -60,6 +60,11 @@ export async function GET(request: Request) {
         `;
         if (!lock[0]?.locked) return { outcome: "another_matcher_running" as const };
 
+        await tx.campaignContributorAssignment.updateMany({
+          where: { proposalId: proposal.id, status: "OFFERED", expiresAt: { lte: new Date() } },
+          data: { status: "EXPIRED", respondedAt: new Date() },
+        });
+
         const active = await tx.campaignContributorAssignment.findFirst({
           where: { proposalId: proposal.id, status: { in: ["OFFERED", "ACCEPTED"] } },
           select: { id: true },
