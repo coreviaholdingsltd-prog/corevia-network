@@ -31,28 +31,28 @@ export async function POST(request: Request) {
         where: { id: assignmentId, contributorId: user.id },
         select: { id: true, status: true, expiresAt: true, proposal: { select: { status: true, riskStatus: true } } },
       });
-      if (!assignment) return { error: "Offer not found.", status: 404 };
-      if (assignment.status !== "OFFERED") return { error: "This offer has already been answered or closed.", status: 409 };
+      if (!assignment) return { error: "Offer not found.", statusCode: 404 };
+      if (assignment.status !== "OFFERED") return { error: "This offer has already been answered or closed.", statusCode: 409 };
       if (assignment.expiresAt && assignment.expiresAt <= now) {
         await tx.campaignContributorAssignment.updateMany({
           where: { id: assignment.id, contributorId: user.id, status: "OFFERED" },
           data: { status: "EXPIRED", respondedAt: now },
         });
-        return { error: "This offer has expired.", status: 410 };
+        return { error: "This offer has expired.", statusCode: 410 };
       }
       if (assignment.proposal.status !== "APPROVED" || assignment.proposal.riskStatus !== "CLEAR") {
-        return { error: "This campaign is no longer eligible. The offer remains on hold.", status: 409 };
+        return { error: "This campaign is no longer eligible. The offer remains on hold.", statusCode: 409 };
       }
       const updated = await tx.campaignContributorAssignment.updateMany({
         where: { id: assignment.id, contributorId: user.id, status: "OFFERED" },
-        data: { status: action === "ACCEPT" ? "ACCEPTED" : "DECLINED", respondedAt: now },
+        data: { assignmentStatus: action === "ACCEPT" ? "ACCEPTED" : "DECLINED", respondedAt: now },
       });
-      if (updated.count !== 1) return { error: "The offer was updated elsewhere. Refresh your offers.", status: 409 };
+      if (updated.count !== 1) return { error: "The offer was updated elsewhere. Refresh your offers.", statusCode: 409 };
       return { ok: true, status: action === "ACCEPT" ? "ACCEPTED" : "DECLINED" };
     }, { isolationLevel: "Serializable", maxWait: 10000, timeout: 15000 });
 
-    if ("error" in result) return NextResponse.json({ error: result.error }, { status: result.status });
-    return NextResponse.json({ assignment: result.status, message: action === "ACCEPT" ? "You accepted the assignment. Follow the agreed scope and deadline before submitting evidence." : "You declined the offer. The system can match another eligible contributor." });
+    if ("error" in result) return NextResponse.json({ error: result.error }, { status: result.statusCode });
+    return NextResponse.json({ assignment: result.assignmentStatus, message: action === "ACCEPT" ? "You accepted the assignment. Follow the agreed scope and deadline before submitting evidence." : "You declined the offer. The system can match another eligible contributor." });
   } catch (error) {
     console.error("Campaign assignment response failed:", error);
     return NextResponse.json({ error: "Unable to save your response right now." }, { status: 503 });
