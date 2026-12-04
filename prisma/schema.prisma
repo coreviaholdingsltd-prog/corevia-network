@@ -84,6 +84,7 @@ model User {
   postedGigs              Gig[]
   gigApplications         GigApplication[]
   memberProfile           MemberProfile?
+  campaignAssignments     CampaignContributorAssignment[]
   campaignDeliveries      CampaignDeliverySubmission[]
   campaignPayouts         CampaignPayoutAllocation[]
 }
