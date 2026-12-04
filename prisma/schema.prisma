@@ -712,7 +712,7 @@ model CampaignDeliverySubmission {
   updatedAt      DateTime @updatedAt
   proposal       BusinessCampaignProposal @relation(fields: [proposalId], references: [id], onDelete: Restrict)
   contributor    User     @relation(fields: [contributorId], references: [id], onDelete: Restrict)
-  assignment     CampaignContributorAssignment @relation(fields: [assignmentId], references: [id], onDelete: Restrict)
+  assignment     CampaignContributorAssignment? @relation(fields: [assignmentId], references: [id], onDelete: Restrict)
   payout         CampaignPayoutAllocation?
 
   @@index([proposalId, status, submittedAt])
