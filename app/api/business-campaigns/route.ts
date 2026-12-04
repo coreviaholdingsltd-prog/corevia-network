@@ -8,6 +8,9 @@ export const dynamic = "force-dynamic";
 
 const text = (value: unknown) => (typeof value === "string" ? value.trim() : "");
 const MAX_BUDGET_KSH = 100_000_000;
+const SERVICE_TIERS = { STARTER: 10, PREMIUM: 15, ENTERPRISE: 20 } as const;
+type ServiceTier = keyof typeof SERVICE_TIERS;
+const money = (value: number) => Math.round((value + Number.EPSILON) * 100) / 100;
 
 export async function POST(request: Request) {
   try {
@@ -28,6 +31,7 @@ export async function POST(request: Request) {
     const preferredDates = text(body.preferredDates);
     const successMetrics = text(body.successMetrics);
     const budgetKsh = Number(body.budgetKsh);
+    const serviceTier = text(body.serviceTier).toUpperCase() as ServiceTier;
 
     if (businessName.length < 2 || businessName.length > 140) return NextResponse.json({ error: "Business name must be 2–140 characters." }, { status: 400 });
     if (contactName.length < 2 || contactName.length > 120) return NextResponse.json({ error: "Contact name must be 2–120 characters." }, { status: 400 });
@@ -37,6 +41,10 @@ export async function POST(request: Request) {
     if (audienceLocation.length < 2 || audienceLocation.length > 500) return NextResponse.json({ error: "Describe the target audience or location." }, { status: 400 });
     if (deliverables.length < 10 || deliverables.length > 3000) return NextResponse.json({ error: "Describe the expected deliverables in 10–3,000 characters." }, { status: 400 });
     if (!Number.isFinite(budgetKsh) || budgetKsh < 1 || budgetKsh > MAX_BUDGET_KSH || !/^\d+(\.\d{1,2})?$/.test(String(body.budgetKsh).trim())) return NextResponse.json({ error: "Enter a campaign budget between KES 1 and KES 100,000,000." }, { status: 400 });
+    if (!Object.prototype.hasOwnProperty.call(SERVICE_TIERS, serviceTier)) return NextResponse.json({ error: "Choose a valid Corevia service package." }, { status: 400 });
+    const serviceFeePercent = SERVICE_TIERS[serviceTier];
+    const serviceFeeKsh = money(budgetKsh * serviceFeePercent / 100);
+    const totalAmountKsh = money(budgetKsh + serviceFeeKsh);
     if (preferredDates.length > 240) return NextResponse.json({ error: "Preferred dates must be 240 characters or fewer." }, { status: 400 });
     if (successMetrics.length < 10 || successMetrics.length > 2000) return NextResponse.json({ error: "Describe how success will be measured." }, { status: 400 });
 
@@ -61,7 +69,8 @@ export async function POST(request: Request) {
         businessName, contactName, contactEmail,
         contactPhone: contactPhone || null,
         objective, audienceLocation, deliverables,
-        budgetKsh, preferredDates: preferredDates || null, successMetrics,
+        budgetKsh, serviceTier, serviceFeePercent, serviceFeeKsh, totalAmountKsh,
+        preferredDates: preferredDates || null, successMetrics,
         riskStatus: screening.status,
         riskScore: screening.score,
         riskSignals: screening.signals,
@@ -74,6 +83,7 @@ export async function POST(request: Request) {
       reference: proposal.id,
       createdAt: proposal.createdAt,
       screening: proposal.riskStatus,
+      pricing: { serviceTier, serviceFeePercent, contributorBudgetKsh: money(budgetKsh), serviceFeeKsh, totalAmountKsh, currency: "KES" },
       message: "Your proposal has been received. Automated screening is not identity or business-registration verification; no campaign is public or funded at this stage.",
     }, { status: 201 });
   } catch (error) {
