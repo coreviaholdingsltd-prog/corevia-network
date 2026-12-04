@@ -16,6 +16,10 @@ type Proposal = {
   preferredDates: string | null;
   successMetrics: string;
   status: string;
+  riskStatus: string;
+  riskScore: number;
+  riskSignals: string[] | null;
+  riskCheckedAt: string | null;
   adminNotes: string | null;
   reviewedBy: string | null;
   reviewedAt: string | null;
@@ -95,6 +99,14 @@ export default function CampaignDeskPage() {
                     <p className="mt-1 text-sm text-[#182744]/70">{proposal.contactName} · <a className="underline" href={`mailto:${proposal.contactEmail}`}>{proposal.contactEmail}</a>{proposal.contactPhone ? ` · ${proposal.contactPhone}` : ""}</p>
                   </div>
                   <p className="rounded-full bg-[#174e86]/10 px-4 py-2 text-xs font-black">{proposal.status.replaceAll("_", " ")}</p>
+                </div>
+                <div className="mt-5 rounded-2xl border border-[#182744]/10 bg-[#fbf6ea] p-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <p className="text-sm font-black">Automated content-risk screen</p>
+                    <span className={`rounded-full px-3 py-1 text-xs font-black ${proposal.riskStatus === "CLEAR" ? "bg-[#176b4a]/10 text-[#176b4a]" : proposal.riskStatus === "QUARANTINED" ? "bg-[#a52e3f]/10 text-[#a52e3f]" : "bg-[#d7a62a]/15 text-[#805b0d]"}`}>{(proposal.riskStatus || "PENDING_SCREEN").replaceAll("_", " ")} · score {proposal.riskScore ?? 0}/100</span>
+                  </div>
+                  <p className="mt-2 text-xs text-[#182744]/65">This checks suspicious wording and submission patterns only. It does not verify business registration, identity, ownership, ability to pay or campaign funding.</p>
+                  {proposal.riskSignals?.length ? <ul className="mt-2 flex flex-wrap gap-2">{proposal.riskSignals.map((signal) => <li key={signal} className="rounded-lg bg-white px-2 py-1 text-xs font-semibold">{signal.replaceAll("_", " ").toLowerCase()}</li>)}</ul> : <p className="mt-2 text-xs font-semibold text-[#176b4a]">No configured content-risk signals detected.</p>}
                 </div>
                 <div className="mt-5 grid gap-4 text-sm md:grid-cols-2">
                   <div><p className="font-bold">Proposed budget</p><p className="mt-1">KES {Number(proposal.budgetKsh).toLocaleString("en-KE", { minimumFractionDigits: 2 })}</p></div>
