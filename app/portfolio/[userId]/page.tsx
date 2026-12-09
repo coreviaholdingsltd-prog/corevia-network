@@ -17,7 +17,7 @@ export default async function PublicPortfolioPage({ params }: Props) {
     where: { userId, isPublic: true },
     select: {
       headline: true, bio: true, location: true, skills: true, websiteUrl: true,
-      linkedinUrl: true, githubUrl: true, updatedAt: true,
+      linkedinUrl: true, updatedAt: true,
       user: { select: { id: true, name: true } },
       items: { orderBy: { createdAt: "desc" }, take: 30, select: { id: true, title: true, category: true, description: true, projectUrl: true, createdAt: true } },
     },
@@ -27,7 +27,6 @@ export default async function PublicPortfolioPage({ params }: Props) {
   const externalLinks = [
     profile.websiteUrl ? { label: "Website", url: profile.websiteUrl } : null,
     profile.linkedinUrl ? { label: "LinkedIn", url: profile.linkedinUrl } : null,
-    profile.githubUrl ? { label: "GitHub", url: profile.githubUrl } : null,
   ].filter((link): link is { label: string; url: string } => Boolean(link));
 
   return <main className="min-h-screen bg-[#f7f5ef] text-[#12352c]">
