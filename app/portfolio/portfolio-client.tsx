@@ -325,8 +325,8 @@ export default function PortfolioClient() {
   }
 
   return (
-    <main className="min-h-screen bg-[#fbf6ea] text-[#182744]">
-      <header className="border-b border-[#182744]/10 bg-white">
+    <main className="min-h-screen bg-[#f5f3ed] text-[#142b3b]">
+      <header className="border-b border-[#142b3b]/10 bg-white/95 shadow-sm">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-4 sm:px-8">
           <Link href="/dashboard" className="text-lg font-black">
             COREVIA NETWORK{" "}
@@ -355,14 +355,14 @@ export default function PortfolioClient() {
         </div>
       </header>
 
-      <div className="mx-auto max-w-6xl px-5 py-8 sm:px-8">
-        <p className="text-xs font-black uppercase tracking-[0.22em] text-[#b88618]">
+      <div className="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-12">
+        <p className="inline-flex rounded-full border border-[#bd8b27]/25 bg-white px-3 py-1.5 text-[11px] font-black uppercase tracking-[0.22em] text-[#a87919]">
           Show what you can do
         </p>
-        <h1 className="mt-2 text-3xl font-black sm:text-4xl">
+        <h1 className="mt-4 text-4xl font-black tracking-tight sm:text-5xl">
           My professional portfolio
         </h1>
-        <p className="mt-3 max-w-3xl leading-7 text-[#182744]/70">
+        <p className="mt-4 max-w-3xl text-base leading-7 text-[#142b3b]/65">
           Create an honest skills profile and add real work samples from
           courses, Skill Missions or client projects. A portfolio can help
           employers understand your work; it does not guarantee selection
@@ -386,7 +386,7 @@ export default function PortfolioClient() {
           </p>
         )}
 
-        <section className="mt-7 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-[#182744]/10 sm:p-7">
+        <section className="mt-8 rounded-[2rem] bg-white p-6 shadow-sm ring-1 ring-[#142b3b]/8 sm:p-8">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <h2 className="text-xl font-black">Your profile</h2>
@@ -421,7 +421,7 @@ export default function PortfolioClient() {
                   setForm({ ...form, headline: e.target.value })
                 }
                 placeholder="e.g. Junior graphic designer | Canva and brand layouts"
-                className="rounded-xl border border-[#182744]/20 p-3 font-normal"
+                className="rounded-xl border border-[#142b3b]/15 bg-[#fbfaf7] p-3.5 font-normal outline-none transition focus:border-[#bd8b27] focus:ring-2 focus:ring-[#bd8b27]/15"
               />
             </label>
 
@@ -434,7 +434,7 @@ export default function PortfolioClient() {
                   setForm({ ...form, location: e.target.value })
                 }
                 placeholder="e.g. Kisii, Kenya or Remote"
-                className="rounded-xl border border-[#182744]/20 p-3 font-normal"
+                className="rounded-xl border border-[#142b3b]/15 bg-[#fbfaf7] p-3.5 font-normal outline-none transition focus:border-[#bd8b27] focus:ring-2 focus:ring-[#bd8b27]/15"
               />
             </label>
 
@@ -624,7 +624,7 @@ export default function PortfolioClient() {
               {items.map((item) => (
                 <article
                   key={item.id}
-                  className="rounded-2xl border border-[#182744]/10 bg-[#fbf6ea] p-5"
+                  className="rounded-2xl border border-[#142b3b]/10 bg-[#fbfaf7] p-6"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div>
