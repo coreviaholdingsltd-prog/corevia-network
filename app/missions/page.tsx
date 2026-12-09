@@ -340,14 +340,25 @@ export default function SkillMissionsPage() {
     setMessage("");
 
     try {
-      const description = [
-        item.notes.slice(0, 650),
+      const portfolioNote =
+        "Submitted through Corevia Rise Skill Missions. Member-submitted evidence; not independently verified by Corevia.";
+      const portfolioDetails = [
         item.fileName ? `Work sample filename: ${item.fileName.slice(0, 180)}` : "",
         item.projectUrl ? `Work sample link: ${item.projectUrl.slice(0, 300)}` : "",
-        "Submitted through Corevia Rise Skill Missions. Member-submitted evidence; not independently verified by Corevia.",
+      ].filter(Boolean);
+      const detailsText = portfolioDetails.join("\n");
+      const noteBudget = Math.max(
+        20,
+        1200 - detailsText.length - portfolioNote.length - 2,
+      );
+      const description = [
+        item.notes.slice(0, noteBudget),
+        detailsText,
+        portfolioNote,
       ]
         .filter(Boolean)
-        .join("\n");
+        .join("\n")
+        .slice(0, 1200);
 
       const response = await fetch("/api/portfolio/items", {
         method: "POST",
