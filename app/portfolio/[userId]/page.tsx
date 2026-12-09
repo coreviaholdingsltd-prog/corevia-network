@@ -6,36 +6,123 @@ import { prisma } from "@/lib/prisma";
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Member Portfolio | Corevia Network",
-  description: "View a member's professional skills and public work samples on Corevia Network.",
+  description: "Explore a member's professional skills and selected public work on Corevia Network.",
 };
 
 type Props = { params: Promise<{ userId: string }> };
+
+// Public text is screened at render time as a second privacy layer.
+// Members should still avoid submitting sensitive information in the first place.
+function publicText(value: string | null | undefined): string {
+  return (value || "")
+    .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, "[private contact removed]")
+    .replace(/(?:\+?254|0)(?:7\d{8}|1\d{8})/g, "[private contact removed]")
+    .replace(/\bCVC[A-Z0-9]{6,}\b/gi, "[private referral code removed]")
+    .replace(/\b(?:password|passcode|api[_ -]?key|secret)\s*[:=]\s*\S+/gi, "[private detail removed]")
+    .trim();
+}
 
 export default async function PublicPortfolioPage({ params }: Props) {
   const { userId } = await params;
   const profile = await prisma.memberProfile.findFirst({
     where: { userId, isPublic: true },
     select: {
-      headline: true, bio: true, location: true, skills: true, websiteUrl: true,
-      linkedinUrl: true, updatedAt: true,
-      user: { select: { id: true, name: true } },
-      items: { orderBy: { createdAt: "desc" }, take: 30, select: { id: true, title: true, category: true, description: true, projectUrl: true, createdAt: true } },
+        headline: true,
+        bio: true,
+        location: true,
+        skills: true,
+        websiteUrl: true,
+        linkedinUrl: true,
+        updatedAt: true,
+        user: { select: { id: true, name: true } },
+        items: {
+          orderBy: { createdAt: "desc" },
+          take: 30,
+          select: {
+            id: true,
+            title: true,
+            category: true,
+            description: true,
+            projectUrl: true,
+            createdAt: true,
+          },
+        },
     },
   });
   if (!profile) notFound();
-  const skills = profile.skills.split(",").map((skill) => skill.trim()).filter(Boolean).slice(0, 30);
+
+  const skills = profile.skills.split(",").map((skill) => publicText(skill)).filter(Boolean).slice(0, 30);
   const externalLinks = [
     profile.websiteUrl ? { label: "Website", url: profile.websiteUrl } : null,
     profile.linkedinUrl ? { label: "LinkedIn", url: profile.linkedinUrl } : null,
   ].filter((link): link is { label: string; url: string } => Boolean(link));
 
-  return <main className="min-h-screen bg-[#f7f5ef] text-[#12352c]">
-    <header className="border-b border-[#12352c]/10 bg-white"><div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-5 py-4 sm:px-8"><Link href="/" className="text-lg font-black">COREVIA NETWORK <span className="text-[#a88949]">/ PORTFOLIO</span></Link><nav className="flex flex-wrap gap-2 text-sm font-semibold"><Link href="/gigs" className="rounded-full border border-[#12352c]/15 px-4 py-2">Browse Gigs</Link><Link href="/login" className="rounded-full bg-[#12352c] px-4 py-2 text-white">Join Corevia Network</Link></nav></div></header>
-    <div className="mx-auto max-w-5xl px-5 py-10 sm:px-8 sm:py-14"><section className="rounded-3xl bg-[#12352c] p-7 text-white sm:p-10"><p className="text-xs font-black uppercase tracking-[0.22em] text-[#d6bb7e]">Member portfolio</p><h1 className="mt-3 text-3xl font-black sm:text-5xl">{profile.user.name}</h1>{profile.headline && <p className="mt-3 text-lg font-semibold text-white/85">{profile.headline}</p>}{profile.location && <p className="mt-2 text-sm text-white/65">{profile.location}</p>}{profile.bio && <p className="mt-6 max-w-3xl whitespace-pre-line leading-7 text-white/80">{profile.bio}</p>}<p className="mt-6 text-xs text-white/55">Profile updated {profile.updatedAt.toLocaleDateString("en-KE", { year: "numeric", month: "short", day: "numeric" })}</p></section>
-      {skills.length > 0 && <section className="mt-7 rounded-3xl bg-white p-6 ring-1 ring-[#12352c]/10 sm:p-8"><h2 className="text-xl font-black">Skills</h2><div className="mt-4 flex flex-wrap gap-2">{skills.map((skill) => <span key={skill} className="rounded-full bg-[#f7f5ef] px-4 py-2 text-sm font-semibold">{skill}</span>)}</div></section>}
-      {externalLinks.length > 0 && <section className="mt-7 rounded-3xl bg-white p-6 ring-1 ring-[#12352c]/10 sm:p-8"><h2 className="text-xl font-black">Professional links</h2><div className="mt-4 flex flex-wrap gap-3">{externalLinks.map((link) => <a key={link.label} href={link.url} target="_blank" rel="noopener noreferrer" className="rounded-full border border-[#12352c]/20 px-4 py-2 text-sm font-bold underline underline-offset-4">{link.label} ↗</a>)}</div></section>}
-      <section className="mt-7"><div className="flex flex-wrap items-end justify-between gap-3"><div><p className="text-xs font-black uppercase tracking-[0.2em] text-[#a88949]">Proof of practice</p><h2 className="mt-2 text-2xl font-black sm:text-3xl">Work samples</h2></div><span className="rounded-full border border-[#12352c]/15 bg-white px-4 py-2 text-xs font-bold">{profile.items.length} project{profile.items.length === 1 ? "" : "s"}</span></div>{profile.items.length === 0 ? <div className="mt-4 rounded-2xl bg-white p-7 text-sm text-[#12352c]/65">This member has not published any work samples yet.</div> : <div className="mt-4 grid gap-4 md:grid-cols-2">{profile.items.map((item) => <article key={item.id} className="rounded-2xl bg-white p-6 ring-1 ring-[#12352c]/10"><p className="text-xs font-black uppercase tracking-wide text-[#a88949]">{item.category || "Work sample"}</p><h3 className="mt-2 text-xl font-black">{item.title}</h3><p className="mt-3 whitespace-pre-line text-sm leading-6 text-[#12352c]/75">{item.description}</p>{item.projectUrl && <a href={item.projectUrl} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex text-sm font-bold underline underline-offset-4">View project ↗</a>}<p className="mt-4 text-xs text-[#12352c]/45">Added {item.createdAt.toLocaleDateString("en-KE", { year: "numeric", month: "short", day: "numeric" })}</p></article>)}</div>}</section>
-      <p className="mt-8 text-xs leading-5 text-[#12352c]/55">This portfolio is published by its member. COREVIA HOLDINGS LTD does not independently certify user-submitted project claims. Confirm scope, terms and ownership before engaging.</p>
-    </div>
-  </main>;
+  const samples = profile.items.map((item) => ({
+    ...item,
+    title: publicText(item.title),
+    category: publicText(item.category),
+    description: publicText(item.description),
+  })).filter((item) => item.title && item.description);
+
+  return (
+    <main className="min-h-screen bg-[#f5f3ed] text-[#142b3b]">
+      <header className="border-b border-[#142b3b]/10 bg-white">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-5 sm:px-8">
+          <Link href="/" className="text-lg font-black tracking-tight">
+            COREVIA <span className="text-[#bd8b27]">NETWORK</span>
+            <span className="ml-2 text-xs font-semibold tracking-[0.18em] text-[#142b3b]/45">PORTFOLIO</span>
+          </Link>
+          <nav className="flex flex-wrap gap-2 text-sm font-bold">
+            <Link href="/gigs" className="rounded-full border border-[#142b3b]/15 px-4 py-2.5 hover:bg-[#f5f3ed]">Browse Gigs</Link>
+            <Link href="/login" className="rounded-full bg-[#142b3b] px-5 py-2.5 text-white hover:bg-[#203e52]">Join Corevia</Link>
+          </nav>
+        </div>
+      </header>
+
+      <div className="mx-auto max-w-6xl px-5 py-9 sm:px-8 sm:py-14">
+        <section className="relative overflow-hidden rounded-[2rem] bg-[#142b3b] p-7 text-white shadow-xl sm:p-12">
+          <div className="pointer-events-none absolute -right-16 -top-20 h-72 w-72 rounded-full border-[42px] border-white/5" />
+          <div className="relative max-w-4xl">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#e3bd69]/35 bg-white/5 px-3 py-1.5 text-[11px] font-black uppercase tracking-[0.2em] text-[#e3bd69]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#e3bd69]" /> Public member portfolio
+            </span>
+            <h1 className="mt-6 text-3xl font-black tracking-tight sm:text-5xl">{publicText(profile.user.name) || "Corevia Network Member"}</h1>
+            {profile.headline && <p className="mt-4 max-w-3xl text-lg font-semibold leading-8 text-white/85 sm:text-xl">{publicText(profile.headline)}</p>}
+            {profile.bio && <p className="mt-6 max-w-3xl whitespace-pre-line text-sm leading-7 text-white/75 sm:text-base">{publicText(profile.bio)}</p>}
+            <p className="mt-8 text-xs font-medium text-white/50">Published by the member · Contact details and account information are not displayed.</p>
+          </div>
+        </section>
+
+        {skills.length > 0 && (
+          <section className="mt-7 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-[#142b3b]/8 sm:p-8">
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <div><p className="text-xs font-black uppercase tracking-[0.2em] text-[#bd8b27]">Capabilities</p><h2 className="mt-2 text-2xl font-black">Skills & strengths</h2></div>
+              <span className="text-xs font-semibold text-[#142b3b]/45">{skills.length} listed</span>
+            </div>
+            <div className="mt-5 flex flex-wrap gap-2">{skills.map((skill, index) => <span key={index} className="rounded-full bg-[#f5f3ed] px-4 py-2.5 text-sm font-semibold text-[#142b3b] ring-1 ring-[#142b3b]/5">{skill}</span>)}</div>
+          </section>
+        )}
+
+        {externalLinks.length > 0 && (
+          <section className="mt-7 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-[#142b3b]/8 sm:p-8">
+            <p className="text-xs font-black uppercase tracking-[0.2em] text-[#bd8b27]">Around the web</p>
+            <h2 className="mt-2 text-2xl font-black">Professional links</h2>
+            <div className="mt-5 flex flex-wrap gap-3">{externalLinks.map((link) => <a key={link.label} href={link.url} target="_blank" rel="noopener noreferrer" className="rounded-full border border-[#142b3b]/15 px-5 py-3 text-sm font-bold hover:border-[#bd8b27] hover:bg-[#f5f3ed]">{link.label} <span aria-hidden="true">↗</span></a>)}</div>
+          </section>
+        )}
+
+        <section className="mt-10">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div><p className="text-xs font-black uppercase tracking-[0.2em] text-[#bd8b27]">Selected work</p><h2 className="mt-2 text-2xl font-black sm:text-3xl">Work samples</h2><p className="mt-2 text-sm text-[#142b3b]/60">Examples shared by this member.</p></div>
+            <span className="rounded-full border border-[#142b3b]/10 bg-white px-4 py-2 text-xs font-bold">{samples.length} published</span>
+          </div>
+          {samples.length === 0 ? <div className="mt-5 rounded-3xl border border-dashed border-[#142b3b]/20 bg-white p-8 text-sm text-[#142b3b]/60">No work samples have been published yet.</div> : <div className="mt-5 grid gap-5 md:grid-cols-2">{samples.map((item) => <article key={item.id} className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-[#142b3b]/8 transition hover:-translate-y-0.5 hover:shadow-md"><p className="text-[11px] font-black uppercase tracking-[0.18em] text-[#bd8b27]">{item.category || "Work sample"}</p><h3 className="mt-3 text-xl font-black">{item.title}</h3><p className="mt-3 whitespace-pre-line text-sm leading-7 text-[#142b3b]/70">{item.description}</p>{item.projectUrl && <a href={item.projectUrl} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex rounded-full bg-[#142b3b] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#203e52]">View project <span className="ml-2" aria-hidden="true">↗</span></a>}</article>)}</div>}
+        </section>
+
+        <footer className="mt-12 border-t border-[#142b3b]/10 pt-6 text-xs leading-6 text-[#142b3b]/50">
+          This portfolio is published by its member. Corevia Network does not independently certify user-submitted claims. Confirm ownership, scope and terms before engaging. Do not rely on a portfolio as a guarantee of qualifications, selection or income.
+        </footer>
+      </div>
+    </main>
+  );
 }
