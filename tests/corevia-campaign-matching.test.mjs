@@ -41,3 +41,39 @@ test("returns no matches for empty requirements and applies a bounded limit", ()
   });
   assert.equal(ranked.length, 1);
 });
+
+test("uses deterministic contributor-id ordering when scores tie", () => {
+  const ranked = rankCampaignContributors({
+    requiredSkills: "React TypeScript",
+    contributors: [
+      { id: "z-member", membershipStatus: "ACTIVE", memberProfile: { skills: "React" } },
+      { id: "a-member", membershipStatus: "ACTIVE", memberProfile: { skills: "TypeScript" } },
+    ],
+  });
+  assert.deepEqual(ranked.map((item) => item.contributorId), ["a-member", "z-member"]);
+  assert.deepEqual(ranked.map((item) => item.score), [50, 50]);
+});
+
+test("accepts the minimum 20 percent match but rejects weaker matches", () => {
+  const ranked = rankCampaignContributors({
+    requiredSkills: "React TypeScript Python SQL design",
+    contributors: [
+      { id: "minimum", membershipStatus: "ACTIVE", memberProfile: { skills: "React" } },
+      { id: "below", membershipStatus: "ACTIVE", memberProfile: { skills: "Python SQL" } },
+    ],
+  });
+  assert.deepEqual(ranked.map((item) => item.contributorId), ["minimum"]);
+  assert.equal(ranked[0].score, 20);
+});
+
+test("normalizes case and punctuation without treating stop words as skills", () => {
+  const ranked = rankCampaignContributors({
+    requiredSkills: "REACT, TypeScript and design",
+    contributors: [
+      { id: "match", membershipStatus: "ACTIVE", memberProfile: { skills: "react TYPESCRIPT" } },
+    ],
+  });
+  assert.equal(ranked.length, 1);
+  assert.equal(ranked[0].score, 67);
+  assert.deepEqual(ranked[0].reasons, ["SKILL_MATCH:react", "SKILL_MATCH:typescript"]);
+});
