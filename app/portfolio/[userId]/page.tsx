@@ -13,6 +13,19 @@ type Props = { params: Promise<{ userId: string }> };
 
 // Public text is screened at render time as a second privacy layer.
 // Members should still avoid submitting sensitive information in the first place.
+function safePublicUrl(value: string | null): string | null {
+  if (!value) return null;
+  try {
+    const url = new URL(value);
+    if (url.protocol !== "https:" || url.username || url.password) return null;
+    const privateParameter = /^(?:token|access_token|auth|authorization|key|api_key|secret|session|email|phone|referral|code)$/i;
+    if ([...url.searchParams.keys()].some((key) => privateParameter.test(key))) return null;
+    return url.toString();
+  } catch {
+    return null;
+  }
+}
+
 function publicText(value: string | null | undefined): string {
   return (value || "")
     .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, "[private contact removed]")
@@ -53,8 +66,12 @@ export default async function PublicPortfolioPage({ params }: Props) {
 
   const skills = profile.skills.split(",").map((skill) => publicText(skill)).filter(Boolean).slice(0, 30);
   const externalLinks = [
-    profile.websiteUrl ? { label: "Website", url: profile.websiteUrl } : null,
-    profile.linkedinUrl ? { label: "LinkedIn", url: profile.linkedinUrl } : null,
+    safePublicUrl(profile.websiteUrl)
+      ? { label: "Website", url: safePublicUrl(profile.websiteUrl)! }
+      : null,
+    safePublicUrl(profile.linkedinUrl)
+      ? { label: "LinkedIn", url: safePublicUrl(profile.linkedinUrl)! }
+      : null,
   ].filter((link): link is { label: string; url: string } => Boolean(link));
 
   const samples = profile.items.map((item) => ({
