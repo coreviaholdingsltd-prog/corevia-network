@@ -59,7 +59,7 @@ test("accepts the minimum 20 percent match but rejects weaker matches", () => {
     requiredSkills: "React TypeScript Python SQL design",
     contributors: [
       { id: "minimum", membershipStatus: "ACTIVE", memberProfile: { skills: "React" } },
-      { id: "below", membershipStatus: "ACTIVE", memberProfile: { skills: "Python SQL" } },
+      { id: "below", membershipStatus: "ACTIVE", memberProfile: { skills: "Docker" } },
     ],
   });
   assert.deepEqual(ranked.map((item) => item.contributorId), ["minimum"]);
