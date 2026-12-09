@@ -503,9 +503,7 @@ export default function PortfolioClient() {
               <span>
                 <strong>Make my portfolio public</strong>
                 <span className="mt-1 block text-[#182744]/65">
-                  When enabled, anyone with your portfolio link can view your
-                  name, headline, bio, skills, links and published work
-                  samples. Your email, phone and referral data stay private.
+                  When enabled, anyone with your portfolio link can view your name, headline, bio, skills, links and published work samples. Your email, phone, referral data and saved location stay private.
                 </span>
               </span>
             </label>
