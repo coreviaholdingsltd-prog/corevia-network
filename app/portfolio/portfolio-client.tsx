@@ -23,7 +23,6 @@ type Profile = {
   skills: string;
   websiteUrl: string | null;
   linkedinUrl: string | null;
-  githubUrl: string | null;
   isPublic: boolean;
   items: PortfolioItem[];
 };
@@ -35,7 +34,6 @@ type ProfileForm = {
   skills: string;
   websiteUrl: string;
   linkedinUrl: string;
-  githubUrl: string;
   isPublic: boolean;
 };
 
@@ -53,7 +51,6 @@ const emptyProfile: ProfileForm = {
   skills: "",
   websiteUrl: "",
   linkedinUrl: "",
-  githubUrl: "",
   isPublic: true,
 };
 
@@ -119,7 +116,6 @@ export default function PortfolioClient() {
           skills: current.skills || "",
           websiteUrl: current.websiteUrl || "",
           linkedinUrl: current.linkedinUrl || "",
-          githubUrl: current.githubUrl || "",
           isPublic: current.isPublic,
         });
       } else {
@@ -491,19 +487,6 @@ export default function PortfolioClient() {
                   setForm({ ...form, linkedinUrl: e.target.value })
                 }
                 placeholder="https://www.linkedin.com/in/…"
-                className="rounded-xl border border-[#182744]/20 p-3 font-normal"
-              />
-            </label>
-
-            <label className="grid gap-1 text-sm font-semibold md:col-span-2">
-              GitHub / code profile (HTTPS)
-              <input
-                type="url"
-                value={form.githubUrl}
-                onChange={(e) =>
-                  setForm({ ...form, githubUrl: e.target.value })
-                }
-                placeholder="https://github.com/…"
                 className="rounded-xl border border-[#182744]/20 p-3 font-normal"
               />
             </label>

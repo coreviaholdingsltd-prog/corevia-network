@@ -55,15 +55,14 @@ export async function PUT(request: Request) {
 
     const websiteUrl = optionalHttps(body.websiteUrl);
     const linkedinUrl = optionalHttps(body.linkedinUrl);
-    const githubUrl = optionalHttps(body.githubUrl);
-    if (websiteUrl === undefined || linkedinUrl === undefined || githubUrl === undefined) {
+    if (websiteUrl === undefined || linkedinUrl === undefined) {
       return NextResponse.json({ error: "Profile links must be valid HTTPS URLs." }, { status: 400 });
     }
     const isPublic = typeof body.isPublic === "boolean" ? body.isPublic : true;
     const profile = await prisma.memberProfile.upsert({
       where: { userId: user.id },
-      create: { userId: user.id, headline, bio, location: location || null, skills, websiteUrl, linkedinUrl, githubUrl, isPublic },
-      update: { headline, bio, location: location || null, skills, websiteUrl, linkedinUrl, githubUrl, isPublic },
+      create: { userId: user.id, headline, bio, location: location || null, skills, websiteUrl, linkedinUrl, githubUrl: null, isPublic },
+      update: { headline, bio, location: location || null, skills, websiteUrl, linkedinUrl, githubUrl: null, isPublic },
       include: { items: { orderBy: { createdAt: "desc" }, take: 30 } },
     });
     return NextResponse.json({
