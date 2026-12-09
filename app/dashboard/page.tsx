@@ -273,6 +273,12 @@ export default function Dashboard() {
             </div>
           </header>
 
+          <nav aria-label="Quick member navigation" className="grid grid-cols-3 gap-2 border-b border-[#182744]/10 bg-white/90 px-4 py-3 sm:px-7 lg:hidden">
+            <Link href="/dashboard" aria-current="page" className="rounded-xl bg-[#182744] px-2 py-3 text-center text-xs font-bold text-white">Overview</Link>
+            <Link href="/wallet" className="rounded-xl border border-[#182744]/15 bg-white px-2 py-3 text-center text-xs font-bold text-[#263c61]">My Wallet</Link>
+            <Link href="/withdraw" className="rounded-xl bg-[#f0d98e] px-2 py-3 text-center text-xs font-extrabold text-[#182744] shadow-sm">Withdraw Funds ↗</Link>
+          </nav>
+
           <div className="px-4 py-6 sm:px-7 sm:py-8 lg:px-10 lg:py-10">
             <section className="relative overflow-hidden rounded-[32px] bg-gradient-to-br from-[#182744] via-[#174e86] to-[#d7a62a] px-6 py-8 text-white shadow-2xl shadow-[#174e86]/20 sm:px-9 sm:py-10">
               <div className="pointer-events-none absolute -right-12 -top-24 h-72 w-72 rounded-full border-[28px] border-white/10" />
@@ -287,6 +293,7 @@ export default function Dashboard() {
                 </p>
                 <div className="mt-7 flex flex-wrap items-center gap-3">
                   <Link href="/wallet" className="rounded-xl bg-[#f0d98e] px-5 py-3 text-sm font-bold text-[#182744] shadow-lg shadow-black/10 transition hover:bg-[#f2e5c7]">Open my wallet <span aria-hidden="true">→</span></Link>
+                  <Link href="/withdraw" className="rounded-xl border border-[#f0d98e]/60 bg-white/[.12] px-5 py-3 text-sm font-bold text-[#f0d98e] transition hover:bg-white/[.2]">Withdraw funds <span aria-hidden="true">↗</span></Link>
                   <Link href="/opportunities" className="rounded-xl border border-white/20 bg-white/[.07] px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/[.13]">Explore opportunities</Link>
                 </div>
               </div>
