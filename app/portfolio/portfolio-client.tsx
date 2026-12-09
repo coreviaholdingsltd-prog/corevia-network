@@ -426,7 +426,7 @@ export default function PortfolioClient() {
             </label>
 
             <label className="grid gap-1 text-sm font-semibold">
-              Location (optional)
+              Location (optional · keep it broad)
               <input
                 maxLength={100}
                 value={form.location}
