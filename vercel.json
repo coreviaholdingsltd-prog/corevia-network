@@ -7,10 +7,6 @@
     {
       "path": "/api/cron/process-paystack-withdrawals",
       "schedule": "30 2 * * *"
-    },
-    {
-      "path": "/api/cron/match-corevia-campaign-contributors",
-      "schedule": "0 3 * * *"
     }
   ]
 }
