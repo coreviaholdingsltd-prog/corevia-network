@@ -239,10 +239,6 @@ export default function Wallet() {
 
   const pendingTransfer = pendingTransferState.draft;
 
-  useEffect(() =    if (!pendingTransfer) return;
-    setRecipientCode(pendingTransfer.recipientCode);
-    setTransferAmount(pendingTransfer.amount);
-  }, [pendingTransfer]);
 
   const refreshUser = useCallback(async () => {
     const response = await fetch("/api/auth/me", {
@@ -605,8 +601,8 @@ export default function Wallet() {
       return;
     }
 
-    const normalizedCode = recipientCode.trim().toUpperCase();
-    const amountText = transferAmount.trim();
+    const normalizedCode = (pendingTransfer?.recipientCode ?? recipientCode).trim().toUpperCase();
+    const amountText = (pendingTransfer?.amount ?? transferAmount).trim();
     const amountNumber = Number(amountText);
 
     if (!normalizedCode || normalizedCode.length > 64) {
@@ -1031,7 +1027,7 @@ export default function Wallet() {
                     autoComplete="off"
                     maxLength={64}
                     placeholder="For example, CVC882507F"
-                    value={recipientCode}
+                    value={pendingTransfer?.recipientCode ?? recipientCode}
                     onChange={(event) =>
                       setRecipientCode(event.target.value.toUpperCase())
                     }
@@ -1055,7 +1051,7 @@ export default function Wallet() {
                     inputMode="decimal"
                     autoComplete="off"
                     placeholder="1000.00"
-                    value={transferAmount}
+                    value={pendingTransfer?.amount ?? transferAmount}
                     onChange={(event) =>
                       setTransferAmount(event.target.value)
                     }
@@ -1104,8 +1100,8 @@ export default function Wallet() {
                   type="submit"
                   disabled={
                     sendingTransfer ||
-                    !recipientCode.trim() ||
-                    !transferAmount.trim()
+                    !(pendingTransfer?.recipientCode ?? recipientCode).trim() ||
+                    !(pendingTransfer?.amount ?? transferAmount).trim()
                   }
                   className="w-full rounded-xl bg-[#182744] px-5 py-3.5 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60"
                 >
