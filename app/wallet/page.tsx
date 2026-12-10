@@ -86,6 +86,7 @@ function transactionLabel(type: string) {
     WALLET_TRANSFER_RECEIVED: "Wallet transfer received",
     WALLET_TRANSFER_FEE: "Wallet transfer fee",
     ADJUSTMENT: "Wallet adjustment",
+    WALLET_DEPOSIT: "Wallet deposit",
   };
 
   return (
@@ -162,6 +163,10 @@ export default function Wallet() {
 
   const [recipientCode, setRecipientCode] = useState("");
   const [transferAmount, setTransferAmount] = useState("");
+  const [depositAmount, setDepositAmount] = useState("");
+  const [depositing, setDepositing] = useState(false);
+  const [depositMessage, setDepositMessage] = useState("");
+  const [depositError, setDepositError] = useState("");
   const [sendingTransfer, setSendingTransfer] = useState(false);
   const [transferMessage, setTransferMessage] = useState("");
   const [transferError, setTransferError] = useState("");
@@ -393,6 +398,44 @@ export default function Wallet() {
     };
   }, []);
 
+  useEffect(() => {
+    const reference = new URLSearchParams(window.location.search).get("deposit");
+    if (!reference) return;
+
+    let cancelled = false;
+    async function verifyReturnedDeposit() {
+      setDepositMessage("Checking your deposit with Paystack...");
+      setDepositError("");
+      try {
+        const response = await fetch("/api/wallet/deposits/verify", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ reference }),
+          cache: "no-store",
+        });
+        const result = await response.json();
+        if (cancelled) return;
+        if (!response.ok || result.status !== true) {
+          throw new Error(result.error || "The deposit has not been confirmed yet.");
+        }
+        setDepositMessage(
+          result.alreadyProcessed
+            ? "This deposit was already confirmed and credited."
+            : "Paystack confirmed your deposit. Your wallet has been credited.",
+        );
+        await refreshWalletSummary();
+        if (!cancelled) window.history.replaceState({}, "", "/wallet");
+      } catch (err) {
+        if (!cancelled) {
+          setDepositMessage("");
+          setDepositError(errorMessage(err, "Unable to confirm this deposit yet. Your wallet has not been credited by this check."));
+        }
+      }
+    }
+    void verifyReturnedDeposit();
+    return () => { cancelled = true; };
+  }, [refreshWalletSummary]);
+
   // Load wallet data asynchronously without calling a state-updating
   // helper directly from the effect body.
   useEffect(() => {
@@ -442,6 +485,39 @@ export default function Wallet() {
       cancelled = true;
     };
   }, [userId, membershipStatus]);
+
+  async function startWalletDeposit() {
+    if (!user || user.membershipStatus !== "ACTIVE") {
+      setDepositError("An active membership is required to deposit into the wallet.");
+      return;
+    }
+    const amountText = depositAmount.trim();
+    const amount = Number(amountText);
+    if (!/^\d+(?:\.\d{1,2})?$/.test(amountText) || !Number.isFinite(amount) || amount < 100 || amount > 150000) {
+      setDepositError("Enter a deposit between KES 100 and KES 150,000, with up to two decimal places.");
+      return;
+    }
+
+    setDepositing(true);
+    setDepositError("");
+    setDepositMessage("");
+    try {
+      const response = await fetch("/api/wallet/deposits/initialize", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ amount }),
+        cache: "no-store",
+      });
+      const result = await response.json();
+      if (!response.ok || result.status !== true || !result.authorization_url) {
+        throw new Error(result.error || "Unable to start the wallet deposit.");
+      }
+      window.location.href = result.authorization_url;
+    } catch (err) {
+      setDepositError(errorMessage(err, "Unable to start the wallet deposit."));
+      setDepositing(false);
+    }
+  }
 
   async function activateMembership() {
     setPaying(true);
@@ -752,8 +828,17 @@ export default function Wallet() {
 
         <h1 className="mt-2 text-3xl font-bold">Wallet</h1>
         <p className="mt-2 text-sm text-[#182744]/70">
-          Manage your membership and member wallet transactions.
+          One secure place for your Corevia money: deposit, send, withdraw and track transactions.
         </p>
+
+        {active && (
+          <nav aria-label="Wallet actions" className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-4">
+            <a href="#wallet-deposit" className="rounded-xl bg-[#087f5b] px-3 py-3 text-center text-sm font-bold text-white shadow-sm">Deposit</a>
+            <a href="#wallet-send" className="rounded-xl bg-[#182744] px-3 py-3 text-center text-sm font-bold text-white shadow-sm">Send money</a>
+            <a href="/withdraw" className="rounded-xl border border-[#087f5b]/25 bg-white px-3 py-3 text-center text-sm font-bold text-[#087f5b]">Withdraw</a>
+            <a href="#wallet-history" className="rounded-xl border border-[#182744]/15 bg-white px-3 py-3 text-center text-sm font-bold">Transactions</a>
+          </nav>
+        )}
 
         <section className="mt-8 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-[#182744]/10 sm:p-6">
           <p className="text-sm text-[#182744]/60">
@@ -832,6 +917,25 @@ export default function Wallet() {
 
         {active && (
           <>
+            <section id="wallet-deposit" className="mt-6 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-[#087f5b]/20 sm:p-6">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#087f5b]">Add money</p>
+                  <h2 className="mt-1 text-xl font-bold">Deposit to Corevia Wallet</h2>
+                  <p className="mt-1 text-sm leading-6 text-[#182744]/65">Top up through Paystack secure checkout. Funds appear only after Paystack confirms the exact payment.</p>
+                </div>
+                <span className="rounded-full bg-[#e8f5ef] px-3 py-1 text-xs font-bold text-[#087f5b]">KES</span>
+              </div>
+              <form className="mt-5 flex flex-col gap-3 sm:flex-row" onSubmit={(event) => { event.preventDefault(); void startWalletDeposit(); }}>
+                <label className="sr-only" htmlFor="wallet-deposit-amount">Deposit amount in KES</label>
+                <input id="wallet-deposit-amount" type="text" inputMode="decimal" autoComplete="off" placeholder="Amount (KES), e.g. 500" value={depositAmount} onChange={(event) => setDepositAmount(event.target.value)} disabled={depositing} required className="min-w-0 flex-1 rounded-xl border border-[#182744]/20 px-4 py-3 outline-none focus:border-[#087f5b]" />
+                <button type="submit" disabled={depositing || !depositAmount.trim()} className="rounded-xl bg-[#087f5b] px-6 py-3 font-bold text-white disabled:cursor-not-allowed disabled:opacity-60">{depositing ? "Opening secure checkout..." : "Deposit funds"}</button>
+              </form>
+              <p className="mt-2 text-xs text-[#182744]/55">Minimum KES 100 · Maximum KES 150,000 per deposit. Available payment methods depend on your Paystack checkout options.</p>
+              {depositMessage && <p role="status" className="mt-4 rounded-xl border border-green-200 bg-green-50 p-3 text-sm text-green-800">{depositMessage}</p>}
+              {depositError && <p role="alert" className="mt-4 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">{depositError}</p>}
+            </section>
+
             <section className="mt-6 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-[#182744]/10 sm:p-6">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
@@ -889,7 +993,7 @@ export default function Wallet() {
               </p>
             </section>
 
-            <section className="mt-6 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-[#182744]/10 sm:p-6">
+            <section id="wallet-send" className="mt-6 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-[#182744]/10 sm:p-6">
               <h2 className="text-xl font-bold">
                 Send Money to a Member
               </h2>
@@ -1025,7 +1129,7 @@ export default function Wallet() {
               )}
             </section>
 
-            <section className="mt-6 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-[#182744]/10 sm:p-6">
+            <section id="wallet-history" className="mt-6 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-[#182744]/10 sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-xl font-bold">
                   Recent Wallet Transactions
@@ -1076,7 +1180,7 @@ export default function Wallet() {
 
                           <div className="text-right">
                             <p className="font-bold">
-                              {`${["WALLET_TRANSFER_SENT", "WALLET_TRANSFER_FEE", "WITHDRAWAL", "WITHDRAWAL_FEE"].includes(transaction.type) ? "-" : transaction.type === "WALLET_TRANSFER_RECEIVED" ? "+" : ""}${formatKES(Math.abs(Number(transaction.amount)))}`}
+                              {`${["WALLET_TRANSFER_SENT", "WALLET_TRANSFER_FEE", "WITHDRAWAL", "WITHDRAWAL_FEE"].includes(transaction.type) ? "-" : ["WALLET_TRANSFER_RECEIVED", "WALLET_DEPOSIT", "REFERRAL_REWARD", "SPIN_REWARD"].includes(transaction.type) ? "+" : ""}${formatKES(Math.abs(Number(transaction.amount)))}`}
                             </p>
                             <p
                               className={`mt-1 text-xs font-semibold ${
