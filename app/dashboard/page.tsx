@@ -118,7 +118,7 @@ async function fetchDashboardData(signal?: AbortSignal): Promise<DashboardResult
 
 const navigation = [
   { href: "/dashboard", label: "Overview", icon: "⌂" },
-  { href: "/wallet", label: "My Wallet", icon: "◈" },
+  { href: "/wallet", label: "Wallet", icon: "◈" },
   { href: "/academy", label: "Rise Academy", icon: "▤" },
   { href: "/opportunities", label: "Opportunities", icon: "✧" },
   { href: "/missions", label: "Skill Missions", icon: "◎" },
