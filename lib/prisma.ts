@@ -6,12 +6,14 @@ if (process.platform === "win32") {
   setDefaultResultOrder("ipv4first");
 }
 
-// Runtime queries prefer the pooled URL; PRISMA_DATABASE_URL is reserved for direct migrations.
+// Use the same database target as Prisma Migrate. DATABASE_URL may point to a
+// different Neon branch; preferring it can leave runtime queries without newly
+// deployed tables even after a successful production migration.
 const connectionString =
-  process.env.DATABASE_URL || process.env.PRISMA_DATABASE_URL;
+  process.env.PRISMA_DATABASE_URL || process.env.DATABASE_URL;
 
 if (!connectionString) {
-  throw new Error("DATABASE_URL is not configured for Prisma.");
+  throw new Error("PRISMA_DATABASE_URL or DATABASE_URL is not configured for Prisma.");
 }
 
 const adapter = new PrismaPg({
