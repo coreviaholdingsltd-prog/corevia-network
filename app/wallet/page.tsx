@@ -1,4 +1,4 @@
-
+﻿
 "use client";
 
 import { WithdrawalPanel } from "@/components/wallet/withdrawal-panel";
@@ -238,6 +238,11 @@ export default function Wallet() {
   );
 
   const pendingTransfer = pendingTransferState.draft;
+
+  useEffect(() =    if (!pendingTransfer) return;
+    setRecipientCode(pendingTransfer.recipientCode);
+    setTransferAmount(pendingTransfer.amount);
+  }, [pendingTransfer]);
 
   const refreshUser = useCallback(async () => {
     const response = await fetch("/api/auth/me", {
@@ -933,7 +938,7 @@ export default function Wallet() {
                 <input id="wallet-deposit-amount" type="text" inputMode="decimal" autoComplete="off" placeholder="Amount (KES), e.g. 500" value={depositAmount} onChange={(event) => setDepositAmount(event.target.value)} disabled={depositing} required className="min-w-0 flex-1 rounded-xl border border-[#182744]/20 px-4 py-3 outline-none focus:border-[#087f5b]" />
                 <button type="submit" disabled={depositing || !depositAmount.trim()} className="rounded-xl bg-[#087f5b] px-6 py-3 font-bold text-white disabled:cursor-not-allowed disabled:opacity-60">{depositing ? "Opening secure checkout..." : "Deposit funds"}</button>
               </form>
-              <p className="mt-2 text-xs text-[#182744]/55">Minimum KES 100 · Maximum KES 150,000 per deposit. Available payment methods depend on your Paystack checkout options.</p>
+              <p className="mt-2 text-xs text-[#182744]/55">Minimum KES 100 Â· Maximum KES 150,000 per deposit. Available payment methods depend on your Paystack checkout options.</p>
               {depositMessage && <p role="status" className="mt-4 rounded-xl border border-green-200 bg-green-50 p-3 text-sm text-green-800">{depositMessage}</p>}
               {depositError && <p role="alert" className="mt-4 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">{depositError}</p>}
             </section>
