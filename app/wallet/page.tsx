@@ -1,6 +1,8 @@
 
 "use client";
 
+import { WithdrawalPanel } from "@/components/wallet/withdrawal-panel";
+
 import {
   useCallback,
   useEffect,
@@ -835,7 +837,7 @@ export default function Wallet() {
           <nav aria-label="Wallet actions" className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-4">
             <a href="#wallet-deposit" className="rounded-xl bg-[#087f5b] px-3 py-3 text-center text-sm font-bold text-white shadow-sm">Deposit</a>
             <a href="#wallet-send" className="rounded-xl bg-[#182744] px-3 py-3 text-center text-sm font-bold text-white shadow-sm">Send money</a>
-            <a href="/withdraw" className="rounded-xl border border-[#087f5b]/25 bg-white px-3 py-3 text-center text-sm font-bold text-[#087f5b]">Withdraw</a>
+            <a href="#wallet-withdraw" className="rounded-xl border border-[#087f5b]/25 bg-white px-3 py-3 text-center text-sm font-bold text-[#087f5b]">Withdraw</a>
             <a href="#wallet-history" className="rounded-xl border border-[#182744]/15 bg-white px-3 py-3 text-center text-sm font-bold">Transactions</a>
           </nav>
         )}
@@ -1128,6 +1130,8 @@ export default function Wallet() {
                 </div>
               )}
             </section>
+
+            <WithdrawalPanel />
 
             <section id="wallet-history" className="mt-6 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-[#182744]/10 sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-2">
