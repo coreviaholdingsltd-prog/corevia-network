@@ -493,7 +493,7 @@ export default function Wallet() {
     }
     const amountText = depositAmount.trim();
     const amount = Number(amountText);
-    if (!/^\\d+(?:\\.\\d{1,2})?$/.test(amountText) || !Number.isFinite(amount) || amount < 100 || amount > 150000) {
+    if (!/^\d+(?:\.\d{1,2})?$/.test(amountText) || !Number.isFinite(amount) || amount < 100 || amount > 150000) {
       setDepositError("Enter a deposit between KES 100 and KES 150,000, with up to two decimal places.");
       return;
     }
