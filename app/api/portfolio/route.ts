@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getAcademyUser } from "@/lib/academy-auth";
-import { resolvePortfolioVisibility } from "@/lib/portfolio-privacy";
+import { resolvePortfolioVisibility } from "@/lib/portfolio-privacy.mjs";
 
 export const runtime = "nodejs";
 const PUBLIC_ORIGIN = "https://network.coreviaholdingltd.com";
