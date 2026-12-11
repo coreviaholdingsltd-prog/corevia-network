@@ -32,14 +32,12 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "A valid wallet-deposit reference is required." }, { status: 400 });
     }
 
-    const deposit = await prisma.walletDeposit.findUnique({
+    let deposit = await prisma.walletDeposit.findUnique({
       where: { providerReference: reference },
       select: { id: true, userId: true, amount: true, status: true, allocationReference: true },
     });
-    if (!deposit) return NextResponse.json({ error: "No initialized wallet deposit was found for this reference." }, { status: 404 });
-    if (deposit.userId !== session.userId) return NextResponse.json({ error: "This deposit belongs to another member." }, { status: 403 });
-    if (deposit.status === "COMPLETED" && deposit.allocationReference) {
-      return NextResponse.json({ status: true, alreadyProcessed: true, reference, amount: Number(deposit.amount) });
+    if (deposit && deposit.userId !== session.userId) {
+      return NextResponse.json({ error: "This deposit belongs to another member." }, { status: 403 });
     }
 
     let response: Response;
@@ -65,16 +63,67 @@ export async function POST(request: Request) {
 
     const payment = result.data;
     const metadataUserId = typeof payment.metadata?.userId === "string" ? payment.metadata.userId : "";
+    const paidCents = Number(payment.amount);
     if (payment.reference !== reference ||
         payment.status !== "success" ||
         payment.currency !== "KES" ||
-        Number(payment.amount) !== Math.round(Number(deposit.amount) * 100) ||
+        !Number.isSafeInteger(paidCents) ||
+        paidCents < 10000 ||
+        paidCents > 15000000 ||
         payment.metadata?.purpose !== "COREVIA_WALLET_DEPOSIT" ||
         metadataUserId !== session.userId) {
       return NextResponse.json({
-        error: "Paystack details do not match this member's pending deposit. No wallet credit was made.",
+        error: "Paystack details do not match this member's wallet deposit. No wallet credit was made.",
         paymentStatus: payment.status ?? "unknown",
       }, { status: 400 });
+    }
+
+    if (deposit && paidCents !== Math.round(Number(deposit.amount) * 100)) {
+      return NextResponse.json({
+        error: "The verified Paystack amount does not match the initialized deposit. No wallet credit was made.",
+        paymentStatus: payment.status ?? "unknown",
+      }, { status: 400 });
+    }
+
+    if (!deposit) {
+      const user = await prisma.user.findUnique({
+        where: { id: session.userId },
+        select: { id: true, membershipStatus: true },
+      });
+      if (!user || user.membershipStatus !== "ACTIVE") {
+        return NextResponse.json({ error: "The matching active member account could not be confirmed. No wallet credit was made." }, { status: 403 });
+      }
+      try {
+        deposit = await prisma.walletDeposit.create({
+          data: {
+            userId: session.userId,
+            amount: paidCents / 100,
+            provider: "PAYSTACK",
+            providerReference: reference,
+            status: "PENDING",
+          },
+          select: { id: true, userId: true, amount: true, status: true, allocationReference: true },
+        });
+      } catch (error) {
+        const code = typeof error === "object" && error !== null && "code" in error
+          ? String((error as { code?: unknown }).code) : "";
+        if (code !== "P2002") throw error;
+        deposit = await prisma.walletDeposit.findUnique({
+          where: { providerReference: reference },
+          select: { id: true, userId: true, amount: true, status: true, allocationReference: true },
+        });
+        if (!deposit || deposit.userId !== session.userId ||
+            Math.round(Number(deposit.amount) * 100) !== paidCents) {
+          return NextResponse.json({ error: "A conflicting deposit record exists. No wallet credit was made." }, { status: 409 });
+        }
+      }
+    }
+
+    if (deposit.userId !== session.userId) {
+      return NextResponse.json({ error: "This deposit belongs to another member." }, { status: 403 });
+    }
+    if (deposit.status === "COMPLETED" && deposit.allocationReference) {
+      return NextResponse.json({ status: true, alreadyProcessed: true, reference, amount: Number(deposit.amount) });
     }
 
     const paidAt = payment.paid_at ? new Date(payment.paid_at) : new Date();
