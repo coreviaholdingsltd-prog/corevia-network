@@ -491,6 +491,7 @@ export default function PortfolioClient() {
               />
             </label>
 
+
             <label className="flex items-start gap-3 rounded-xl bg-[#fbf6ea] p-4 text-sm md:col-span-2">
               <input
                 type="checkbox"
