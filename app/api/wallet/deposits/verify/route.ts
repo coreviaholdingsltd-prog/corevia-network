@@ -45,6 +45,9 @@ export async function POST(request: Request) {
     }
 
     const payment = result.data;
+    if (String(payment.reference ?? "") !== reference) {
+      return NextResponse.json({ error: "Paystack reference does not match this wallet deposit. No wallet credit was made." }, { status: 400 });
+    }
     const processed = await processWalletDepositPayment({
       reference: String(payment.reference ?? ""),
       amount: Number(payment.amount ?? 0),
