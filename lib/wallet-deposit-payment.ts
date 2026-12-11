@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { validateWalletDepositPayment } from "@/lib/wallet-deposit-guard.mjs";
 
 type WalletDepositPayment = {
   reference?: string;
@@ -13,26 +14,7 @@ export async function processWalletDepositPayment(
   payment: WalletDepositPayment,
   expectedUserId?: string,
 ) {
-  const reference = String(payment.reference ?? "").trim();
-  if (!/^CV-DEP-[A-Za-z0-9-]{8,80}$/.test(reference)) {
-    throw new Error("A valid wallet-deposit reference is required.");
-  }
-  if (payment.status !== "success") throw new Error("Wallet deposit is not successful.");
-  if (String(payment.currency ?? "").toUpperCase() !== "KES") {
-    throw new Error("Wallet deposit must be in KES.");
-  }
-  if (!Number.isSafeInteger(Number(payment.amount)) || Number(payment.amount) <= 0) {
-    throw new Error("Wallet deposit amount is invalid.");
-  }
-  if (payment.metadata?.purpose !== "COREVIA_WALLET_DEPOSIT") {
-    throw new Error("Payment is not marked as a Corevia wallet deposit.");
-  }
-
-  const metadataUserId = typeof payment.metadata?.userId === "string"
-    ? payment.metadata.userId : "";
-  if (!metadataUserId || (expectedUserId && metadataUserId !== expectedUserId)) {
-    throw new Error("Wallet deposit member metadata does not match.");
-  }
+  const { reference, metadataUserId, amount } = validateWalletDepositPayment(payment, expectedUserId);
 
   const deposit = await prisma.walletDeposit.findUnique({
     where: { providerReference: reference },
@@ -42,7 +24,7 @@ export async function processWalletDepositPayment(
   if (deposit.userId !== metadataUserId || (expectedUserId && deposit.userId !== expectedUserId)) {
     throw new Error("Wallet deposit belongs to another member.");
   }
-  if (Math.round(Number(deposit.amount) * 100) !== Number(payment.amount)) {
+  if (Math.round(Number(deposit.amount) * 100) !== amount) {
     throw new Error("Wallet deposit amount does not match the initialized deposit.");
   }
   if (deposit.status === "COMPLETED" && deposit.allocationReference) {
@@ -73,7 +55,7 @@ export async function processWalletDepositPayment(
     if (current.status !== "PENDING" || current.allocationReference) {
       throw new Error("DEPOSIT_NOT_PENDING");
     }
-    if (Math.round(Number(current.amount) * 100) !== Number(payment.amount)) {
+    if (Math.round(Number(current.amount) * 100) !== amount) {
       throw new Error("DEPOSIT_AMOUNT_CHANGED");
     }
 
