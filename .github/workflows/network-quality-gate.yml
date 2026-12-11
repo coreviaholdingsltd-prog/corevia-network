@@ -68,6 +68,9 @@ jobs:
       - name: Run portfolio privacy regression tests
         run: npm run test:portfolio-privacy
 
+      - name: Run Prisma environment routing regression tests
+        run: npm run test:database-routing
+
       - name: Lint complete application
         run: npm run lint
 
