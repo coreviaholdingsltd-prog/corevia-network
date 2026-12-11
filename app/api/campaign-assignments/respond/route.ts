@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getAcademyUser } from "@/lib/academy-auth";
+import { isCampaignWriteConflict } from "@/lib/corevia-campaign-write-conflict.mjs";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -55,6 +56,9 @@ export async function POST(request: Request) {
     if ("error" in result) return NextResponse.json({ error: result.error }, { status: result.statusCode });
     return NextResponse.json({ assignment: result.assignmentStatus, message: action === "ACCEPT" ? "You accepted the assignment. Follow the agreed scope and deadline before submitting evidence." : "You declined the offer. The system can match another eligible contributor." });
   } catch (error) {
+    if (isCampaignWriteConflict(error)) {
+      return NextResponse.json({ error: "This offer changed while you were responding. Refresh your offers before trying again." }, { status: 409 });
+    }
     console.error("Campaign assignment response failed:", error);
     return NextResponse.json({ error: "Unable to save your response right now." }, { status: 503 });
   }
