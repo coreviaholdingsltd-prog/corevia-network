@@ -76,6 +76,7 @@ export default async function PublicPortfolioPage({ params }: Props) {
 
   const samples = profile.items.map((item) => ({
     ...item,
+    projectUrl: safePublicUrl(item.projectUrl),
     title: publicText(item.title),
     category: publicText(item.category),
     description: publicText(item.description),
