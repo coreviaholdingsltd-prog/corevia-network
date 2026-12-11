@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getAcademyUser } from "@/lib/academy-auth";
+import { resolvePortfolioVisibility } from "@/lib/portfolio-privacy";
 
 export const runtime = "nodejs";
 const PUBLIC_ORIGIN = "https://network.coreviaholdingltd.com";
@@ -58,7 +59,11 @@ export async function PUT(request: Request) {
     if (websiteUrl === undefined || linkedinUrl === undefined) {
       return NextResponse.json({ error: "Profile links must be valid HTTPS URLs." }, { status: 400 });
     }
-    const isPublic = typeof body.isPublic === "boolean" ? body.isPublic : true;
+    const existingProfile = await prisma.memberProfile.findUnique({
+      where: { userId: user.id },
+      select: { isPublic: true },
+    });
+    const isPublic = resolvePortfolioVisibility(body.isPublic, existingProfile?.isPublic);
     const profile = await prisma.memberProfile.upsert({
       where: { userId: user.id },
       create: { userId: user.id, headline, bio, location: location || null, skills, websiteUrl, linkedinUrl, githubUrl: null, isPublic },
