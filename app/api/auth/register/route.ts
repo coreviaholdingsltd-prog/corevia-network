@@ -3,7 +3,6 @@ import { NextResponse } from "next/server";
 import crypto from "crypto";
 import { prisma } from "@/lib/prisma";
 import { hashPassword } from "@/lib/password";
-import { isPrivacyNoticeAccepted, PRIVACY_NOTICE_VERSION } from "@/lib/privacy-notice.mjs";
 
 const DEFAULT_REFERRAL_CODE = "CVF4214097";
 
@@ -44,7 +43,6 @@ export async function POST(request: Request) {
     const phone = normalizeKenyanPhone(rawPhone);
 
     const password = String(body.password ?? "");
-    const acceptPrivacyNotice = isPrivacyNoticeAccepted(body.acceptPrivacyNotice);
 
     const referralCode = String(body.referralCode ?? "")
       .trim()
@@ -82,10 +80,6 @@ export async function POST(request: Request) {
         },
         { status: 400 },
       );
-    }
-
-    if (!acceptPrivacyNotice) {
-      return NextResponse.json({ error: "Please read and acknowledge the Privacy Notice to create an account." }, { status: 400 });
     }
 
     if (password.length < 8) {
@@ -144,8 +138,6 @@ export async function POST(request: Request) {
             name,
             email,
             phone,
-            privacyNoticeAcceptedAt: new Date(),
-            privacyNoticeVersion: PRIVACY_NOTICE_VERSION,
             passwordHash,
             referralCode: generatedReferralCode,
             referredById: referrerId,
