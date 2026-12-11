@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getAcademyUser } from "@/lib/academy-auth";
+import { isCampaignWriteConflict } from "@/lib/corevia-campaign-write-conflict.mjs";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -98,6 +99,9 @@ export async function POST(request: Request) {
       message: "Delivery evidence received and queued for independent review. Submission does not approve work or release payment.",
     }, { status: 201 });
   } catch (error) {
+    if (isCampaignWriteConflict(error)) {
+      return NextResponse.json({ error: "Another update was saved at the same time. Refresh the assignment before trying again." }, { status: 409 });
+    }
     console.error("Corevia campaign delivery submission failed:", error);
     return NextResponse.json({ error: "Unable to save delivery evidence right now." }, { status: 503 });
   }
