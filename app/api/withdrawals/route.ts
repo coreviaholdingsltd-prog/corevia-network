@@ -42,6 +42,16 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  // Fail closed until an end-to-end M-PESA payout rail is approved and verified.
+  // This guard runs before session, wallet, ledger, or withdrawal database work.
+  return NextResponse.json(
+    {
+      error:
+        "Withdrawals are temporarily unavailable while secure M-PESA payout processing is being completed. Your wallet balance has not been changed.",
+    },
+    { status: 503 },
+  );
+
   try {
     const user = await getSessionUser();
     if (!user) return NextResponse.json({ error: "Please sign in first." }, { status: 401 });
