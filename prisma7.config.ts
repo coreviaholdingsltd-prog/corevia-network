@@ -2,7 +2,7 @@ import "dotenv/config";
 import { defineConfig } from "prisma/config";
 
 const configuredDatabaseUrl =
-  process.env.PRISMA_DATABASE_URL || process.env.DATABASE_URL;
+  process.env.DATABASE_URL || process.env.PRISMA_DATABASE_URL;
 
 if (!configuredDatabaseUrl) {
   throw new Error("PRISMA_DATABASE_URL or DATABASE_URL must be configured.");
