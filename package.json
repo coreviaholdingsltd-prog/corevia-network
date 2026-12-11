@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "prebuild": "prisma migrate deploy",
+    "prebuild": "node scripts/prebuild.mjs",
     "build": "prisma generate && next build",
     "start": "next start",
     "lint": "eslint",
