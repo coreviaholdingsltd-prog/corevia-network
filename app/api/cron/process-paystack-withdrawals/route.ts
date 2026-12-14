@@ -564,7 +564,7 @@ export async function GET(request: Request) {
       Number(transferPayload.data.amount) !==
         Math.round(withdrawal.netAmount * 100) ||
       String(
-        transferPayload.data.currency ?? "KES",
+        transferPayload.data.currency,
       ).toUpperCase() !== "KES"
     ) {
       await updateProcessorStatus(
