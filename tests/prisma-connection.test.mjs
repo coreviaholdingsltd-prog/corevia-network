@@ -38,6 +38,28 @@ test("Production keeps the pooled DATABASE_URL and runs migrations", () => {
   assert.equal(shouldRunPrismaMigrations(env), true);
 });
 
+test("legacy PostgreSQL SSL aliases are made explicitly verify-full", () => {
+  for (const sslMode of ["prefer", "require", "verify-ca"]) {
+    const env = {
+      VERCEL_ENV: "production",
+      DATABASE_URL: `postgresql://prod-pooler.example/neondb?sslmode=${sslMode}`,
+    };
+    const url = new URL(getPrismaConnectionString(env));
+    assert.equal(url.searchParams.get("sslmode"), "verify-full");
+  }
+});
+
+test("Preview SSL aliases are normalized without changing its selected database", () => {
+  const env = {
+    VERCEL_ENV: "preview",
+    COREVIA_PREVIEW_DB_ISOLATED: "true",
+    PRISMA_DATABASE_URL: "postgresql://preview-direct.example/neondb?sslmode=require",
+  };
+  const url = new URL(getPrismaConnectionString(env));
+  assert.equal(url.hostname, "preview-direct.example");
+  assert.equal(url.searchParams.get("sslmode"), "verify-full");
+});
+
 test("CI and local builds still run migrations against their configured database", () => {
   assert.equal(shouldRunPrismaMigrations({}), true);
   assert.equal(
