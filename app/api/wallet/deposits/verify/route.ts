@@ -58,7 +58,7 @@ export async function POST(request: Request) {
         ? payment.metadata as Record<string, unknown> : null,
     }, session.userId);
 
-    return NextResponse.json({ status: true, reference, ...processed });
+    return NextResponse.json({ status: true, ...processed });
   } catch (error) {
     const code = error instanceof Error ? error.message : "UNKNOWN";
     if (code === "No initialized wallet deposit was found for this reference.") {
