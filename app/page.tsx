@@ -67,6 +67,12 @@ export default function Home() {
               Earn
             </Link>
             <Link
+              href="/trust"
+              className="rounded-full border border-[#176b4a]/25 px-4 py-2.5 text-sm font-semibold text-[#176b4a]"
+            >
+              Trust &amp; Safety
+            </Link>
+            <Link
               href="/login"
               className="rounded-full border border-[#12352c]/15 px-4 py-2.5 text-sm font-semibold"
             >
@@ -226,6 +232,7 @@ export default function Home() {
         <p className="font-semibold">COREVIA HOLDINGS LTD</p>
         <p className="mt-1">Building Trust Through Excellence.</p>
         <p className="mt-1">Corevia Rise | Learn. Connect. Grow.</p>
+        <p className="mt-3"><Link href="/trust" className="underline underline-offset-4">Trust &amp; Safety</Link> · <a href="mailto:coreviaholdingsltd@gmail.com" className="underline underline-offset-4">Contact Corevia</a></p>
       </footer>
     </main>
   );
