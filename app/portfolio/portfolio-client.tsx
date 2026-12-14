@@ -51,7 +51,7 @@ const emptyProfile: ProfileForm = {
   skills: "",
   websiteUrl: "",
   linkedinUrl: "",
-  isPublic: true,
+  isPublic: false,
 };
 
 const emptyItem: ItemForm = {

@@ -62,6 +62,15 @@ jobs:
       - name: Run Paystack payout safety regression tests
         run: npm run test:payments
 
+      - name: Run Corevia trust-screening regression tests
+        run: npm run test:trust-screening
+
+      - name: Run portfolio privacy regression tests
+        run: npm run test:portfolio-privacy
+
+      - name: Run Prisma environment routing regression tests
+        run: npm run test:database-routing
+
       - name: Lint complete application
         run: npm run lint
 

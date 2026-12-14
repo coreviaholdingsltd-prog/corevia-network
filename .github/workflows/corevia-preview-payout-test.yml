@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   reconcile-preview-transfers:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && vars.COREVIA_PREVIEW_DB_ISOLATED == 'true'
     runs-on: ubuntu-latest
     environment: Preview
     timeout-minutes: 3

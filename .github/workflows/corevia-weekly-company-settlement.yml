@@ -61,7 +61,11 @@ jobs:
                 echo "Transfer is still reconciling; waiting before checking again."
                 sleep 60
                 ;;
-              manual_review_blocks_further_till_transfers|existing_transfer_verification_unconfirmed)
+              below_provider_minimum_deferred)
+              echo "Company Till fees are below Paystack’s single-transfer minimum; safely deferred until the next settlement cycle."
+              exit 0
+              ;;
+            manual_review_blocks_further_till_transfers|existing_transfer_verification_unconfirmed)
                 echo "::error::Company settlement requires reconciliation or manual review. Further transfers are stopped."
                 exit 1
                 ;;

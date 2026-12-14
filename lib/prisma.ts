@@ -1,14 +1,15 @@
 import { PrismaClient } from "@/app/generated/prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { setDefaultResultOrder } from "node:dns";
+import { getPrismaConnectionString } from "@/lib/prisma-connection.mjs";
 
 if (process.platform === "win32") {
   setDefaultResultOrder("ipv4first");
 }
 
-// Runtime queries prefer the pooled URL; PRISMA_DATABASE_URL is reserved for direct migrations.
-const connectionString =
-  process.env.DATABASE_URL || process.env.PRISMA_DATABASE_URL;
+// Preview uses the direct migration URL to avoid a stale pooled Preview URL.
+// Production keeps the pooled DATABASE_URL for normal application traffic.
+const connectionString = getPrismaConnectionString(process.env);
 
 if (!connectionString) {
   throw new Error("DATABASE_URL is not configured for Prisma.");
