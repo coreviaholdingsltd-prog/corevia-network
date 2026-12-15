@@ -17,15 +17,24 @@ test("unverified Preview cannot connect to a configured Production database", ()
   assert.equal(shouldRunPrismaMigrations(env), false);
 });
 
-test("isolated Preview uses its direct migration URL only after explicit confirmation", () => {
+test("isolated Preview prefers its pooled application URL after explicit isolation confirmation", () => {
   const env = {
     VERCEL_ENV: "preview",
     COREVIA_PREVIEW_DB_ISOLATED: "true",
     DATABASE_URL: "postgresql://preview-pooler.example/neondb",
     PRISMA_DATABASE_URL: "postgresql://preview-direct.example/neondb",
   };
-  assert.equal(getPrismaConnectionString(env), env.PRISMA_DATABASE_URL);
+  assert.equal(getPrismaConnectionString(env), env.DATABASE_URL);
   assert.equal(shouldRunPrismaMigrations(env), true);
+});
+
+test("isolated Preview falls back to its direct URL when pooled URL is absent", () => {
+  const env = {
+    VERCEL_ENV: "preview",
+    COREVIA_PREVIEW_DB_ISOLATED: "true",
+    PRISMA_DATABASE_URL: "postgresql://preview-direct.example/neondb",
+  };
+  assert.equal(getPrismaConnectionString(env), env.PRISMA_DATABASE_URL);
 });
 
 test("Production keeps the pooled DATABASE_URL and runs migrations", () => {
@@ -53,10 +62,10 @@ test("Preview SSL aliases are normalized without changing its selected database"
   const env = {
     VERCEL_ENV: "preview",
     COREVIA_PREVIEW_DB_ISOLATED: "true",
-    PRISMA_DATABASE_URL: "postgresql://preview-direct.example/neondb?sslmode=require",
+    DATABASE_URL: "postgresql://preview-pooler.example/neondb?sslmode=require",
   };
   const url = new URL(getPrismaConnectionString(env));
-  assert.equal(url.hostname, "preview-direct.example");
+  assert.equal(url.hostname, "preview-pooler.example");
   assert.equal(url.searchParams.get("sslmode"), "verify-full");
 });
 
