@@ -103,3 +103,32 @@ test("eligible result is only a handoff state and never initiates a transfer", (
   assert.equal(result.status, "READY_FOR_SEPARATE_PROCESSOR");
   assert.equal(result.transferInitiated, false);
 });
+
+
+test("rejects malformed or empty funding and review timestamps", () => {
+  const invalidFundingDate = evaluateCampaignPayout({
+    ...valid,
+    payment: { ...valid.payment, verifiedAt: "not-a-date" },
+  });
+  const invalidReviewDate = evaluateCampaignPayout({
+    ...valid,
+    delivery: { ...valid.delivery, reviewedAt: " " },
+  });
+  const invalidRecipientDate = evaluateCampaignPayout({
+    ...valid,
+    allocation: { ...valid.allocation, recipientVerifiedAt: "yesterday-ish" },
+  });
+  const invalidReleaseDate = evaluateCampaignPayout({
+    ...valid,
+    allocation: { ...valid.allocation, releaseApprovedAt: null },
+  });
+
+  assert.ok(invalidFundingDate.blockers.includes("CAMPAIGN_FUNDS_NOT_VERIFIED"));
+  assert.ok(invalidReviewDate.blockers.includes("DELIVERY_NOT_ACCEPTED"));
+  assert.ok(invalidRecipientDate.blockers.includes("RECIPIENT_NOT_VERIFIED"));
+  assert.ok(invalidReleaseDate.blockers.includes("RELEASE_NOT_APPROVED"));
+  for (const result of [invalidFundingDate, invalidReviewDate, invalidRecipientDate, invalidReleaseDate]) {
+    assert.equal(result.eligible, false);
+    assert.equal(result.transferInitiated, false);
+  }
+});
