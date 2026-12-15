@@ -49,6 +49,7 @@ function RegisterForm() {
           email: data.get("email"),
           phone: data.get("phone"),
           password,
+          termsAccepted: data.get("terms") === "on",
           referralCode: referralCode.trim().toUpperCase(),
         }),
       });
