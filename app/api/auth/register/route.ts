@@ -44,6 +44,15 @@ export async function POST(request: Request) {
 
     const password = String(body.password ?? "");
 
+    const termsAccepted = body.termsAccepted === true;
+
+    if (!termsAccepted) {
+      return NextResponse.json(
+        { error: "You must accept the Corevia Rise terms to register." },
+        { status: 400 },
+      );
+    }
+
     const referralCode = String(body.referralCode ?? "")
       .trim()
       .toUpperCase();
