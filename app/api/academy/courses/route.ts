@@ -3,7 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { getAcademyUser } from "@/lib/academy-auth";
 import { ACADEMY_COURSES } from "@/lib/academy-catalog";
 import { buildAcademyPathwayCourses } from "@/lib/academy-pathways";
-import { getAcademyCourseForLearning, isAcademyPilotCourse, isRetiredDuplicateAcademyCourse } from "@/lib/academy-catalog-policy";
+import { getAcademyCourseForLearning, isAcademyPilotCourse, isAcademyProgrammeSubjectReady, isRetiredDuplicateAcademyCourse } from "@/lib/academy-catalog-policy";
 
 export async function GET() {
   try {
@@ -29,10 +29,18 @@ export async function GET() {
       .map((item) => item.courseId))]
       .map((courseId) => getAcademyCourseForLearning(courseId))
       .filter((course): course is NonNullable<typeof course> => !!course);
+    const allProgrammeCourses = buildAcademyPathwayCourses(baseCourses);
+    // Show the seven-subject initial cohort. Preserve any pathway with an
+    // existing learner record so historical and in-progress access is not lost.
+    const existingProgrammeCourseIds = new Set(enrollments.map((item) => item.courseId));
+    const cohortProgrammeCourses = allProgrammeCourses.filter((course) =>
+      isAcademyProgrammeSubjectReady(course.pathwayId ?? "") ||
+      existingProgrammeCourseIds.has(course.id),
+    );
     const publishedCourses = [
       ...baseCourses,
       ...legacyCourses,
-      ...buildAcademyPathwayCourses(baseCourses),
+      ...cohortProgrammeCourses,
     ];
     const verifiedReferences = await prisma.academyAcademicReference.findMany({
       where: { courseId: { in: publishedCourses.map((course) => course.id) }, verified: true },
