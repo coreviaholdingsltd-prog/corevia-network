@@ -141,7 +141,7 @@ export default function TrustCenterPage() {
       <footer className="border-t border-[#12352c]/10 bg-white px-5 py-8 text-center text-sm text-[#12352c]/65">
         <p className="font-semibold">COREVIA HOLDINGS LTD</p>
         <p className="mt-1">Building Trust Through Excellence.</p>
-        <p className="mt-2"><Link href="/" className="underline underline-offset-4">Corevia Rise home</Link> · <a href="mailto:coreviaholdingsltd@gmail.com" className="underline underline-offset-4">Official contact</a></p>
+        <p className="mt-2 flex flex-wrap justify-center gap-x-3 gap-y-2"><Link href="/" className="underline underline-offset-4">Corevia Rise home</Link><Link href="/privacy" className="underline underline-offset-4">Privacy</Link><Link href="/terms" className="underline underline-offset-4">Terms</Link><Link href="/contact" className="underline underline-offset-4">Official contact</Link></p>
       </footer>
     </main>
   );
