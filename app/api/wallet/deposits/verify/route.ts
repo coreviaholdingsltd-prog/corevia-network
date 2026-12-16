@@ -138,7 +138,7 @@ export async function POST(request: Request) {
       metadata: payment.metadata ?? null,
     }, session.userId);
 
-    return NextResponse.json({ status: true, reference, ...processed });
+    return NextResponse.json({ status: true, ...processed, reference });
   } catch (error) {
     const code = error instanceof Error ? error.message : "UNKNOWN";
     if (code === "DEPOSIT_NOT_FOUND" ||
