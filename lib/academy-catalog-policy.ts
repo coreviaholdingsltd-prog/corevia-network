@@ -11,6 +11,22 @@ export const ACADEMY_PILOT_COURSE_IDS = new Set([
   "accounting-software-practice-certificate",
 ]);
 
+export const ACADEMY_CURRICULUM_BACKED_SUBJECT_IDS = new Set([
+  "digital-foundations",
+  "business-essentials",
+  "ai-literacy-basics",
+  "digital-marketing-social-media",
+  "cybersecurity-online-safety",
+  "accounting-software-practice",
+  "entrepreneurship-business-planning",
+]);
+
+export function isAcademyCurriculumBackedCourse(courseId: string): boolean {
+  return [...ACADEMY_CURRICULUM_BACKED_SUBJECT_IDS].some(
+    (subjectId) => courseId.startsWith(`${subjectId}-`),
+  );
+}
+
 export function isAcademyPilotCourse(courseId: string): boolean {
   return ACADEMY_PILOT_COURSE_IDS.has(courseId);
 }
