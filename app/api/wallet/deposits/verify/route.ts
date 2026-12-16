@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { prisma } from "@/lib/prisma";
 import { sessionCookieName, verifySession } from "@/lib/session";
+import { processWalletDepositPayment } from "@/lib/wallet-deposit-payment";
 
 const PAYSTACK_VERIFY_URL = "https://api.paystack.co/transaction/verify";
 
@@ -85,6 +86,9 @@ export async function POST(request: Request) {
       }, { status: 400 });
     }
 
+    // Recovery path: reconstruct only a missing pending deposit after Paystack,
+    // member identity, purpose, currency, amount bounds, and active membership
+    // have all been independently verified above.
     if (!deposit) {
       const user = await prisma.user.findUnique({
         where: { id: session.userId },
@@ -119,74 +123,40 @@ export async function POST(request: Request) {
       }
     }
 
-    if (deposit.userId !== session.userId) {
+    if (!deposit || deposit.userId !== session.userId) {
       return NextResponse.json({ error: "This deposit belongs to another member." }, { status: 403 });
     }
-    if (deposit.status === "COMPLETED" && deposit.allocationReference) {
-      return NextResponse.json({ status: true, alreadyProcessed: true, reference, amount: Number(deposit.amount) });
-    }
 
-    const paidAt = payment.paid_at ? new Date(payment.paid_at) : new Date();
-    if (Number.isNaN(paidAt.getTime())) {
-      return NextResponse.json({ error: "Paystack returned an invalid payment date. No wallet credit was made." }, { status: 400 });
-    }
-
-    const allocationReference = `WALLET-DEPOSIT-${reference}`;
-    const processed = await prisma.$transaction(async (tx) => {
-      const locked = await tx.$queryRaw<Array<{ id: string }>>`
-        SELECT "id" FROM "WalletDeposit" WHERE "providerReference" = ${reference} FOR UPDATE
-      `;
-      if (locked.length !== 1) throw new Error("DEPOSIT_LOCK_FAILED");
-
-      const current = await tx.walletDeposit.findUnique({
-        where: { providerReference: reference },
-        select: { id: true, userId: true, amount: true, status: true, allocationReference: true },
-      });
-      if (!current || current.userId !== session.userId) throw new Error("DEPOSIT_NOT_FOUND");
-      if (current.status === "COMPLETED" && current.allocationReference) {
-        return { alreadyProcessed: true, amount: Number(current.amount) };
-      }
-      if (current.status !== "PENDING" || current.allocationReference) throw new Error("DEPOSIT_NOT_PENDING");
-      if (Math.round(Number(current.amount) * 100) !== Number(payment.amount)) throw new Error("DEPOSIT_AMOUNT_CHANGED");
-
-      await tx.walletDeposit.update({
-        where: { id: current.id },
-        data: { status: "COMPLETED", verifiedAt: paidAt, allocationReference },
-      });
-      await tx.wallet.upsert({
-        where: { userId: current.userId },
-        create: { userId: current.userId, balance: current.amount },
-        update: { balance: { increment: current.amount } },
-      });
-      await tx.walletTransaction.create({
-        data: {
-          userId: current.userId,
-          type: "WALLET_DEPOSIT",
-          status: "COMPLETED",
-          amount: current.amount,
-          reference: `${allocationReference}-WALLET`,
-          description: `Verified Paystack wallet deposit ${reference}`,
-          completedAt: paidAt,
-        },
-      });
-      await tx.ledgerEntry.create({
-        data: {
-          ownerType: "MEMBER",
-          userId: current.userId,
-          amount: current.amount,
-          type: "WALLET_DEPOSIT",
-          reference: `${allocationReference}-MEMBER`,
-          description: `Verified Paystack funds credited to member wallet: ${reference}`,
-        },
-      });
-      return { alreadyProcessed: false, amount: Number(current.amount) };
-    }, { maxWait: 30000, timeout: 60000 });
+    // The shared processor owns row locking, idempotency, and the single
+    // atomic wallet/transaction/ledger allocation for both webhook and return.
+    const processed = await processWalletDepositPayment({
+      reference: String(payment.reference ?? ""),
+      amount: paidCents,
+      currency: String(payment.currency ?? ""),
+      status: String(payment.status ?? ""),
+      paid_at: typeof payment.paid_at === "string" ? payment.paid_at : null,
+      metadata: payment.metadata ?? null,
+    }, session.userId);
 
     return NextResponse.json({ status: true, reference, ...processed });
   } catch (error) {
     const code = error instanceof Error ? error.message : "UNKNOWN";
-    if (code === "DEPOSIT_NOT_FOUND") return NextResponse.json({ error: "Wallet deposit was not found." }, { status: 404 });
-    if (code === "DEPOSIT_NOT_PENDING") return NextResponse.json({ error: "This wallet deposit is not pending. Contact support before retrying." }, { status: 409 });
+    if (code === "DEPOSIT_NOT_FOUND" ||
+        code === "No initialized wallet deposit was found for this reference.") {
+      return NextResponse.json({ error: "Wallet deposit was not found." }, { status: 404 });
+    }
+    if (code === "Wallet deposit belongs to another member." ||
+        code === "Wallet deposit member metadata does not match.") {
+      return NextResponse.json({ error: code }, { status: 403 });
+    }
+    if (code === "DEPOSIT_NOT_PENDING" || code === "DEPOSIT_AMOUNT_CHANGED") {
+      return NextResponse.json({ error: "This wallet deposit could not be safely allocated. Contact support before retrying." }, { status: 409 });
+    }
+    if (code.includes("not successful") || code.includes("must be in KES") ||
+        code.includes("amount") || code.includes("marked as") ||
+        code.includes("reference") || code.includes("date is invalid")) {
+      return NextResponse.json({ error: code }, { status: 400 });
+    }
     console.error("Wallet deposit verification error:", error);
     return NextResponse.json({ error: "Unable to confirm and credit this wallet deposit." }, { status: 500 });
   }
