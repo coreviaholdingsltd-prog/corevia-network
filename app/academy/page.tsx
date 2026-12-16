@@ -374,7 +374,7 @@ export default function AcademyPage() {
       const searchable = `${course.id} ${course.title} ${course.category} ${course.description}`.toLocaleLowerCase();
       let group = { id: "general", title: "General Skills Mega-Course", description: "A collection of related practical short courses." };
 
-      if (/business|entrepreneur|financial|accounting|e-commerce|ecommerce|project management|procurement|supply chain|/.test(searchable)) {
+      if (/business|entrepreneur|financial|accounting|e-commerce|ecommerce|project management|procurement|supply chain/.test(searchable)) {
         group = { id: "business-enterprise", title: "Business & Enterprise Mega-Course", description: "Build business, money-management, enterprise and operational skills in one learning collection." };
       } else if (/computer|digital|ict|office|spreadsheet|data analysis|cyber|online safety|internet|web development|programming|artificial intelligence|\bai\b|social media|digital marketing/.test(searchable)) {
         group = { id: "computer-digital", title: "Computer & Digital Skills Mega-Course", description: "Learn computer basics, office tools, spreadsheets, internet safety, AI, programming and digital work through one collection." };
@@ -522,7 +522,7 @@ export default function AcademyPage() {
             <div className="mb-5 border-b border-white/10 pb-5">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <h2 className="text-xl font-black tracking-tight sm:text-2xl">Choose a subject</h2>
+                  <h2 className="text-xl font-black tracking-tight sm:text-2xl">Choose a learning collection</h2>
                   <p className="mt-1 text-xs text-slate-400">{visibleCatalogueCount} learning collections available</p>
                 </div>
                 <Link href="/academy/projects" className="text-xs font-semibold text-cyan-300 hover:text-cyan-200">Project workspace →</Link>
