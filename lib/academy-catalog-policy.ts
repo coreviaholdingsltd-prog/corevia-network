@@ -1,5 +1,6 @@
 import { findAcademyCourse } from "@/lib/academy-catalog";
 import type { AcademyCourse } from "@/lib/academy-catalog";
+import { getSubjectCurriculum } from "@/lib/academy-subject-content";
 
 export const RETIRED_DUPLICATE_ACADEMY_COURSE_IDS = new Set([
   "cloud-storage-onedrive-sharepoint",
@@ -13,6 +14,16 @@ export const ACADEMY_PILOT_COURSE_IDS = new Set([
 
 export function isAcademyPilotCourse(courseId: string): boolean {
   return ACADEMY_PILOT_COURSE_IDS.has(courseId);
+}
+
+// A subject joins the initial programme cohort only when all six dedicated
+// units contain the complete learning, practice and evidence fields.
+export function isAcademyProgrammeSubjectReady(subjectId: string): boolean {
+  const curriculum = getSubjectCurriculum(subjectId);
+  return Array.isArray(curriculum) && curriculum.length === 6 && curriculum.every((unit) =>
+    [unit.title, unit.outcome, unit.study, unit.workedExample, unit.practical, unit.evidence]
+      .every((value) => typeof value === "string" && value.trim().length > 0),
+  );
 }
 
 export function isRetiredDuplicateAcademyCourse(courseId: string): boolean {
