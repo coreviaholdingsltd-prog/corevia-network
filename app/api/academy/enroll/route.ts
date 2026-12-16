@@ -5,7 +5,7 @@ import { prisma } from "@/lib/prisma";
 import { getAcademyUser } from "@/lib/academy-auth";
 import { findAcademyCourse } from "@/lib/academy-catalog";
 import { processAcademyCoursePayment } from "@/lib/academy-payments";
-import { isAcademyPilotCourse, isRetiredDuplicateAcademyCourse } from "@/lib/academy-catalog-policy";
+import { isAcademyCurriculumBackedCourse, isAcademyPilotCourse, isRetiredDuplicateAcademyCourse } from "@/lib/academy-catalog-policy";
 
 export const runtime = "nodejs";
 
@@ -117,6 +117,20 @@ export async function POST(request: Request) {
         enrollmentStatus: existing.status,
         message: "You are already enrolled in this course.",
       });
+    }
+
+    // Programme stages are eligible for paid enrolment only where dedicated
+    // subject curriculum content exists. Academic sign-off and three verified
+    // stage references are still independently required below. Existing active
+    // and completed enrolments are preserved by the check above.
+    if (course.isProgrammeStage && !isAcademyCurriculumBackedCourse(course.id)) {
+      return NextResponse.json(
+        {
+          error: "This programme is visible for preview but is not yet open for paid enrolment. Its subject-specific curriculum is still in development. No payment has been initiated.",
+          academicApprovalStatus: "IN_DEVELOPMENT",
+        },
+        { status: 409 },
+      );
     }
 
     // Paid short courses are not part of the current authorised pilot.

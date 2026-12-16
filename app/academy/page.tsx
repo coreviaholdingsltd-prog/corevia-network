@@ -42,6 +42,7 @@ type Course = {
   priceKsh: number;
   academicApproved: boolean;
   pilotEnrollmentOpen: boolean;
+  curriculumBacked: boolean;
   enrollmentOpen: boolean;
   academicApprovalStatus: string;
   verifiedReferencesCount: number;
@@ -654,7 +655,9 @@ export default function AcademyPage() {
               <div className="mt-4 rounded-xl border border-amber-300/25 bg-amber-300/10 p-4">
                 <p className="text-sm font-bold text-amber-100">{selected.isProgrammeStage ? "Payment opens after academic approval" : "Paid enrolment is not yet open"}</p>
                 <p className="mt-1 text-xs leading-5 text-amber-100/80">{selected.isProgrammeStage
-                  ? `This course is available to preview. Paid enrolment will open when its academic sign-off is approved and at least ${selected.requiredVerifiedReferences} subject-specific references are verified. ${selected.verifiedReferencesCount} of ${selected.requiredVerifiedReferences} references are verified so far.`
+                  ? (selected.curriculumBacked
+                    ? `This course is available to preview. Paid enrolment requires approved academic sign-off and at least ${selected.requiredVerifiedReferences} verified subject-specific references. ${selected.verifiedReferencesCount} of ${selected.requiredVerifiedReferences} references are verified so far.`
+                    : "This programme is available to preview while its subject-specific curriculum is developed. Paid enrolment remains closed.")
                   : "This course is available to preview. Its paid enrolment has not been authorised yet, so no payment can be started."}</p>
               </div>
             )}
