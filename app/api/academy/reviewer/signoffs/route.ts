@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getAcademyReviewer } from "@/lib/academy-review-auth";
 import { findAcademyCourse } from "@/lib/academy-catalog";
+import { isAcademyCurriculumBackedCourse } from "@/lib/academy-catalog-policy";
 
 const criteriaKeys = ["subjectAccuracy", "learningOutcomes", "sourceQuality", "assessmentValidity", "practicalRelevance", "ethicsAndSafety", "levelAppropriateness", "accessibility"];
 
@@ -35,6 +36,9 @@ export async function POST(request: Request) {
     for (const key of criteriaKeys) {
       if (typeof criteria[key] !== "boolean") return NextResponse.json({ error: "Every academic criterion must have an explicit true/false result." }, { status: 400 });
       checklist[key] = criteria[key];
+    }
+    if (decision === "APPROVED" && course.isProgrammeStage && !isAcademyCurriculumBackedCourse(course.id)) {
+      return NextResponse.json({ error: "This programme stage cannot receive academic approval until its subject-specific curriculum has been authored and reviewed." }, { status: 409 });
     }
     const stageKey = course.isProgrammeStage
       ? String(course.programmeLevel ?? "FOUNDATION").toUpperCase().replace(/[^A-Z0-9]+/g, "_")
