@@ -369,16 +369,41 @@ export default function AcademyPage() {
   ).map((shelf) => ({ ...shelf, courses: shelf.courses.sort((a, b) => (a.programmeOrder ?? 99) - (b.programmeOrder ?? 99)) }))
     .sort((a, b) => a.title.localeCompare(b.title));
 
-  const shortCourseShelves = Array.from(
+  const shortCourseMegaGroups = Array.from(
     visibleCourses.filter((course) => !course.isProgrammeStage).reduce((groups, course) => {
-      const key = course.category || "General";
-      const group = groups.get(key) || { id: key, title: key, courses: [] as Course[] };
-      group.courses.push(course);
-      groups.set(key, group);
+      const searchable = `${course.id} ${course.title} ${course.category} ${course.description}`.toLocaleLowerCase();
+      let group = { id: "general", title: "General Skills", description: "A collection of related practical short courses." };
+
+      if (/business|entrepreneur|financial|accounting|e-commerce|ecommerce|project management|procurement|supply chain/.test(searchable)) {
+        group = { id: "business-enterprise", title: "Business & Enterprise", description: "Build business, money-management, enterprise and operational skills in one learning collection." };
+      } else if (/computer|digital|ict|office|spreadsheet|data analysis|cyber|online safety|internet|web development|programming|artificial intelligence|\bai\b|social media|digital marketing/.test(searchable)) {
+        group = { id: "computer-digital", title: "Computer & Digital Skills", description: "Learn computer basics, office tools, spreadsheets, internet safety, AI, programming and digital work through one collection." };
+      } else if (/leadership|communication|freelanc|career|professional|workplace/.test(searchable)) {
+        group = { id: "career-professional", title: "Career & Professional Skills", description: "Develop communication, leadership and practical career skills." };
+      } else if (/literacy|numeracy|mathematics|english|study skills|science|social studies|citizenship/.test(searchable)) {
+        group = { id: "foundational-learning", title: "Foundational Learning", description: "Strengthen essential reading, numeracy, communication and general learning skills." };
+      } else if (/agriculture|farming|agribusiness/.test(searchable)) {
+        group = { id: "agriculture", title: "Agriculture & Agribusiness", description: "Explore farming, agricultural practice and enterprise." };
+      } else if (/electrical|technical|engineering|tools|safety/.test(searchable)) {
+        group = { id: "technical", title: "Technical Skills", description: "Explore practical technical knowledge and safety awareness." };
+      } else {
+        const category = course.category || "General";
+        group = { id: `category-${category.toLocaleLowerCase().replace(/[^a-z0-9]+/g, "-")}`, title: `${category}`, description: `Related short courses in ${category.toLocaleLowerCase()}.` };
+      }
+
+      const existing = groups.get(group.id) || { ...group, courses: [] as Course[] };
+      existing.courses.push(course);
+      groups.set(group.id, existing);
       return groups;
-    }, new Map<string, { id: string; title: string; courses: Course[] }>() ).values(),
-  ).map((shelf) => ({ ...shelf, courses: shelf.courses.sort((a, b) => a.title.localeCompare(b.title)) }))
+    }, new Map<string, { id: string; title: string; description: string; courses: Course[] }>() ).values(),
+  ).map((group) => ({ ...group, courses: group.courses.sort((a, b) => a.title.localeCompare(b.title)) }))
     .sort((a, b) => a.title.localeCompare(b.title));
+
+  const visibleCatalogueCount = catalogFilter === "programmes"
+    ? programmeShelves.length
+    : catalogFilter === "short"
+      ? shortCourseMegaGroups.length
+      : programmeShelves.length + shortCourseMegaGroups.length;
 
   const activeCourseId = routeCourseId ?? expandedCourse;
   const selected = courses.find((course) => course.id === activeCourseId);
@@ -430,7 +455,7 @@ export default function AcademyPage() {
             <div>
               <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-cyan-300">Corevia Rise Academy</p>
               <h1 className="mt-1 text-2xl font-black tracking-tight text-white sm:text-3xl">Find your course. Start learning.</h1>
-              <p className="mt-1 text-sm text-slate-400">Choose a subject and follow its learning path.</p>
+              <p className="mt-1 text-sm text-slate-400">Choose a learning collection and follow its learning path.</p>
             </div>
             <Link href="/dashboard" className="rounded-lg border border-white/15 px-3 py-2 text-xs font-semibold text-slate-300 hover:bg-white/10">Dashboard</Link>
           </div>
@@ -497,14 +522,14 @@ export default function AcademyPage() {
             <div className="mb-5 border-b border-white/10 pb-5">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <h2 className="text-xl font-black tracking-tight sm:text-2xl">Choose a subject</h2>
-                  <p className="mt-1 text-xs text-slate-400">{visibleCourses.length} courses available</p>
+                  <h2 className="text-xl font-black tracking-tight sm:text-2xl">Choose a learning collection</h2>
+                  <p className="mt-1 text-xs text-slate-400">{visibleCatalogueCount} learning collections available</p>
                 </div>
                 <Link href="/academy/projects" className="text-xs font-semibold text-cyan-300 hover:text-cyan-200">Project workspace →</Link>
               </div>
               <label className="mt-4 flex items-center gap-2 rounded-xl border border-white/15 bg-slate-900 px-3 py-2.5 focus-within:border-cyan-300/60">
                 <span aria-hidden="true" className="text-slate-400">⌕</span>
-                <input type="search" value={searchQuery} onChange={(event) => setSearchQuery(event.target.value)} placeholder="Search subjects or courses" aria-label="Search subjects or courses" className="w-full bg-transparent text-sm text-white outline-none placeholder:text-slate-500" />
+                <input type="search" value={searchQuery} onChange={(event) => setSearchQuery(event.target.value)} placeholder="Search collections or topics" aria-label="Search collections or topics" className="w-full bg-transparent text-sm text-white outline-none placeholder:text-slate-500" />
                 {searchQuery && <button type="button" onClick={() => setSearchQuery("")} className="text-xs text-cyan-300">Clear</button>}
               </label>
               <div className="mt-3 flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Course catalogue filter">
@@ -581,9 +606,9 @@ export default function AcademyPage() {
                   </section>
                 );
               })}
-              {catalogFilter !== "programmes" && shortCourseShelves.map((shelf) => (
+              {catalogFilter !== "programmes" && shortCourseMegaGroups.map((shelf) => (
                 <section key={shelf.id} className="rounded-2xl border border-white/10 bg-slate-900/55 p-3 sm:p-4">
-                  <div className="mb-2 flex items-center justify-between gap-2"><h3 className="text-sm font-bold text-white">{shelf.title}</h3><span className="text-[10px] text-slate-500">{shelf.courses.length} courses</span></div>
+                  <div className="mb-2 flex items-center justify-between gap-2"><div className="min-w-0"><h3 className="text-sm font-bold text-white">{shelf.title}</h3><p className="mt-1 text-[11px] text-slate-400">{shelf.description}</p></div><span className="shrink-0 text-[10px] text-slate-500">{shelf.courses.length} topics</span></div>
                   <div className="divide-y divide-white/10">
                     {shelf.courses.map((course) => (
                       <article key={course.id} className="flex items-center gap-3 py-3">
@@ -603,7 +628,7 @@ export default function AcademyPage() {
                 </section>
               ))}
               {!visibleCourses.length && !loading && (
-                <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-8 text-slate-300">No courses are listed in this collection yet.</div>
+                <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-8 text-slate-300">No learning collections are listed here yet.</div>
               )}
             </div>
           </>
