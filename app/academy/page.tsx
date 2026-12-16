@@ -372,23 +372,23 @@ export default function AcademyPage() {
   const shortCourseMegaGroups = Array.from(
     visibleCourses.filter((course) => !course.isProgrammeStage).reduce((groups, course) => {
       const searchable = `${course.id} ${course.title} ${course.category} ${course.description}`.toLocaleLowerCase();
-      let group = { id: "general", title: "General Skills Mega-Course", description: "A collection of related practical short courses." };
+      let group = { id: "general", title: "General Skills", description: "A collection of related practical short courses." };
 
       if (/business|entrepreneur|financial|accounting|e-commerce|ecommerce|project management|procurement|supply chain/.test(searchable)) {
-        group = { id: "business-enterprise", title: "Business & Enterprise Mega-Course", description: "Build business, money-management, enterprise and operational skills in one learning collection." };
+        group = { id: "business-enterprise", title: "Business & Enterprise", description: "Build business, money-management, enterprise and operational skills in one learning collection." };
       } else if (/computer|digital|ict|office|spreadsheet|data analysis|cyber|online safety|internet|web development|programming|artificial intelligence|\bai\b|social media|digital marketing/.test(searchable)) {
-        group = { id: "computer-digital", title: "Computer & Digital Skills Mega-Course", description: "Learn computer basics, office tools, spreadsheets, internet safety, AI, programming and digital work through one collection." };
+        group = { id: "computer-digital", title: "Computer & Digital Skills", description: "Learn computer basics, office tools, spreadsheets, internet safety, AI, programming and digital work through one collection." };
       } else if (/leadership|communication|freelanc|career|professional|workplace/.test(searchable)) {
-        group = { id: "career-professional", title: "Career & Professional Skills Mega-Course", description: "Develop communication, leadership and practical career skills." };
+        group = { id: "career-professional", title: "Career & Professional Skills", description: "Develop communication, leadership and practical career skills." };
       } else if (/literacy|numeracy|mathematics|english|study skills|science|social studies|citizenship/.test(searchable)) {
-        group = { id: "foundational-learning", title: "Foundational Learning Mega-Course", description: "Strengthen essential reading, numeracy, communication and general learning skills." };
+        group = { id: "foundational-learning", title: "Foundational Learning", description: "Strengthen essential reading, numeracy, communication and general learning skills." };
       } else if (/agriculture|farming|agribusiness/.test(searchable)) {
-        group = { id: "agriculture", title: "Agriculture & Agribusiness Mega-Course", description: "Explore farming, agricultural practice and enterprise." };
+        group = { id: "agriculture", title: "Agriculture & Agribusiness", description: "Explore farming, agricultural practice and enterprise." };
       } else if (/electrical|technical|engineering|tools|safety/.test(searchable)) {
-        group = { id: "technical", title: "Technical Skills Mega-Course", description: "Explore practical technical knowledge and safety awareness." };
+        group = { id: "technical", title: "Technical Skills", description: "Explore practical technical knowledge and safety awareness." };
       } else {
         const category = course.category || "General";
-        group = { id: `category-${category.toLocaleLowerCase().replace(/[^a-z0-9]+/g, "-")}`, title: `${category} Mega-Course`, description: `Related short courses in ${category.toLocaleLowerCase()}.` };
+        group = { id: `category-${category.toLocaleLowerCase().replace(/[^a-z0-9]+/g, "-")}`, title: `${category}`, description: `Related short courses in ${category.toLocaleLowerCase()}.` };
       }
 
       const existing = groups.get(group.id) || { ...group, courses: [] as Course[] };
@@ -529,13 +529,13 @@ export default function AcademyPage() {
               </div>
               <label className="mt-4 flex items-center gap-2 rounded-xl border border-white/15 bg-slate-900 px-3 py-2.5 focus-within:border-cyan-300/60">
                 <span aria-hidden="true" className="text-slate-400">⌕</span>
-                <input type="search" value={searchQuery} onChange={(event) => setSearchQuery(event.target.value)} placeholder="Search mega-courses or topics" aria-label="Search mega-courses or topics" className="w-full bg-transparent text-sm text-white outline-none placeholder:text-slate-500" />
+                <input type="search" value={searchQuery} onChange={(event) => setSearchQuery(event.target.value)} placeholder="Search collections or topics" aria-label="Search collections or topics" className="w-full bg-transparent text-sm text-white outline-none placeholder:text-slate-500" />
                 {searchQuery && <button type="button" onClick={() => setSearchQuery("")} className="text-xs text-cyan-300">Clear</button>}
               </label>
               <div className="mt-3 flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Course catalogue filter">
                 {([
                   ["programmes", "Programmes"],
-                  ["short", "Mega-courses"],
+                  ["short", "Short courses"],
                   ["all", "All courses"],
                 ] as const).map(([value, label]) => (
                   <button key={value} type="button" aria-pressed={catalogFilter === value} onClick={() => setCatalogFilter(value)}
