@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import crypto from "crypto";
 import { cookies } from "next/headers";
 import { prisma } from "@/lib/prisma";
@@ -164,11 +164,54 @@ export async function POST(request: Request) {
       return { withdrawal, remainingBalance: available - normalizedAmount, duplicate: false };
     });
 
+    // Start payout processing immediately after the queue transaction commits.
+    // The worker re-checks all payout flags, float, idempotency and unresolved-transfer
+    // safeguards before it can contact Paystack. The scheduled workflow remains a fallback.
+    const cronSecret = process.env.CRON_SECRET;
+    if (!queued.duplicate && cronSecret) {
+      after(async () => {
+        try {
+          const workerUrl = new URL(
+            "/api/cron/process-paystack-withdrawals",
+            request.url,
+          );
+          // Preview deployments must remain dry-run only; Production uses its
+          // existing payout enablement and lifecycle-verification safeguards.
+          if (process.env.VERCEL_ENV === "preview") {
+            workerUrl.searchParams.set("dryRun", "true");
+          }
+          const workerResponse = await fetch(workerUrl, {
+            method: "GET",
+            headers: { Authorization: `Bearer ${cronSecret}` },
+            cache: "no-store",
+          });
+          if (!workerResponse.ok) {
+            console.error(
+              "Immediate withdrawal processing did not complete; scheduled reconciliation remains available.",
+              { status: workerResponse.status },
+            );
+            return;
+          }
+          const outcome = await workerResponse.json().catch(() => null);
+          console.info("Immediate withdrawal processing result:", outcome);
+        } catch (processingError) {
+          console.error(
+            "Immediate withdrawal processing trigger failed; withdrawal remains queued for the scheduled worker.",
+            processingError,
+          );
+        }
+      });
+    } else if (!queued.duplicate) {
+      console.error(
+        "Immediate withdrawal processing skipped because CRON_SECRET is not configured; withdrawal remains queued.",
+      );
+    }
+
     return NextResponse.json({
       status: true,
       message: queued.duplicate
         ? "This withdrawal request has already been received and remains pending."
-        : "Your withdrawal request has been received and reserved. Its status is Pending; no M-PESA payment has been sent yet.",
+        : "Your withdrawal request has been reserved and immediate processing has been triggered. Final M-PESA confirmation may take additional time.",
       withdrawal: queued.withdrawal,
       remainingBalance: queued.remainingBalance,
     }, { status: 202 });

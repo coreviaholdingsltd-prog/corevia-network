@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, useCallback, useEffect, useState } from "react";
 
 type Withdrawal = {
   id: string;
@@ -26,7 +26,7 @@ export default function Withdraw() {
   const [confirmBeneficiary, setConfirmBeneficiary] = useState(false);
   const [requestKey, setRequestKey] = useState("");
 
-  async function loadWithdrawals() {
+  const loadWithdrawals = useCallback(async () => {
     try {
       const response = await fetch("/api/withdrawals", {
         cache: "no-store",
@@ -47,15 +47,27 @@ export default function Withdraw() {
     } finally {
       setLoading(false);
     }
-  }
+  }, []);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => {
-      void loadWithdrawals();
-    }, 0);
+    // Initial data load is intentionally initiated after mount.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    void loadWithdrawals();
+  }, [loadWithdrawals]);
 
-    return () => window.clearTimeout(timer);
-  }, []);
+  // Keep the member-facing status current while a payout is awaiting provider confirmation.
+  useEffect(() => {
+    const hasUnresolvedWithdrawal = withdrawals.some((withdrawal) =>
+      ["PENDING", "PROCESSING"].includes(withdrawal.status.toUpperCase()),
+    );
+    if (!hasUnresolvedWithdrawal) return;
+
+    const timer = window.setInterval(() => {
+      void loadWithdrawals();
+    }, 5000);
+
+    return () => window.clearInterval(timer);
+  }, [withdrawals, loadWithdrawals]);
 
   async function cancelWithdrawal(reference: string) {
     setError("");
@@ -109,7 +121,7 @@ export default function Withdraw() {
       }
 
       setMessage(
-        `Withdrawal request ${result.withdrawal.reference} received. Status: Pending. The wallet amount is reserved; M-PESA payment is not yet sent.`,
+        `Withdrawal ${result.withdrawal.reference} recorded successfully and your wallet has been updated. Immediate payout processing has been requested; we will update the status when Paystack/M-PESA confirms the outcome. A Pending or Processing status is not proof of payment.`,
       );
       setAmount("");
       setRequestKey("");
@@ -191,7 +203,7 @@ export default function Withdraw() {
 
             <div role="note" className="mt-5 rounded-xl border border-[#b99a58]/30 bg-[#f7f5ef] px-4 py-3">
               <p className="text-sm font-semibold text-[#12352c]">Withdrawal Notice</p>
-              <p className="mt-1 text-sm leading-6 text-[#12352c]/70">Your request will be recorded as Pending and the requested wallet amount will be reserved. This confirms receipt only; it does not mean an M-PESA payment has been sent. Payment is processed separately after Corevia completes the required payout and balance checks.</p>
+              <p className="mt-1 text-sm leading-6 text-[#12352c]/70">Your request is recorded in your withdrawal history and your wallet balance is updated as soon as it is accepted. Corevia requests immediate payout processing after its safety checks. Your status will update as Paystack/M-PESA confirms the payment; a Pending or Processing record is not yet proof of payment.</p>
             </div>
             <button
               type="submit"
@@ -253,6 +265,17 @@ export default function Withdraw() {
 
                   <p className="mt-2 text-xs text-[#12352c]/55">
                     {new Date(withdrawal.createdAt).toLocaleString()}
+                  </p>
+                  <p className="mt-2 text-xs leading-5 text-[#12352c]/70">
+                    {withdrawal.status === "PAID"
+                      ? "Payment confirmed."
+                      : withdrawal.status === "FAILED"
+                        ? "Payment failed. Check your wallet balance for the refund."
+                        : withdrawal.status === "REVIEW"
+                          ? "This withdrawal needs a safety review. Your funds remain protected."
+                          : withdrawal.status === "PROCESSING"
+                            ? "Payout submitted or being processed. Waiting for provider confirmation."
+                            : "Withdrawal recorded and wallet funds reserved. Payout processing is underway or awaiting its next safe retry."}
                   </p>
                   {withdrawal.status === "PENDING" && [null, "queued", "recipient_registration_review"].includes(withdrawal.processorStatus ?? null) && (
                     <button
