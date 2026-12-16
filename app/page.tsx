@@ -232,7 +232,7 @@ export default function Home() {
         <p className="font-semibold">COREVIA HOLDINGS LTD</p>
         <p className="mt-1">Building Trust Through Excellence.</p>
         <p className="mt-1">Corevia Rise | Learn. Connect. Grow.</p>
-        <p className="mt-3"><Link href="/trust" className="underline underline-offset-4">Trust &amp; Safety</Link> · <a href="mailto:coreviaholdingsltd@gmail.com" className="underline underline-offset-4">Contact Corevia</a></p>
+        <p className="mt-3 flex flex-wrap justify-center gap-x-3 gap-y-2"><Link href="/trust" className="underline underline-offset-4">Trust &amp; Safety</Link><Link href="/privacy" className="underline underline-offset-4">Privacy</Link><Link href="/terms" className="underline underline-offset-4">Terms</Link><Link href="/contact" className="underline underline-offset-4">Contact Corevia</Link></p>
       </footer>
     </main>
   );
