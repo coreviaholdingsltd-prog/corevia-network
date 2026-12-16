@@ -50,6 +50,8 @@ export default function Withdraw() {
   }, []);
 
   useEffect(() => {
+    // Initial data load is intentionally initiated after mount.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     void loadWithdrawals();
   }, [loadWithdrawals]);
 
@@ -119,7 +121,7 @@ export default function Withdraw() {
       }
 
       setMessage(
-        `Withdrawal ${result.withdrawal.reference} recorded successfully. Your wallet has been updated and payout processing has started. We will update the status when M-PESA confirms the outcome.`,
+        `Withdrawal ${result.withdrawal.reference} recorded successfully and your wallet has been updated. Immediate payout processing has been requested; we will update the status when Paystack/M-PESA confirms the outcome. A Pending or Processing status is not proof of payment.`,
       );
       setAmount("");
       setRequestKey("");
@@ -201,7 +203,7 @@ export default function Withdraw() {
 
             <div role="note" className="mt-5 rounded-xl border border-[#b99a58]/30 bg-[#f7f5ef] px-4 py-3">
               <p className="text-sm font-semibold text-[#12352c]">Withdrawal Notice</p>
-              <p className="mt-1 text-sm leading-6 text-[#12352c]/70">Your request is recorded in your withdrawal history and your wallet balance is updated as soon as it is accepted. Corevia immediately starts payout processing after its safety checks. Your status will update as Paystack/M-PESA confirms the payment; a Pending or Processing record is not yet proof of payment.</p>
+              <p className="mt-1 text-sm leading-6 text-[#12352c]/70">Your request is recorded in your withdrawal history and your wallet balance is updated as soon as it is accepted. Corevia requests immediate payout processing after its safety checks. Your status will update as Paystack/M-PESA confirms the payment; a Pending or Processing record is not yet proof of payment.</p>
             </div>
             <button
               type="submit"
