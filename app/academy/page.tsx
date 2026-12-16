@@ -374,9 +374,9 @@ export default function AcademyPage() {
       const searchable = `${course.id} ${course.title} ${course.category} ${course.description}`.toLocaleLowerCase();
       let group = { id: "general", title: "General Skills Mega-Course", description: "A collection of related practical short courses." };
 
-      if (/business|entrepreneur|financial|accounting|e-commerce|ecommerce|project management|procurement|supply chain|agribusiness/.test(searchable)) {
+      if (/business|entrepreneur|financial|accounting|e-commerce|ecommerce|project management|procurement|supply chain|/.test(searchable)) {
         group = { id: "business-enterprise", title: "Business & Enterprise Mega-Course", description: "Build business, money-management, enterprise and operational skills in one learning collection." };
-      } else if (/computer|digital|ict|office|spreadsheet|data analysis|cyber|online safety|internet|web development|programming|artificial intelligence|\\bai\\b|social media|digital marketing/.test(searchable)) {
+      } else if (/computer|digital|ict|office|spreadsheet|data analysis|cyber|online safety|internet|web development|programming|artificial intelligence|\bai\b|social media|digital marketing/.test(searchable)) {
         group = { id: "computer-digital", title: "Computer & Digital Skills Mega-Course", description: "Learn computer basics, office tools, spreadsheets, internet safety, AI, programming and digital work through one collection." };
       } else if (/leadership|communication|freelanc|career|professional|workplace/.test(searchable)) {
         group = { id: "career-professional", title: "Career & Professional Skills Mega-Course", description: "Develop communication, leadership and practical career skills." };
