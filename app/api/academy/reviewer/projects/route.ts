@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getAcademyReviewer } from "@/lib/academy-review-auth";
 import { findAcademyCourse } from "@/lib/academy-catalog";
+import { isAcademyCurriculumBackedCourse } from "@/lib/academy-catalog-policy";
 
 export const runtime = "nodejs";
 
@@ -105,6 +106,11 @@ export async function POST(request: Request) {
       const course = findAcademyCourse(submission.courseId);
       if (!course) {
         return NextResponse.json({ error: "The course configuration could not be verified. No completion was recorded." }, { status: 409 });
+      }
+      if (course.isProgrammeStage && !isAcademyCurriculumBackedCourse(course.id)) {
+        return NextResponse.json({
+          error: "Course completion is blocked until this programme stage has authored subject-specific curriculum and academic review.",
+        }, { status: 409 });
       }
       const stageKey = course.isProgrammeStage
         ? String(course.programmeLevel ?? "FOUNDATION").toUpperCase().replace(/[^A-Z0-9]+/g, "_")
