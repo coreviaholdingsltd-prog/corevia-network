@@ -101,6 +101,34 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "The learner's latest knowledge assessment is not passed. Ask the learner to pass it again and resubmit before project approval." }, { status: 409 });
     }
 
+    if (decision === "APPROVED") {
+      const course = findAcademyCourse(submission.courseId);
+      if (!course) {
+        return NextResponse.json({ error: "The course configuration could not be verified. No completion was recorded." }, { status: 409 });
+      }
+      const stageKey = course.isProgrammeStage
+        ? String(course.programmeLevel ?? "FOUNDATION").toUpperCase().replace(/[^A-Z0-9]+/g, "_")
+        : "SHORT_COURSE";
+      const [latestSignoff, verifiedReferenceCount] = await Promise.all([
+        prisma.academyAcademicSignoff.findFirst({
+          where: { courseId: submission.courseId, stageKey },
+          orderBy: [{ signedAt: "desc" }, { createdAt: "desc" }],
+          select: { decision: true },
+        }),
+        prisma.academyAcademicReference.count({
+          where: { courseId: submission.courseId, stageKey, verified: true },
+        }),
+      ]);
+      if (latestSignoff?.decision !== "APPROVED" || verifiedReferenceCount < 3) {
+        return NextResponse.json({
+          error: "Practical approval cannot issue course completion until academic sign-off is approved and at least three subject- and stage-specific references are verified.",
+          academicApprovalStatus: latestSignoff?.decision ?? "NOT_APPROVED",
+          verifiedReferences: verifiedReferenceCount,
+          requiredVerifiedReferences: 3,
+        }, { status: 409 });
+      }
+    }
+
     const result = await prisma.$transaction(async (tx) => {
       const review = await tx.academyProjectReview.create({
         data: {
