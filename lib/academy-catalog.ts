@@ -7636,6 +7636,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
           "title": "Notebooks, sections and page structure",
           "minutes": 18,
           "content": [
+          "OFFICIAL FURTHER READING — Microsoft Support — OneNote help and learning: https://support.microsoft.com/en-us/onenote Consult the provider's current documentation, confirm version and publication context, and use instructor guidance for practical work. Accessed 17 December 2026.",
             "LEARNING GOAL — Choose a simple hierarchy based on subject or project, not an unnecessarily deep structure; use titles that search can find.",
             "WHY THIS MATTERS — Digital note-taking is useful when notes can be found and used later. Organise notebooks, sections and pages by subject or project, record the source and date of important facts, and turn promises into tasks. A good note is concise enough to review but detailed enough to reconstruct the idea accurately.",
             "KEY TERMS — notebook — container for related notes; section — group of pages in a notebook; page — individual note or record; tag — label used to classify or locate content; retrieval practice — recalling information without looking. Pause after each term. Explain it in your own words, then connect it to the example in this lesson.",
@@ -8022,6 +8023,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
           "title": "Drive folders, search and file sharing",
           "minutes": 18,
           "content": [
+          "OFFICIAL FURTHER READING — Google Workspace Learning Center — official user guides: https://support.google.com/a/users/ Consult the provider's current documentation, confirm version and publication context, and use instructor guidance for practical work. Accessed 17 December 2026.",
             "LEARNING GOAL — Organise folders and filenames, use search and understand whether a file is private, shared with named people or accessible by link.",
             "WHY THIS MATTERS — Google Workspace combines cloud-based tools such as Docs, Sheets, Slides, Drive, Forms and Gmail. Sharing and live collaboration can reduce duplicate files, but only if permissions and versions are managed deliberately. Availability and features can vary by account type, so practise with the tools available in your own account.",
             "KEY TERMS — Drive — cloud file storage and organisation; Docs — word processing; Sheets — spreadsheets and calculations; Slides — presentations; sharing permission — view, comment or edit access. Pause after each term. Explain it in your own words, then connect it to the example in this lesson.",
@@ -8215,6 +8217,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
           "title": "Choose the right LibreOffice application",
           "minutes": 18,
           "content": [
+          "OFFICIAL FURTHER READING — The Document Foundation — LibreOffice documentation: https://documentation.libreoffice.org/ Consult the provider's current documentation, confirm version and publication context, and use instructor guidance for practical work. Accessed 17 December 2026.",
             "LEARNING GOAL — Identify when to use Writer, Calc, Impress, Draw or Base and choose the tool based on the task rather than familiarity.",
             "WHY THIS MATTERS — LibreOffice is an office suite with applications including Writer for documents, Calc for spreadsheets, Impress for presentations, Draw for diagrams and Base for database tasks. File-format compatibility matters when exchanging work with people using other office software; always inspect the converted file rather than assuming identical layout.",
             "KEY TERMS — Writer — word processor; Calc — spreadsheet application; Impress — presentation application; Draw — drawing and diagram tool; ODF — Open Document Format family. Pause after each term. Explain it in your own words, then connect it to the example in this lesson.",
@@ -8408,6 +8411,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
           "title": "Audience, purpose and page plan",
           "minutes": 18,
           "content": [
+          "OFFICIAL FURTHER READING — Canva Design School — design principles and learning resources: https://www.canva.com/designschool/ Consult the provider's current documentation, confirm version and publication context, and use instructor guidance for practical work. Accessed 17 December 2026.",
             "LEARNING GOAL — Choose what the reader should notice and do, then set page size, print or screen destination and a suitable grid.",
             "WHY THIS MATTERS — Desktop publishing combines text, images, grids and typography to create material such as flyers, brochures, posters and newsletters. Clear visual hierarchy lets the reader find the main message first. Microsoft Publisher reaches end of support in October 2026, so this course focuses on layout principles and supported alternatives such as Word or PowerPoint, including careful migration of legacy files.",
             "KEY TERMS — grid — alignment structure for page elements; bleed — artwork extending beyond the trim edge for print; typography — selection and arrangement of type; contrast — difference used to establish hierarchy; legacy file — a file format created by a product no longer supported. Pause after each term. Explain it in your own words, then connect it to the example in this lesson.",
@@ -8601,6 +8605,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
           "title": "Desktop, taskbar, Start and window controls",
           "minutes": 18,
           "content": [
+          "OFFICIAL FURTHER READING — Microsoft Support — Windows help and learning: https://support.microsoft.com/en-us/windows Consult the provider's current documentation, confirm version and publication context, and use instructor guidance for practical work. Accessed 17 December 2026.",
             "LEARNING GOAL — Recognise the desktop, Start menu, taskbar, search and window controls; use keyboard shortcuts to switch between applications.",
             "WHY THIS MATTERS — An operating system manages the computer's hardware, applications, files, users and devices. Windows provides a desktop, taskbar, Start menu, File Explorer and system settings. Knowing where files are saved, how applications run and how to update and back up work makes everyday computing more reliable.",
             "KEY TERMS — operating system — software managing hardware and applications; File Explorer — tool for viewing files and folders; extension — suffix that often indicates a file format; permissions — controls over access or changes; backup — separate copy for recovery. Pause after each term. Explain it in your own words, then connect it to the example in this lesson.",
@@ -8794,6 +8799,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
           "title": "Choose software and verify its source",
           "minutes": 18,
           "content": [
+          "OFFICIAL FURTHER READING — Microsoft Support — Windows app and update guidance: https://support.microsoft.com/en-us/windows Consult the provider's current documentation, confirm version and publication context, and use instructor guidance for practical work. Accessed 17 December 2026.",
             "LEARNING GOAL — Identify the job the app should do, compare reputable options and verify the publisher, version, platform and source.",
             "WHY THIS MATTERS — Software management includes finding a legitimate source, checking device requirements, understanding licences, installing only what is needed, applying updates and removing apps cleanly. A legitimate download source and least-privilege permissions lower risk, but no source removes the need to read prompts and verify results.",
             "KEY TERMS — installer — package used to set up an application; licence — terms governing use of software; patch — update that corrects defects or vulnerabilities; permission — access granted to an app; uninstall — remove software through its supported process. Pause after each term. Explain it in your own words, then connect it to the example in this lesson.",
@@ -8987,6 +8993,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
           "title": "Computer system overview and input/output",
           "minutes": 18,
           "content": [
+          "OFFICIAL FURTHER READING — Cisco Networking Academy — IT Essentials and computer hardware learning: https://www.netacad.com/courses/it-essentials Consult the provider's current documentation, confirm version and publication context, and use instructor guidance for practical work. Accessed 17 December 2026.",
             "LEARNING GOAL — Trace information through input, processing, temporary working memory, storage and output; distinguish devices by their primary role.",
             "WHY THIS MATTERS — Computer hardware is the physical equipment that works together to run software. Input devices provide data, the CPU executes instructions, RAM holds working data temporarily, storage retains files, and output devices present results. The motherboard connects components; power delivery and cooling help them operate within safe limits.",
             "KEY TERMS — CPU — executes instructions and coordinates processing; RAM — fast temporary working memory; SSD or HDD — persistent storage for files and programs; motherboard — board connecting system components; I/O — input and output devices or signals. Pause after each term. Explain it in your own words, then connect it to the example in this lesson.",
@@ -9180,6 +9187,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
           "title": "Troubleshooting mindset and support records",
           "minutes": 18,
           "content": [
+          "OFFICIAL FURTHER READING — CompTIA — A+ certification objectives and support-skills framework: https://www.comptia.org/certifications/a Consult the provider's current documentation, confirm version and publication context, and use instructor guidance for practical work. Accessed 17 December 2026.",
             "LEARNING GOAL — Describe behaviour rather than blame, capture exact errors and reproduce the issue when safe and authorised.",
             "WHY THIS MATTERS — IT support solves user problems methodically while protecting data and safety. Start with the symptom, ask what changed, collect error messages, check simple causes and test one change at a time. If work risks data loss, electric shock or unauthorised access, stop and escalate to qualified support.",
             "KEY TERMS — symptom — observable sign of a problem; diagnosis — reasoned identification of a likely cause; reproduction steps — actions that trigger the issue; rollback — return to a known previous state; escalation — referral to a suitable support level. Pause after each term. Explain it in your own words, then connect it to the example in this lesson.",
@@ -9373,6 +9381,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
           "title": "Binary numbers and digital states",
           "minutes": 18,
           "content": [
+          "OFFICIAL FURTHER READING — All About Circuits — Digital circuits textbook: https://www.allaboutcircuits.com/textbook/digital/ Consult the provider's current documentation, confirm version and publication context, and use instructor guidance for practical work. Accessed 17 December 2026.",
             "LEARNING GOAL — Convert small binary values to decimal, understand bit positions and treat logic levels as symbolic states with defined electrical interpretations.",
             "WHY THIS MATTERS — Digital logic represents information with discrete states, commonly 0 and 1. Boolean operations such as AND, OR and NOT describe how outputs depend on inputs. Truth tables list every input combination and resulting output, making it possible to reason about a circuit before building or simulating it.",
             "KEY TERMS — bit — binary digit 0 or 1; AND — output is 1 only when all inputs are 1; OR — output is 1 when at least one input is 1; NOT — reverses a binary input; truth table — output for each input combination. Pause after each term. Explain it in your own words, then connect it to the example in this lesson.",
@@ -9566,6 +9575,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
           "title": "CPU model, registers and instruction sets",
           "minutes": 18,
           "content": [
+          "OFFICIAL FURTHER READING — Cornell University — Computer Systems Organization course materials: https://www.cs.cornell.edu/courses/cs3410/ Consult the provider's current documentation, confirm version and publication context, and use instructor guidance for practical work. Accessed 17 December 2026.",
             "LEARNING GOAL — Understand the roles of control logic, arithmetic/logic operations, registers and instructions at an introductory architectural level.",
             "WHY THIS MATTERS — Computer architecture describes the organisation and behaviour of processors, memory and input/output. At a simplified level, the CPU fetches an instruction, decodes its meaning and executes the operation. Registers and caches hold nearby working data while RAM and persistent storage serve different roles and speeds.",
             "KEY TERMS — register — small fast storage inside a CPU; instruction set — operations a processor can execute; cache — small fast memory for recently needed data; bus — path carrying data, addresses or control signals; interrupt — signal that requests processor attention. Pause after each term. Explain it in your own words, then connect it to the example in this lesson.",
@@ -12085,6 +12095,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
           "title": "Design purpose, layout and templates",
           "minutes": 18,
           "content": [
+          "OFFICIAL FURTHER READING — Adobe Learn — graphic design and visual communication tutorials: https://www.adobe.com/learn Consult the provider's current documentation, confirm version and publication context, and use instructor guidance for practical work. Accessed 17 December 2026.",
             "LEARNING GOAL — Select a template based on the message and output size, then remove unnecessary elements instead of adding decoration without purpose.",
             "WHY THIS MATTERS — Graphic design tools help arrange text, images, colours and shapes for a clear message. A strong design has one main purpose, readable contrast, consistent alignment and images that are relevant and permitted to use. Canva and image editors differ in features and account terms, but the same design principles apply across tools.",
             "KEY TERMS — canvas — area where design objects are arranged; template — reusable starting layout; layers — ordered visual objects; contrast — difference that helps distinguish content; licence — conditions governing the use of an image or asset. Pause after each term. Explain it in your own words, then connect it to the example in this lesson.",
@@ -12278,6 +12289,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
           "title": "Accounting package workspace and chart of accounts",
           "minutes": 18,
           "content": [
+          "OFFICIAL FURTHER READING — Kenya Revenue Authority — eTIMS and taxpayer education: https://www.kra.go.ke/ Consult the provider's current documentation, confirm version and publication context, and use instructor guidance for practical work. Accessed 17 December 2026.",
             "LEARNING GOAL — Understand the roles of accounts, journals, customers, suppliers and reporting periods without depending on one vendor's screen design.",
             "WHY THIS MATTERS — Accounting software organises financial records, invoices, expenses, payments and reports. Package interfaces differ, but the core controls remain similar: use the correct period and account, keep supporting evidence, reconcile balances and restrict access to authorised users. Practise with fictional data only; real records and payments require the business's approved procedures.",
             "KEY TERMS — chart of accounts — named categories used for accounting entries; invoice — request or record of payment for goods or services; accounts receivable — amounts customers owe; accounts payable — amounts owed to suppliers; reconciliation — comparison of records with an independent statement. Pause after each term. Explain it in your own words, then connect it to the example in this lesson.",
@@ -12471,6 +12483,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
           "title": "CAD workspace, units and drawing setup",
           "minutes": 18,
           "content": [
+          "OFFICIAL FURTHER READING — Autodesk Education — CAD learning resources: https://www.autodesk.com/education/edu-software/overview Consult the provider's current documentation, confirm version and publication context, and use instructor guidance for practical work. Accessed 17 December 2026.",
             "LEARNING GOAL — Choose the correct units, drawing scale, coordinate system and view before creating geometry.",
             "WHY THIS MATTERS — Computer-aided design tools create accurate drawings and models for technical communication. A useful drawing states units, scale, dimensions, views and revision information. A model must be checked against requirements and intended manufacturing or installation constraints; a screen model does not prove a real component is safe or fit for use.",
             "KEY TERMS — geometry — shapes and spatial relationships; dimension — measured size or distance shown on a drawing; constraint — rule limiting geometry or movement; layer — organised drawing category; revision — identified version of a design. Pause after each term. Explain it in your own words, then connect it to the example in this lesson.",
