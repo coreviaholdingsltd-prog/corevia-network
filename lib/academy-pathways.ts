@@ -864,7 +864,98 @@ const LIBREOFFICE_STAGE_QUESTIONS = productivityStageBank("libreoffice", [
   ]
 ]);
 
-const assessmentQuestions = subject.id === "onenote-digital-note-taking"
+
+const DESKTOP_PUBLISHING_STAGE_QUESTIONS = productivityStageBank("dtp", [
+  [
+    ["What is the main purpose of desktop publishing software?", ["To design and arrange text and visual elements for page-based communication.", "To manage network routers.", "To compile source code.", "To calculate payroll automatically."], 0, "Desktop publishing combines text, graphics and page layout."],
+    ["Which choice most improves readability in a simple flyer?", ["Use many unrelated fonts.", "Establish clear headings, readable type and consistent spacing.", "Place text over a busy image.", "Use all-capital paragraphs."], 1, "Hierarchy and legibility help readers scan information."],
+    ["What should be checked before using an image in a public flyer?", ["Only its file name.", "Whether it is the largest image.", "Permission or licence, relevance and image quality.", "Whether it has a bright border."], 2, "Image use must respect rights and suitability."]
+  ],
+  [
+    ["A flyer has a heading, body copy and call to action. What layout principle is most useful?", ["Make every element the same size.", "Place all elements at random.", "Remove all margins.", "Use alignment, proximity and visual hierarchy to guide the reader."], 3, "A clear hierarchy leads readers through the content."],
+    ["A document will be printed professionally. What should be confirmed?", ["Page size, bleed, margins, image resolution and colour requirements with the printer.", "Only the screen brightness.", "The number of installed fonts.", "Whether the file opens on a phone."], 0, "Print specifications prevent trimming and output problems."],
+    ["A logo looks pixelated when enlarged. What is the best fix?", ["Apply a blur filter.", "Use a suitable vector original or a sufficiently high-resolution image.", "Stretch the small image further.", "Add a drop shadow."], 1, "Vector artwork scales cleanly; raster images need adequate resolution."]
+  ],
+  [
+    ["A campaign needs a consistent set of posters and social graphics. What is the strongest workflow?", ["Design each asset with unrelated colours and fonts.", "Reuse a low-resolution screenshot.", "Create a design system with reusable grids, typography, colours and export presets.", "Avoid reviewing the final files."], 2, "A design system improves consistency and production efficiency."],
+    ["A publication contains charts and photographs. What supports accessible communication?", ["Use colour alone to distinguish every category.", "Remove captions.", "Use decorative text for all body copy.", "Provide meaningful captions, adequate contrast and text alternatives where applicable."], 3, "Accessible descriptions and contrast help more readers understand content."],
+    ["A client requests a revision after approval. How should the designer manage it?", ["Record the change, preserve the approved version and issue a clearly versioned proof.", "Overwrite the only source file.", "Make changes without checking the brief.", "Send an unlabelled export."], 0, "Version control and proofing maintain traceability."]
+  ],
+  [
+    ["An organisation wants a repeatable publication process across departments. What should its standard include?", ["Only a preferred colour.", "Templates, brand rules, accessibility checks, approvals, licensing and output specifications.", "A ban on review.", "One shared password for design accounts."], 1, "A production standard covers design, rights and quality controls."],
+    ["A print supplier reports colour differences from the approved screen proof. What is the best response?", ["Assume the supplier is always wrong.", "Ignore the difference.", "Check colour profiles, proofing conditions, output settings and agreed tolerances.", "Convert every image to grayscale without approval."], 2, "Colour management and proofing help diagnose output variation."],
+    ["A team is evaluating whether its flyers communicate effectively. Which evidence is strongest?", ["Designer preference alone.", "The number of decorative shapes.", "The file size.", "Usability feedback and task-based measures from representative audience members."], 3, "Communication effectiveness should be tested with intended users."]
+  ],
+  [
+    ["A doctoral study compares visual hierarchy approaches in public information materials. What is essential?", ["Define measurable comprehension outcomes, sampling, controlled comparisons and ethical procedures.", "Select only examples that support the preferred design.", "Treat visual preference as proof of comprehension.", "Change the research question after seeing results without disclosure."], 0, "A rigorous study defines outcomes and controls alternative explanations."],
+    ["How should a researcher handle copyrighted visual materials in a publication study?", ["Assume all online images are free.", "Use licensed or otherwise lawfully permitted materials and document provenance.", "Remove creator attribution.", "Republish entire commercial works without review."], 1, "Rights and provenance must be addressed in research use."],
+    ["What makes a doctoral conclusion about design effectiveness defensible?", ["A single attractive example.", "A claim that one layout suits everyone.", "Transparent methods, uncertainty, context, limitations and reproducible analysis.", "Only positive participant comments."], 2, "Defensible conclusions are bounded by evidence and limitations."]
+  ]
+]);
+
+const WINDOWS_FILE_MANAGEMENT_STAGE_QUESTIONS = productivityStageBank("winfiles", [
+  [
+    ["What is a folder used for in Windows?", ["To organise files and other folders.", "To increase monitor resolution.", "To replace system memory.", "To connect a printer wirelessly."], 0, "Folders provide a hierarchy for organising files."],
+    ["Which name is most useful for a work document?", ["New Document Final Final.", "2026-12-17_Client-Meeting-Notes.docx.", "Untitled.", "File1."], 1, "Descriptive names with dates make files easier to identify."],
+    ["What is the Recycle Bin generally used for?", ["To permanently encrypt every file.", "To install Windows updates.", "To hold deleted items temporarily before restoration or removal.", "To store browser passwords."], 2, "The Recycle Bin can allow deleted files to be restored before final deletion."]
+  ],
+  [
+    ["A learner cannot find a downloaded document. What should they try first?", ["Reinstall Windows.", "Delete the Downloads folder.", "Rename every folder.", "Check Downloads and use File Explorer search with a distinctive file name or type."], 3, "Search and common save locations are efficient first checks."],
+    ["Why should file extensions be visible or understood?", ["They help identify file types and the applications likely to open them.", "They make every file smaller.", "They prevent all malware.", "They replace backups."], 0, "Extensions help users recognise formats, though they are not proof of safety."],
+    ["A user needs to copy a folder to a USB drive. What is important?", ["Remove the USB without ejecting.", "Confirm the destination, available space and successful copy before safely removing the drive.", "Rename the USB to match the folder.", "Copy only shortcut icons."], 1, "Verifying the copy and safely ejecting reduces data-loss risk."]
+  ],
+  [
+    ["A shared computer has several user accounts. Why use separate accounts?", ["So all users share one private profile.", "To remove the need for updates.", "To separate user files and settings and apply appropriate permissions.", "To make every folder public."], 2, "Separate accounts support privacy and access control."],
+    ["A folder contains duplicate project files. What is the safest clean-up method?", ["Delete all copies immediately.", "Keep only the newest-looking file.", "Rename them randomly.", "Compare content, dates and ownership; confirm the authoritative copy before archiving or deleting."], 3, "Verification prevents accidental loss of the correct record."],
+    ["A Windows device is running low on storage. What should be done?", ["Review storage usage, remove only approved unnecessary files and use built-in cleanup options carefully.", "Delete system folders at random.", "Disable all security updates.", "Format the drive immediately."], 0, "A measured storage review avoids damaging system files."]
+  ],
+  [
+    ["An organisation is defining file-management standards. What should be included?", ["Only desktop wallpaper.", "Naming, folder ownership, permissions, retention, backup and recovery rules.", "A rule that everyone uses administrator accounts.", "A prohibition on searching."], 1, "Standards make records manageable and secure."],
+    ["A staff member receives an unexpected executable attachment. What is safest?", ["Open it to see what it does.", "Forward it to colleagues.", "Do not run it; follow security reporting procedures and verify the sender through a trusted channel.", "Rename it as a document."], 2, "Unexpected executable files can be malicious and should be treated cautiously."],
+    ["A department must restore an accidentally deleted shared file. What is the correct approach?", ["Assume it is unrecoverable.", "Install an unknown recovery utility.", "Overwrite the affected drive.", "Use the approved backup or version-history process and verify the restored file."], 3, "Approved recovery processes preserve integrity and traceability."]
+  ],
+  [
+    ["A doctoral project studies how file-management practices affect information retrieval. What is the strongest method?", ["Define retrieval tasks and measures, sample users appropriately and account for experience and task complexity.", "Ask one user which folder colour they prefer.", "Assume more folders always improve retrieval.", "Count file names without testing retrieval."], 0, "A sound study measures the actual retrieval outcome and relevant factors."],
+    ["What ethical issue arises when analysing employee file activity?", ["There are no ethical issues if logs exist.", "Inform participants as required, minimise personal data and follow lawful institutional policies.", "Publish individual activity histories openly.", "Collect passwords for validation."], 1, "Monitoring data requires privacy, transparency and proportionality."],
+    ["How should a researcher report that a file-management intervention helped some teams but not others?", ["Report only the successful teams.", "Hide differences between groups.", "Present subgroup results, context, uncertainty and limitations without overstating causality.", "Claim universal benefit."], 2, "Balanced reporting reflects variation and avoids overgeneralisation."]
+  ]
+]);
+
+const SOFTWARE_INSTALLATION_STAGE_QUESTIONS = productivityStageBank("software", [
+  [
+    ["What is the safest source for installing a common application?", ["An unknown pop-up download site.", "The official vendor or an organisation-approved software catalogue.", "A file-sharing link from an unknown sender.", "A random executable attachment."], 1, "Trusted distribution sources reduce the risk of tampered installers."],
+    ["Why should a user check system requirements before installing software?", ["To make the desktop background brighter.", "To avoid reading the licence.", "To confirm the device and operating system can support the application.", "To disable security controls."], 2, "Compatibility checks reduce installation failures."],
+    ["What is an application update generally intended to provide?", ["Only a new icon.", "A guarantee that no future risks exist.", "A way to remove all user files.", "Bug fixes, security improvements and sometimes new features."], 3, "Updates commonly address defects and security vulnerabilities."]
+  ],
+  [
+    ["An installer requests administrator permission. What should the user do?", ["Verify the source and need for elevated access before approving.", "Approve every prompt automatically.", "Share the administrator password with the vendor.", "Disable antivirus permanently."], 0, "Elevated privileges should be granted only to trusted, authorised installers."],
+    ["An application fails to install. What is a sensible first troubleshooting step?", ["Delete system folders.", "Review the error message, compatibility, available storage and installer integrity.", "Turn off all security tools.", "Download several unrelated installers."], 1, "A systematic diagnosis is safer than random system changes."],
+    ["Why should an organisation maintain an inventory of installed applications?", ["To increase the number of icons.", "To avoid software updates.", "To track versions, licences, ownership, support and security exposure.", "To give all users unrestricted installation rights."], 2, "An inventory supports governance and vulnerability management."]
+  ],
+  [
+    ["A software update is needed across a department. What is the strongest rollout approach?", ["Install it on every device without testing.", "Ask users to download from search ads.", "Ignore compatibility.", "Pilot on representative devices, test critical workflows and plan staged deployment and rollback."], 3, "A pilot and rollback plan reduce operational disruption."],
+    ["A vendor announces that an application version is no longer supported. What should IT do?", ["Assess exposure and dependencies, plan a supported upgrade or replacement and communicate timelines.", "Ignore the notice indefinitely.", "Disable all backups.", "Share old licence keys publicly."], 0, "End-of-support software requires a managed risk and migration plan."],
+    ["A licence allows installation on a limited number of devices. What is required?", ["Install it everywhere and hope.", "Track entitlement and deployment so usage remains within licence terms.", "Remove the licence record.", "Use one account for every employee."], 1, "Licence management prevents non-compliant deployment."]
+  ],
+  [
+    ["An enterprise wants to standardise application deployment. What should its policy define?", ["Only the preferred installer colour.", "Unrestricted local administrator access.", "Approved catalogue, packaging, testing, update rings, monitoring and exception handling.", "A ban on documenting changes."], 2, "A managed deployment policy defines control throughout the software lifecycle."],
+    ["A critical application update causes a business workflow failure. What should IT do?", ["Continue deploying to all devices.", "Delete incident records.", "Disable security monitoring.", "Pause rollout, assess impact, use the approved rollback or mitigation and communicate status."], 3, "Controlled response limits disruption and preserves accountability."],
+    ["How should an organisation prioritise software vulnerabilities?", ["Consider severity, exploitability, exposure, asset criticality and available mitigations.", "Sort only by vendor name.", "Patch only applications with visible icons.", "Ignore vulnerabilities in widely used applications."], 0, "Risk-based prioritisation directs effort to the most consequential exposures."]
+  ],
+  [
+    ["A doctoral study evaluates whether automated software updates improve organisational security. What is needed?", ["Define security and operational outcomes, compare suitable periods or groups and account for confounders.", "Count update notifications only.", "Assume every update succeeds.", "Select only devices with no incidents."], 0, "A rigorous evaluation measures outcomes rather than activity alone."],
+    ["What should be considered when collecting endpoint telemetry for software-management research?", ["Collect all personal files.", "Use transparent, proportionate collection with appropriate consent, access controls and retention.", "Publish device identifiers.", "Collect user passwords."], 1, "Telemetry research must respect privacy and minimise data."],
+    ["How should a researcher report an update programme that reduced some risks but increased downtime?", ["Report only the security benefit.", "Conceal downtime.", "Present both outcomes, trade-offs, uncertainty and limitations.", "Claim there were no adverse effects."], 2, "Balanced evaluation reports benefits and costs together."]
+  ]
+]);
+
+const assessmentQuestions = subject.id === "desktop-publishing-and-layout"
+    ? DESKTOP_PUBLISHING_STAGE_QUESTIONS[stageIndex] ?? sourceQuestions
+    : subject.id === "windows-operating-system-file-management"
+      ? WINDOWS_FILE_MANAGEMENT_STAGE_QUESTIONS[stageIndex] ?? sourceQuestions
+      : subject.id === "software-installation-app-management"
+        ? SOFTWARE_INSTALLATION_STAGE_QUESTIONS[stageIndex] ?? sourceQuestions
+        : subject.id === "onenote-digital-note-taking"
     ? ONENOTE_STAGE_QUESTIONS[stageIndex] ?? sourceQuestions
     : subject.id === "google-workspace-productivity"
       ? GOOGLE_WORKSPACE_STAGE_QUESTIONS[stageIndex] ?? sourceQuestions
