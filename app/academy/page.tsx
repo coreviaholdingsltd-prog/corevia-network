@@ -631,7 +631,7 @@ export default function AcademyPage() {
                         <article key={topic.id} className="py-3">
                           <div className="flex flex-wrap items-center justify-between gap-2">
                             <h4 className="text-sm font-semibold text-white">{topic.title}</h4>
-                            <span className="text-[10px] text-slate-500">{stages.length ? "5-stage topic pathway" : "Short course"}</span>
+                            <span className="text-[10px] text-slate-500">{stages.length ? "5-stage learning pathway" : "Short course"}</span>
                           </div>
                           <p className="mt-1 text-[11px] leading-5 text-slate-400">{topic.description}</p>
                           {stages.length > 0 && (
@@ -649,7 +649,7 @@ export default function AcademyPage() {
                           )}
                           <div className="mt-2 flex items-center justify-between gap-3">
                             <div className="min-w-0">
-                              <p className="text-[10px] text-amber-200">{money(course.priceKsh)} <span className="text-slate-500">· {course.lessonsCount} lessons</span></p>
+                              <p className="text-[10px] text-amber-200">{course.isProgrammeStage ? `${course.programmeLevel ?? "Current"} stage · ` : ""}{money(course.priceKsh)} <span className="text-slate-500">· {course.lessonsCount} lessons</span></p>
                               {course.enrolled && <p className="mt-0.5 text-[10px] text-slate-500">{course.completion ? "Topic stage completed" : `${course.progressPercent}% complete`}</p>}
                             </div>
                             <button type="button" disabled={working === course.id || authRequired}
