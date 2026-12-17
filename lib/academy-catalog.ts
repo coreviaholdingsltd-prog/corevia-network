@@ -4608,6 +4608,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
     "title": "Observation, questions and fair tests",
     "minutes": 20,
     "content": [
+        "OFFICIAL READING — Kenya Institute of Curriculum Development (KICD), curriculum designs and learning resources: https://kicd.ac.ke/curriculum-reform/curriculum-designs/. Kenya Education Cloud: https://kec.ac.ke/. Use the current grade-specific curriculum design and confirm the learner level before applying activities.",
         "Science investigates the natural world through questions, observations, measurements and explanations. An observation records what is detected, while an inference is an explanation based on observations. Keeping them distinct helps prevent assumptions from being mistaken for facts.",
         "A fair test changes a factor being investigated while keeping other relevant conditions as similar as possible. To compare plant growth in sunlight and shade, use similar seedlings, comparable containers and soil, and the same watering schedule.",
         "Measurements are more useful when recorded consistently with units. Record dates, quantities and conditions in a table. Repeat observations when possible and report unexpected results honestly instead of changing data to fit a prediction.",
@@ -4855,6 +4856,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
     "title": "Maps, direction and local geography",
     "minutes": 15,
     "content": [
+        "OFFICIAL READING — Kenya Institute of Curriculum Development (KICD), curriculum designs: https://kicd.ac.ke/curriculum-reform/curriculum-designs/. Kenya Education Cloud: https://kec.ac.ke/. Consult the relevant grade and subject design; this material is a learning aid, not a replacement for the approved curriculum.",
         "A map represents a place using symbols and a smaller scale. The title explains what the map shows, a key explains symbols, and a scale relates map distance to real distance. Many maps use a north arrow or compass directions to help users orient themselves.",
         "Physical features include rivers, hills and plains. Human features include roads, schools, markets and settlements. Geography affects how people travel, grow food, trade and access services, while people's activities can also change the environment.",
         "Practice: sketch a simple map of a familiar route. Include a title, a direction marker and at least four labelled features. Do not include private information that could compromise someone's safety.",
@@ -5150,6 +5152,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
   "title": "Soil Health, Crops and Farm Planning",
   "minutes": 18,
   "content": [
+        "OFFICIAL READING — Kenya Agricultural and Livestock Research Organization (KALRO): https://www.kalro.org/; Food and Agriculture Organization (FAO) e-learning Academy: https://elearning.fao.org/. Check that recommendations match local agro-ecological conditions and current extension advice.",
       "Agriculture includes crop production, livestock management and related activities that supply food and raw materials. Farm decisions depend on climate, soil, water and available resources.",
       "Healthy soil provides nutrients, water and support for plant roots. Soil texture, drainage, organic matter and pH influence crop growth.",
       "Soil conservation practices include mulching, appropriate crop rotation, ground cover and erosion control suited to local conditions.",
@@ -5373,6 +5376,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
   "title": "Electrical Principles and Circuit Awareness",
   "minutes": 18,
   "content": [
+        "OFFICIAL READING — Kenya National Industrial Training Authority (NITA): https://www.nita.go.ke/; US Occupational Safety and Health Administration (OSHA), Electrical: https://www.osha.gov/electrical. Use these for awareness only: electrical installation, testing and repair require qualified supervision, applicable Kenyan standards and safe isolation procedures.",
       "Electrical systems use voltage, current and resistance. Voltage is electrical potential difference, current is the flow of electric charge, and resistance opposes current.",
       "In a simple circuit, a source, conductors and a load form a complete path. A switch controls whether the path is open or closed.",
       "Conductors such as copper allow current to flow readily. Insulators such as suitable plastics help prevent unwanted current flow when correctly rated and undamaged.",
@@ -5596,6 +5600,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
   "title": "Project Goals, Scope and Planning",
   "minutes": 18,
   "content": [
+        "OFFICIAL READING — Project Management Institute (PMI), Standards and Guides: https://www.pmi.org/standards; OpenLearn project management learning: https://www.open.edu/openlearn/. Compare frameworks and adapt planning tools to the project size and context.",
       "A project is a temporary effort undertaken to deliver a defined product, service or result. Projects have objectives, constraints and an intended completion point.",
       "A project objective should be clear and measurable. Define what success looks like, who benefits and how results will be assessed.",
       "Scope describes the work included in a project and helps prevent uncontrolled expansion. Record key deliverables, exclusions, assumptions and constraints.",
@@ -5819,6 +5824,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
   "title": "Organizing Data in Spreadsheets",
   "minutes": 17,
   "content": [
+        "OFFICIAL READING — Microsoft Learn, Power BI training: https://learn.microsoft.com/training/powerplatform/power-bi/; Microsoft Support, Excel help and learning: https://support.microsoft.com/excel. Follow the documentation for the software version in use and check calculations against source data.",
       "Data analysis begins with a clear question. Decide what information is needed, where it comes from and what decision the analysis should support.",
       "In a spreadsheet, columns usually represent fields and rows represent individual records. Use clear headings and keep each column consistent in meaning and format.",
       "Use consistent date, currency and number formats. Avoid merging cells inside data tables because it can interfere with sorting and analysis.",
@@ -6042,6 +6048,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
   "title": "Procurement Planning and Supplier Selection",
   "minutes": 18,
   "content": [
+        "OFFICIAL READING — Kenya Public Procurement Regulatory Authority (PPRA): https://ppra.go.ke/; Kenya Law, Public Procurement and Asset Disposal Act, 2015: https://new.kenyalaw.org/akn/ke/act/2015/33/eng@2022-12-31. Verify current amendments, regulations and thresholds from official Kenyan sources before making procurement decisions.",
       "Procurement is the process of identifying needs, obtaining goods or services and managing supplier relationships. Good procurement supports value, quality and accountability.",
       "Start by defining the requirement, quantity, specifications, delivery location, required date and available budget.",
       "Compare suppliers using relevant criteria such as total cost, quality, delivery reliability, capacity, compliance and after-sales support.",
@@ -6265,6 +6272,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
   "title": "Understanding AI Systems and Their Limits",
   "minutes": 18,
   "content": [
+        "OFFICIAL READING — UNESCO, Guidance for Generative AI in Education and Research: https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research; NIST, AI Risk Management Framework: https://www.nist.gov/itl/ai-risk-management-framework. Treat generated output as unverified until checked against authoritative evidence; protect personal and confidential data.",
       "Artificial intelligence refers to computer systems designed to perform tasks associated with capabilities such as prediction, language processing, pattern recognition and content generation.",
       "Different AI systems use different methods and data. Generative AI can produce text, images or other content based on patterns learned during training and information provided in a prompt.",
       "AI outputs may be incorrect, incomplete, outdated or misleading. Fluent language does not guarantee factual accuracy or sound reasoning.",
@@ -6488,6 +6496,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
   "title": "Research Questions, Evidence and Sources",
   "minutes": 18,
   "content": [
+        "OFFICIAL READING — OpenLearn research and study skills resources: https://www.open.edu/openlearn/; University of Edinburgh, Research Methods resources: https://www.ed.ac.uk/institute-academic-development/learning-teaching/staff/research-teaching. Check methods against the research question, ethics requirements and the relevant discipline.",
       "Research is a systematic process of asking questions, gathering relevant information and evaluating evidence to reach a reasoned conclusion.",
       "A good research question is clear, focused and answerable with the available time and resources. Define the topic, population or context and key terms.",
       "Primary sources provide original information, such as interviews or direct measurements. Secondary sources interpret, summarize or analyze information from other sources.",
