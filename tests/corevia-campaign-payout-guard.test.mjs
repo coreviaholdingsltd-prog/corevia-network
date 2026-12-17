@@ -132,3 +132,24 @@ test("rejects malformed or empty funding and review timestamps", () => {
     assert.equal(result.transferInitiated, false);
   }
 });
+
+
+test("rejects impossible calendar dates and out-of-range clock or timezone fields", () => {
+  const invalidValues = [
+    "2026-02-31T00:00:00Z",
+    "2026-13-01T00:00:00Z",
+    "2026-12-17T25:00:00Z",
+    "2026-12-17T10:60:00Z",
+    "2026-12-17T10:00:60Z",
+    "2026-12-17T10:00:00+01:99",
+  ];
+  for (const timestamp of invalidValues) {
+    const result = evaluateCampaignPayout({
+      ...valid,
+      payment: { ...valid.payment, verifiedAt: timestamp },
+    });
+    assert.equal(result.eligible, false, timestamp);
+    assert.ok(result.blockers.includes("CAMPAIGN_FUNDS_NOT_VERIFIED"), timestamp);
+    assert.equal(result.transferInitiated, false, timestamp);
+  }
+});
