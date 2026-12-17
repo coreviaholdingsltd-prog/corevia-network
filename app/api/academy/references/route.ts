@@ -95,7 +95,7 @@ export async function POST(request: Request) {
     return NextResponse.json({
       status: true,
       reference,
-      message: "Source submitted for independent verification. It is not visible to learners and does not count toward academic approval yet.",
+      message: "Source submitted for independent verification. It is not visible to learners and does not count toward academic approval until a reviewer verifies it.",
     }, { status: 201 });
   } catch (error) {
     if (error && typeof error === "object" && "code" in error && error.code === "P2002") {
