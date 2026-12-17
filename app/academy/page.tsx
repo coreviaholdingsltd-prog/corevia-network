@@ -157,6 +157,27 @@ export default function AcademyPage() {
       setAuthRequired(false);
       setMemberName(result.user?.name || "Corevia member");
       setCourses(result.courses || []);
+
+      // Parent progress is a read-only roll-up of existing topic-stage records.
+      // It never creates or changes enrolments, payments, lesson progress or certificates.
+      try {
+        const programmeResponse = await fetch("/api/academy/programmes", {
+          cache: "no-store",
+        });
+        if (programmeResponse.ok) {
+          const programmeResult = await programmeResponse.json();
+          const summaries = Array.isArray(programmeResult.programmes)
+            ? programmeResult.programmes as ParentProgrammeSummary[]
+            : [];
+          setProgrammeSummaries(
+            Object.fromEntries(summaries.map((summary) => [summary.programmeId, summary])),
+          );
+        } else {
+          setProgrammeSummaries({});
+        }
+      } catch {
+        setProgrammeSummaries({});
+      }
     } catch (issue) {
       setError(
         issue instanceof Error
@@ -637,6 +658,7 @@ export default function AcademyPage() {
                     {shelf.courses.map(({ topic, stages }) => {
                       const activeStage = stages.find((stage) => !stage.completion) ?? stages[stages.length - 1];
                       const course = activeStage ?? topic;
+                      const programmeSummary = programmeSummaries[topic.id];
                       const stageLabels = ["Certificate", "Diploma", "Degree", "Masters", "Doctoral prep"];
                       return (
                         <article key={topic.id} className="py-3">
@@ -645,6 +667,17 @@ export default function AcademyPage() {
                             <span className="text-[10px] text-slate-500">{stages.length ? "5-stage learning pathway" : "Short course"}</span>
                           </div>
                           <p className="mt-1 text-[11px] leading-5 text-slate-400">{topic.description}</p>
+                          {programmeSummary && stages.length > 0 && (
+                            <div className="mt-2 rounded-lg border border-white/10 bg-slate-950/50 px-3 py-2">
+                              <div className="flex items-center justify-between gap-2 text-[10px] text-slate-400">
+                                <span>Programme progress · {programmeSummary.completedStageCount}/{programmeSummary.stageCount} stages completed</span>
+                                <span className="font-semibold text-cyan-200">{programmeSummary.progressPercent}%</span>
+                              </div>
+                              <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-white/10">
+                                <div className="h-full rounded-full bg-cyan-300" style={{ width: `${programmeSummary.progressPercent}%` }} />
+                              </div>
+                            </div>
+                          )}
                           {stages.length > 0 && (
                             <ol className="mt-2 flex gap-1">
                               {stageLabels.map((label, index) => {
