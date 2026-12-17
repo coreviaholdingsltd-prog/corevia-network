@@ -170,65 +170,144 @@ function buildQuestions(subject: AcademyCourse, stage: ProgrammeStage, stageInde
   // inventing unsupported facts or recycling a cross-subject question bank.
   const sourceQuestions = Array.isArray(subject.questions) ? subject.questions : [];
 
-  function buildFocusedStageBank(prefix: string, subject: string, focusByStage: string[][]): AcademyCourse["questions"][] {
-    const labels = ["Certificate foundation", "Diploma application", "Degree analysis", "Masters critical evaluation", "Doctoral research preparation"];
-    return focusByStage.map((focuses, si) => focuses.map((focus, qi) => {
-      const answer = si === 0
-        ? "Identify the " + focus + " requirement, follow the safe documented procedure and check the result."
-        : si === 1
-          ? "Apply " + focus + " to the case, verify the output and record any exception."
-          : si === 2
-            ? "Compare evidence about " + focus + " against the requirement and justify the selected method."
-            : si === 3
-              ? "Evaluate alternatives for " + focus + " against risk, quality, maintainability and documented constraints."
-              : "Design a reproducible inquiry into " + focus + ", disclose limitations and report evidence transparently.";
-      const choices = [answer, "Skip the relevant checks and rely on an unsupported assumption.", "Change the source record or requirement until the result appears acceptable.", "Ignore safety, permissions and evidence because the task is routine."];
-      const shift = (si + qi) % 4;
-      return { id: prefix + "-stage-" + (si + 1) + "-q-" + (qi + 1), prompt: labels[si] + ": In " + subject + ", which approach best addresses " + focus + "?", options: choices.slice(shift).concat(choices.slice(0, shift)), answerIndex: (4 - shift) % 4, explanation: answer + " This demonstrates the expected " + labels[si].toLowerCase() + " reasoning for " + subject + "." };
-    }));
-  }
-  const electricalTechnicalStageQuestions = buildFocusedStageBank("electrical-technical", "Electrical & Technical Skills Awareness", [
-    ["electrical hazard recognition","safe isolation and verification","basic circuit symbols and component identification"],
-    ["multimeter setup and measurement records","protective-device selection","cable ratings and installation conditions"],
-    ["measurement uncertainty and fault diagnosis","protection coordination","evidence-based circuit compliance"],
-    ["maintainability and lifecycle risk","comparison of protection strategies","technical reporting of test limitations"],
-    ["research gaps in electrical safety practice","reproducible and ethically controlled test protocols","transparent reporting of unexpected results"]
-  ]);
-  const cloudStorageStageQuestions = buildFocusedStageBank("cloud-storage", "OneDrive & SharePoint: Cloud Files and Team Sites", [
-    ["OneDrive file organisation","specific sharing permissions","SharePoint document libraries"],
-    ["read-only collaboration access","version history and co-authoring","controlled migration into SharePoint"],
-    ["permission inheritance and least privilege","metadata and information architecture","response to unintended link disclosure"],
-    ["cloud governance and retention design","collaboration usability and security trade-offs","lifecycle and access-review measures"],
-    ["ethical evaluation of cloud access controls","responsible disclosure of access weaknesses","validated contributions to collaboration governance"]
-  ]);
-  const pdfWorkflowStageQuestions = buildFocusedStageBank("pdf-workflow", "PDF Creation, Forms & Digital Document Workflow", [
-    ["PDF export inspection","fillable form fields","privacy when sharing completed PDFs"],
-    ["accessible field labels and validation","OCR accuracy review","controlled document revisions"],
-    ["form usability and keyboard navigation","metadata and sensitive-data review","editable source and released PDF control"],
-    ["automated document workflow risk","exception handling and approvals","controlled correction of released forms"],
-    ["research methods for document workflow quality","accessibility evaluation limits","reproducible workflow improvement"]
-  ]);
-  const graphicDesignStageQuestions = buildFocusedStageBank("graphic-design-office", "Graphic Design for Office Work: Canva & Image Tools", [
-    ["visual hierarchy and readable typography","image licensing and attribution","output-size legibility checks"],
-    ["flyer layout and whitespace","print bleed and safe margins","consistent brand templates"],
-    ["audience-based design comparison","information hierarchy","pre-publication quality assurance"],
-    ["multi-format campaign adaptation","brand consistency and accessibility","evidence-based campaign performance"],
-    ["ethical studies of visual comprehension","transparent reporting of design experiments","validated original design methods"]
-  ]);
-  const accountingSoftwareStageQuestions = buildFocusedStageBank("accounting-software-practice", "Accounting Software & Digital Bookkeeping Practice", [
-    ["supplier invoice verification","customer receipt allocation","named user accounts and role permissions"],
-    ["bank-feed reconciliation","credit-note allocation","chart-of-accounts classification"],
-    ["expense variance investigation","period-end adjustment approvals","audit logs and role-based controls"],
-    ["accounting configuration and statutory requirements","persistent reconciliation exceptions","accounts-payable workflow performance"],
-    ["ethical comparison of accounting controls","transparent investigation of ledger discrepancies","validated digital bookkeeping control frameworks"]
-  ]);
-  const cadBasicsStageQuestions = buildFocusedStageBank("cad-basics", "Computer-Aided Design (CAD) Basics for Technical Work", [
-    ["drawing units and scale","dimension annotations","drawing layers and organisation"],
-    ["geometric constraints","reusable blocks and components","technical drawing release checks"],
-    ["dimensional verification against tolerances","3D model and 2D drawing consistency","requirements traceability and revisions"],
-    ["manufacturability and assembly constraints","design trade-off analysis","collaborative CAD revision control"],
-    ["reproducible CAD validation methods","simulation assumptions and limitations","original research contributions in CAD methods"]
-  ]);
+
+  const electricalTechnicalStageQuestions: AcademyCourse["questions"][] = [
+    [
+      {id:"electrical-c1",prompt:"Before inspecting a training circuit, what should a learner do first?",options:["Identify the supply and follow the approved isolation procedure under supervision.","Touch conductors briefly to check whether they are live.","Remove protective covers while the supply remains connected.","Assume a labelled switch has isolated every source."],answerIndex:0,explanation:"Electrical work begins with hazard assessment and verified isolation; learners must follow local rules and supervision."},
+      {id:"electrical-c2",prompt:"On a basic circuit diagram, what does a cell symbol represent?",options:["A protective fuse.","A source of electrical potential.","A variable resistor.","An earth connection."],answerIndex:1,explanation:"The cell symbol identifies a source; symbols must be interpreted using the diagram legend."}
+    ],
+    [
+      {id:"electrical-d1",prompt:"A multimeter is set to measure resistance. Which condition is required before connecting its probes to a component?",options:["The circuit is energised at its normal voltage.","The component is carrying its maximum load.","The circuit is isolated and the component is made safe for resistance testing.","The meter leads are placed across the supply."],answerIndex:2,explanation:"Resistance measurements on an energised circuit can damage equipment and create danger; verify safe isolation first."},
+      {id:"electrical-d2",prompt:"A cable is selected for a fixed installation. Which combination should be checked against the applicable wiring rules?",options:["Colour preference and purchase price only.","Cable length alone.","The brand printed on the sheath only.","Current-carrying capacity, installation method, ambient conditions and protective-device coordination."],answerIndex:3,explanation:"Cable selection depends on electrical loading and installation conditions, not a single rating in isolation."}
+    ],
+    [
+      {id:"electrical-g1",prompt:"A measured current is close to the protective device rating and varies with ambient temperature. What is the strongest analysis?",options:["Assess the measurement uncertainty, load profile, derating factors and applicable design limits before concluding compliance.","Treat one reading as proof that the installation is safe.","Increase the protective-device rating without checking the cable.","Discard readings that do not match the expected value."],answerIndex:0,explanation:"A defensible assessment considers operating conditions, measurement quality and the coordinated design."},
+      {id:"electrical-g2",prompt:"A circuit repeatedly trips after a new load is connected. Which investigation is most appropriate?",options:["Bypass the protective device to maintain service.","Record the load and trip conditions, inspect the circuit safely and test plausible fault causes using an approved procedure.","Replace the device with a larger one immediately.","Assume the protective device is defective."],answerIndex:1,explanation:"Repeated tripping is evidence requiring controlled diagnosis; protection must not be bypassed."}
+    ],
+    [
+      {id:"electrical-m1",prompt:"Two protection strategies meet the initial disconnection requirement but differ in selectivity and maintenance burden. What should a design review compare?",options:["Only the purchase price.","Which option has the newest product label.","Fault scenarios, coordination, reliability, maintainability, lifecycle cost and documented standards.","Which option needs the least documentation."],answerIndex:2,explanation:"Advanced selection weighs system performance and lifecycle consequences against the applicable requirements."},
+      {id:"electrical-m2",prompt:"A test report omits instrument calibration status and environmental conditions. What is the main limitation?",options:["The report is automatically invalid in every respect.","The missing details affect only formatting.","The readings can be assumed exact.","The traceability and interpretation of the measurements are weakened and the limitations must be resolved or disclosed."],answerIndex:3,explanation:"Measurement evidence needs traceable equipment and relevant conditions to support reliable interpretation."}
+    ],
+    [
+      {id:"electrical-p1",prompt:"A proposed study compares two methods of detecting insulation degradation. Which protocol best supports reproducibility?",options:["Predefine the sample criteria, test conditions, calibrated instruments, repeat measurements, safety controls and analysis plan.","Change test conditions whenever a result is unexpected.","Publish only successful trials.","Use unidentified equipment and omit raw observations."],answerIndex:0,explanation:"A reproducible protocol controls and documents the conditions that could influence results."},
+      {id:"electrical-p2",prompt:"Pilot measurements conflict with the study hypothesis. What should the researcher do?",options:["Remove the conflicting observations without explanation.","Check data quality and protocol deviations, investigate alternative explanations and report the findings transparently.","Alter the recorded values to fit the hypothesis.","Claim the hypothesis is confirmed."],answerIndex:1,explanation:"Unexpected evidence should be investigated and reported honestly, with limitations and deviations disclosed."}
+    ]
+  ];
+
+  const cloudStorageStageQuestions: AcademyCourse["questions"][] = [
+    [
+      {id:"cloud-c1",prompt:"A learner needs personal working files available on two authorised devices. Which arrangement best fits this need?",options:["Store the files in a clearly organised personal OneDrive folder and confirm sync status.","Place them in a public SharePoint site.","Email copies to unknown recipients.","Use another person's account."],answerIndex:0,explanation:"A personal OneDrive workspace supports the user's files across authorised devices; sync status should still be checked."},
+      {id:"cloud-c2",prompt:"A team wants shared procedures that remain available to its members. Where should the controlled team documents normally live?",options:["One employee's local Downloads folder.","An appropriately permissioned SharePoint document library.","A public anonymous link.","A personal mailbox attachment chain."],answerIndex:1,explanation:"A SharePoint library provides a shared team location with managed access and document controls."}
+    ],
+    [
+      {id:"cloud-d1",prompt:"A contractor needs to review a document but must not change it. What permission is most appropriate?",options:["Site collection administrator.","Full control.","Read or view access scoped to the required file or library.","Owner access to the entire tenant."],answerIndex:2,explanation:"Grant the narrowest permission that enables the task, and remove it when the engagement ends."},
+      {id:"cloud-d2",prompt:"Two colleagues overwrite each other's edits in a shared document. Which feature should they use and verify?",options:["Download unrelated copies and rename them randomly.","Disable version history.","Share a common password.","Co-authoring with version history and clear document ownership practices."],answerIndex:3,explanation:"Co-authoring and version history help coordinate edits and recover earlier versions when necessary."}
+    ],
+    [
+      {id:"cloud-g1",prompt:"A user receives access to a folder through several nested SharePoint groups. How should an administrator determine effective access?",options:["Inspect direct permissions, group membership, inheritance and sharing links using approved access-review tools.","Assume the most restrictive-looking group always wins.","Delete every group without impact analysis.","Rely only on the folder's display name."],answerIndex:0,explanation:"Effective access depends on the combined permission paths, inheritance and sharing mechanisms."},
+      {id:"cloud-g2",prompt:"An organisation discovers an anonymous link to a confidential library. What is the sound response?",options:["Leave it active until the next annual review.","Revoke or restrict the link, assess access history and exposure, notify responsible owners and document remediation.","Copy the link into a wider staff channel.","Delete audit records."],answerIndex:1,explanation:"Contain exposure, establish what was accessed where possible, and follow the incident and notification process."}
+    ],
+    [
+      {id:"cloud-m1",prompt:"A SharePoint retention design is being reviewed across departments. Which approach is most robust?",options:["Apply one indefinite retention rule to every item.","Allow each user to decide retention without guidance.","Map information classes, legal and operational requirements, owners, disposition rules and exception controls.","Delete old content solely to reduce storage costs."],answerIndex:2,explanation:"Retention should reflect information value and applicable obligations, with ownership and controlled disposition."},
+      {id:"cloud-m2",prompt:"A cloud collaboration policy improves security but makes routine work impractical. What should the governance review examine?",options:["Remove all access controls.","Measure only the number of policy pages.","Assume staff resistance is misconduct.","Analyse user tasks, permission friction, risk evidence and usability, then test proportionate control changes."],answerIndex:3,explanation:"Effective governance balances risk reduction with workable user journeys and measured outcomes."}
+    ],
+    [
+      {id:"cloud-p1",prompt:"A doctoral study evaluates whether least-privilege sharing reduces unintended disclosure. Which design is strongest?",options:["Define disclosure outcomes, establish comparable groups or periods, document access-control changes and account for confounders and privacy ethics.","Count the number of folders created.","Interview only administrators who support the policy.","Publish identifiable access logs."],answerIndex:0,explanation:"A defensible study operationalises outcomes, documents the intervention and protects the people represented in the data."},
+      {id:"cloud-p2",prompt:"A researcher finds that access incidents declined after a policy change, but reporting procedures also changed. What is the key inference issue?",options:["The policy must have caused the decline.","The change in reporting may explain some of the apparent reduction; triangulate independent indicators and disclose uncertainty.","Ignore the reporting change.","Treat every unreported incident as proof of prevention."],answerIndex:1,explanation:"Changes in detection and reporting can distort trend comparisons and must be considered in causal interpretation."}
+    ]
+  ];
+
+  const pdfWorkflowStageQuestions: AcademyCourse["questions"][] = [
+    [
+      {id:"pdf-c1",prompt:"A Word document is exported to PDF. What should the author check before sending it?",options:["Open the exported PDF and inspect page breaks, fonts, links and readability.","Assume export preserves every layout perfectly.","Delete the editable source immediately.","Rename the file without opening it."],answerIndex:0,explanation:"The exported file is the deliverable; inspect it rather than assuming the conversion is flawless."},
+      {id:"pdf-c2",prompt:"Which PDF form control is appropriate for a user to enter a date?",options:["A decorative image of a calendar.","A clearly labelled date field with an appropriate format or validation instruction.","A blank page.","A hidden text annotation."],answerIndex:1,explanation:"A labelled field communicates the expected input and helps users complete the form accurately."}
+    ],
+    [
+      {id:"pdf-d1",prompt:"A fillable form is difficult to use with a keyboard. What should be improved first?",options:["Add more decorative backgrounds.","Flatten every field into an image.","Provide meaningful field labels, logical tab order and keyboard-operable controls.","Remove instructions."],answerIndex:2,explanation:"Accessible forms require meaningful labels and a usable focus sequence, not merely visual appearance."},
+      {id:"pdf-d2",prompt:"A scanned contract is processed with OCR. What quality check is essential before relying on the extracted text?",options:["Assume every character is correct.","Delete the page images.","Check only the file size.","Compare critical names, dates, amounts and clauses against the original scan."],answerIndex:3,explanation:"OCR can misread characters; verify high-impact information against the source image."}
+    ],
+    [
+      {id:"pdf-g1",prompt:"A PDF contains confidential information in a black rectangle placed over text. What should be checked before release?",options:["Confirm that a proper redaction process removed the underlying text and metadata, then test copy, search and extraction.","Assume the rectangle permanently deletes the text.","Change the rectangle colour.","Print a screenshot and publish it."],answerIndex:0,explanation:"Visual covering is not redaction; verify that sensitive content is actually removed from the released file."},
+      {id:"pdf-g2",prompt:"A long form is revised after approval. Which control best prevents confusion between drafts and released copies?",options:["Reuse the same filename and overwrite shared copies without notice.","Use controlled version identifiers, approval records and a clear release location.","Remove the revision history.","Ask users to guess which copy is current."],answerIndex:1,explanation:"Version and release controls make the approved document identifiable and traceable."}
+    ],
+    [
+      {id:"pdf-m1",prompt:"An automated document workflow sometimes routes incomplete forms for approval. What is the best control improvement?",options:["Remove all validation to speed processing.","Approve every submission automatically.","Add field and business-rule validation, exception queues, accountable approvers and audit records.","Hide incomplete submissions."],answerIndex:2,explanation:"Reliable automation validates inputs and provides controlled handling for exceptions and approvals."},
+      {id:"pdf-m2",prompt:"A released PDF form contains an incorrect payment instruction. What should the owner do?",options:["Quietly edit the local copy only.","Leave the error until the next scheduled redesign.","Delete evidence of the release.","Withdraw or clearly supersede the incorrect version, issue an approved correction and record affected distribution."],answerIndex:3,explanation:"A controlled correction prevents continued use of an unsafe or inaccurate released document."}
+    ],
+    [
+      {id:"pdf-p1",prompt:"A study compares two PDF form designs for completion accuracy. Which evaluation plan is most defensible?",options:["Predefine task success and error measures, recruit an appropriate sample, control task conditions and obtain ethical approval where required.","Choose the design preferred by the researcher without testing.","Record only completion time and ignore errors.","Publish participant responses with identifying details."],answerIndex:0,explanation:"A valid comparison needs defined outcomes, a defensible sample, controlled procedures and participant safeguards."},
+      {id:"pdf-p2",prompt:"A pilot suggests screen-reader users complete a form more slowly, but the sample is small. How should the finding be reported?",options:["Claim that all screen-reader users are slower.","Report the sample and uncertainty, examine task barriers and propose a larger appropriately designed evaluation.","Suppress the result.","Attribute the difference to user ability without evidence."],answerIndex:1,explanation:"Small pilot results are useful signals, not universal conclusions; report uncertainty and avoid unsupported explanations."}
+    ]
+  ];
+
+  const graphicDesignStageQuestions: AcademyCourse["questions"][] = [
+    [
+      {id:"design-c1",prompt:"A one-page office notice will be read from a distance. Which design choice most improves readability?",options:["Use a clear heading, strong contrast and comfortably sized type.","Use several decorative fonts in every paragraph.","Place essential details in a low-contrast background.","Fill every space with images."],answerIndex:0,explanation:"Hierarchy, contrast and legible type help readers locate essential information quickly."},
+      {id:"design-c2",prompt:"A designer wants to use an image found through a web search. What should be checked first?",options:["Whether the image has many likes.","The licence or permission terms and any required attribution.","Whether the image can be downloaded.","Whether another designer used it."],answerIndex:1,explanation:"Search visibility does not grant reuse rights; verify the licence and attribution requirements."}
+    ],
+    [
+      {id:"design-d1",prompt:"A flyer will be printed commercially. Which setup detail helps prevent unwanted white edges or clipped content?",options:["Place text directly on the trim line.","Use a low-resolution screenshot.","Set the required bleed and keep essential content inside the safe margin.","Export only a social-media preview."],answerIndex:2,explanation:"Bleed and safe margins account for trimming variation and protect essential content."},
+      {id:"design-d2",prompt:"A team needs repeated reports to follow the same visual identity. What is the most maintainable approach?",options:["Redesign every report from scratch.","Allow arbitrary logo stretching.","Use unrelated colours each time.","Create an approved template with reusable styles, logo rules and accessible layout guidance."],answerIndex:3,explanation:"A controlled template supports consistency while allowing content to change."}
+    ],
+    [
+      {id:"design-g1",prompt:"Two poster concepts contain the same information but different layouts. Which evaluation method best supports choosing one?",options:["Test whether intended readers can find and understand key information, using defined tasks and recording limitations.","Choose the designer's favourite.","Compare only the number of shapes.","Select the version with the most colours."],answerIndex:0,explanation:"Audience task testing evaluates communication effectiveness rather than personal preference alone."},
+      {id:"design-g2",prompt:"A campaign graphic looks balanced on a desktop but labels become unreadable on a phone. What should be done?",options:["Keep the desktop design unchanged.","Adapt the layout for the target aspect ratio and test legibility at realistic mobile size.","Shrink all elements proportionally without review.","Remove the labels."],answerIndex:1,explanation:"Responsive adaptation requires checking hierarchy and legibility in the actual output context."}
+    ],
+    [
+      {id:"design-m1",prompt:"A brand campaign uses several formats and contributors. Which quality system best protects consistency and accessibility?",options:["Let each contributor invent new logo treatments.","Approve only the first draft.","Define brand tokens, accessible contrast and type rules, asset rights, review checkpoints and format-specific tests.","Use one image file at every size."],answerIndex:2,explanation:"A shared design system and review process make multi-format work consistent without ignoring context."},
+      {id:"design-m2",prompt:"A campaign reports high engagement but few completed enquiries. What should the evaluation examine?",options:["Only the number of impressions.","Whether the logo is large enough.","Whether more decorative effects can be added.","Audience fit, message clarity, call-to-action friction and conversion data across the campaign journey."],answerIndex:3,explanation:"Engagement is not the same as the intended outcome; evaluate the full user journey and relevant measures."}
+    ],
+    [
+      {id:"design-p1",prompt:"A researcher studies whether visual hierarchy improves comprehension of public-service notices. Which design is strongest?",options:["Predefine comprehension tasks, compare controlled variants with an appropriate sample and document accessibility and ethical safeguards.","Show one design to one colleague and generalise to all readers.","Change the task between groups without recording it.","Measure preference only and call it comprehension."],answerIndex:0,explanation:"A defensible study distinguishes preference from comprehension and controls the comparison."},
+      {id:"design-p2",prompt:"A study finds different results across language groups. What should the researcher investigate before interpreting the difference?",options:["Assume one group has lower ability.","Translation quality, cultural context, literacy demands, sample composition and measurement equivalence.","Remove the group with unexpected results.","Report only the pooled average."],answerIndex:1,explanation:"Group differences may reflect the instrument or context; investigate comparability before making claims."}
+    ]
+  ];
+
+  const accountingSoftwareStageQuestions: AcademyCourse["questions"][] = [
+    [
+      {id:"accounting-c1",prompt:"A supplier invoice arrives by email. What should a bookkeeper verify before entering it?",options:["Supplier identity, invoice date and number, goods or services, amount and evidence of approval.","Only the email subject line.","That the supplier requests immediate payment.","That the invoice uses a colourful template."],answerIndex:0,explanation:"Source authenticity, transaction details and approval help prevent duplicate or fraudulent entries."},
+      {id:"accounting-c2",prompt:"A customer pays an outstanding invoice through a bank transfer. What should the bookkeeper do?",options:["Create a second sales invoice.","Record the receipt and allocate it to the correct customer invoice.","Delete the original invoice.","Record the receipt as owner's capital."],answerIndex:1,explanation:"Allocating the receipt reduces the correct receivable and preserves the transaction trail."}
+    ],
+    [
+      {id:"accounting-d1",prompt:"A bank-feed transaction appears in the accounting package but has no matching source document. What is the proper next step?",options:["Mark it as a tax expense automatically.","Delete it from the bank feed.","Investigate the transaction with the bank record and responsible owner before classifying it.","Post it to sales revenue to clear the queue."],answerIndex:2,explanation:"Bank-feed data still require identification and supported classification before posting."},
+      {id:"accounting-d2",prompt:"A supplier issues a credit note for returned goods. How should it normally be handled?",options:["Create another purchase for the same goods.","Ignore it until year end.","Increase the supplier payable.","Link the credit note to the original supplier transaction and adjust the payable and relevant account."],answerIndex:3,explanation:"Linking the credit note to the original transaction preserves the reason and accounting effect of the adjustment."}
+    ],
+    [
+      {id:"accounting-g1",prompt:"A monthly expense total is materially higher than the prior month. Which analysis is most useful?",options:["Compare transaction-level changes, coding, timing and supporting documents, then explain material variances.","Change the prior month to match.","Assume the increase is a software error.","Remove the largest transaction without investigation."],answerIndex:0,explanation:"Variance analysis should trace the movement to evidence and distinguish genuine changes from errors."},
+      {id:"accounting-g2",prompt:"An accounting system permits the same employee to create a supplier and approve payment. What is the control concern?",options:["The system will always reject the payment.","Segregation of duties may be inadequate; introduce independent review or compensating controls.","The supplier record will be more accurate.","The ledger no longer needs reconciliation."],answerIndex:1,explanation:"Independent controls reduce the risk of unauthorised or fraudulent supplier payments."}
+    ],
+    [
+      {id:"accounting-m1",prompt:"A company is configuring accounting software for multiple branches. Which design decision is most important before migration?",options:["Allow every branch to invent account codes.","Import all historical records without mapping.","Define a controlled chart of accounts, tax configuration, roles, opening balances and reconciliation acceptance tests.","Disable audit trails to simplify migration."],answerIndex:2,explanation:"A governed configuration and reconciled migration protect comparability and the integrity of opening records."},
+      {id:"accounting-m2",prompt:"A period-end reconciliation has unresolved differences but management wants the period closed. What should the controller require?",options:["Post a balancing figure without support.","Delete unmatched entries.","Change the bank statement balance.","Document the exceptions, assess materiality and risk, obtain authorised decisions and retain a clear audit trail before closure."],answerIndex:3,explanation:"Unresolved differences require transparent assessment and authorised handling, not concealed adjustments."}
+    ],
+    [
+      {id:"accounting-p1",prompt:"A study compares two digital bookkeeping control models. Which outcome set best supports a rigorous evaluation?",options:["Error rates, reconciliation time, exception resolution, audit-trail completeness and user workload, with context and limitations recorded.","Software subscription price only.","Number of menu items in the application.","Positive comments from the implementation vendor."],answerIndex:0,explanation:"A balanced evaluation measures control effectiveness and operational impact rather than product features alone."},
+      {id:"accounting-p2",prompt:"A researcher analyses anonymised small-business ledger data. What safeguards remain necessary?",options:["None, because names were removed.","Confirm lawful access and purpose, assess re-identification risk, minimise fields, secure data and define retention and reporting controls.","Publish raw transaction descriptions.","Keep every extract indefinitely."],answerIndex:1,explanation:"Removing names does not eliminate re-identification or confidentiality risks; data governance remains essential."}
+    ]
+  ];
+
+  const cadBasicsStageQuestions: AcademyCourse["questions"][] = [
+    [
+      {id:"cad-c1",prompt:"A technical drawing must represent a part at a scale of 1:2. What does this mean?",options:["The drawing length is half the corresponding real-world length.","The drawing length is twice the real-world length.","One drawing unit always equals one metre.","The part has half its actual thickness."],answerIndex:0,explanation:"A 1:2 scale represents the object at half size; dimensions must still communicate the intended real measurements."},
+      {id:"cad-c2",prompt:"Why should dimensions be added to a CAD drawing rather than relying on visual appearance?",options:["Dimensions make the file smaller.","They communicate measurable sizes and locations for manufacture or inspection.","They replace all geometry.","They guarantee the model has no errors."],answerIndex:1,explanation:"Dimensions provide explicit design information that cannot be inferred reliably from screen appearance."}
+    ],
+    [
+      {id:"cad-d1",prompt:"A sketch changes shape unexpectedly when one line is moved. What CAD concept helps control the intended geometry?",options:["Random colour assignment.","A larger title block.","Geometric constraints and dimensions that define relationships.","Exporting the sketch as a bitmap."],answerIndex:2,explanation:"Constraints encode geometric relationships so edits preserve design intent."},
+      {id:"cad-d2",prompt:"A repeated fastener appears in many places in an assembly drawing. What is the benefit of using a reusable block or component?",options:["It prevents all future design errors.","It removes the need for dimensions.","It makes revision history unnecessary.","It supports consistent reuse and makes coordinated updates easier."],answerIndex:3,explanation:"Reusable components reduce duplication and support consistent changes across a design."}
+    ],
+    [
+      {id:"cad-g1",prompt:"A manufactured part fails inspection even though the CAD model looks correct. What should the engineer compare?",options:["The drawing dimensions and tolerances, units, datum scheme, revision and inspection method against the approved requirements.","Only the screen colour.","The file name alone.","The number of layers."],answerIndex:0,explanation:"Verification must connect the released definition and tolerances to the actual inspection method and requirements."},
+      {id:"cad-g2",prompt:"A 2D drawing was updated but the associated 3D model was not. What is the main risk?",options:["The file will automatically reconcile itself.","The drawing and model may represent different revisions; establish the authoritative source and update and verify linked deliverables.","The model becomes more accurate.","Only the print scale is affected."],answerIndex:1,explanation:"Uncontrolled divergence between model and drawing can lead to incorrect manufacture or review."}
+    ],
+    [
+      {id:"cad-m1",prompt:"Two enclosure designs meet dimensional requirements but differ in assembly time and service access. What should a design review compare?",options:["Only the rendered appearance.","Only the number of CAD layers.","Assembly sequence, tolerances, access for maintenance, manufacturing constraints, cost and safety implications.","Which model was created first."],answerIndex:2,explanation:"Design selection should evaluate the full lifecycle and practical constraints, not appearance alone."},
+      {id:"cad-m2",prompt:"Several engineers edit the same CAD project. Which revision-control practice is most reliable?",options:["Use filenames such as final-final-new.","Overwrite the shared file without recording changes.","Send untracked copies by personal email.","Use controlled check-in, revision identifiers, change descriptions and review of dependent drawings."],answerIndex:3,explanation:"Traceable revisions make design changes reviewable and help keep related deliverables aligned."}
+    ],
+    [
+      {id:"cad-p1",prompt:"A doctoral project proposes a new method for checking CAD model conformity. What evidence is needed to support a contribution?",options:["A defined validation problem, comparison with established methods, repeatable test cases, error measures and transparent limitations.","A new tool name only.","A single successful screenshot.","A claim that the method is universally accurate."],answerIndex:0,explanation:"A research contribution requires a defined gap and repeatable evidence against credible comparison methods."},
+      {id:"cad-p2",prompt:"A simulation predicts a component will withstand a load, but the model omits material variation and boundary-condition uncertainty. What should the researcher conclude?",options:["The prediction proves the component is safe.","The omitted assumptions limit the conclusion; test sensitivity and validate against appropriate physical or reference evidence.","The uncertainties can be ignored because software produced the result.","The result should be reported without the model settings."],answerIndex:1,explanation:"Simulation conclusions are conditional on assumptions; uncertainty and validation must be addressed and disclosed."}
+    ]
+  ];
   const accountingQuestions: AcademyCourse["questions"] = [
     {id:"accounting-assessment-1",prompt:"A business owner contributes KES 50,000 to the business bank account. Which treatment best reflects the transaction?",options:["Record it as sales revenue because cash increased.","Record an increase in cash and a corresponding increase in owner's equity.","Record it as a supplier expense and reduce cash.","Record it as a customer receivable until an invoice is issued."],answerIndex:1,explanation:"An owner contribution increases the business asset (cash) and owner's equity; it is not revenue from customers."},
     {id:"accounting-assessment-2",prompt:"A customer pays KES 7,000 against an invoice of KES 12,000. What should the accounting package show after the receipt is correctly allocated?",options:["The invoice is fully settled and the extra KES 5,000 becomes income.","The receipt is recorded as a new sale and the original invoice remains unchanged.","The customer receivable is reduced by KES 7,000 and KES 5,000 remains outstanding.","The invoice should be deleted and recreated for KES 5,000."],answerIndex:2,explanation:"Allocating a partial receipt against the correct invoice reduces the receivable by the amount received and leaves the unpaid balance visible."},
