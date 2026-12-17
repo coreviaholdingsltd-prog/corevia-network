@@ -350,24 +350,15 @@ export default function AcademyPage() {
 
   const normalizedSearch = searchQuery.trim().toLocaleLowerCase();
   const visibleCourses = courses.filter((course) => {
-    const matchesType = catalogFilter === "all" ||
-      (catalogFilter === "programmes" ? course.isProgrammeStage : !course.isProgrammeStage);
-    const matchesSearch = !normalizedSearch ||
+    const matchesType =
+      catalogFilter === "all" ||
+      (catalogFilter === "programmes" ? true : !course.isProgrammeStage);
+    const matchesSearch =
+      !normalizedSearch ||
       [course.title, course.category, course.description, course.programmeLevel ?? ""]
         .some((value) => value.toLocaleLowerCase().includes(normalizedSearch));
     return matchesType && matchesSearch;
   });
-
-  const programmeShelves = Array.from(
-    visibleCourses.filter((course) => course.isProgrammeStage).reduce((groups, course) => {
-      const key = course.pathwayId || course.title.split(" — ")[0] || course.id;
-      const group = groups.get(key) || { id: key, title: course.title.split(" — ")[0], courses: [] as Course[] };
-      group.courses.push(course);
-      groups.set(key, group);
-      return groups;
-    }, new Map<string, { id: string; title: string; courses: Course[] }>() ).values(),
-  ).map((shelf) => ({ ...shelf, courses: shelf.courses.sort((a, b) => (a.programmeOrder ?? 99) - (b.programmeOrder ?? 99)) }))
-    .sort((a, b) => a.title.localeCompare(b.title));
 
   const shortCourseMegaGroups = Array.from(
     visibleCourses.filter((course) => !course.isProgrammeStage).reduce((groups, course) => {
@@ -376,7 +367,7 @@ export default function AcademyPage() {
 
       if (/business|entrepreneur|financial|accounting|e-commerce|ecommerce|project management|procurement|supply chain/.test(searchable)) {
         group = { id: "business-enterprise", title: "Business & Enterprise", description: "Build business, money-management, enterprise and operational skills in one learning collection." };
-      } else if (/computer|digital|ict|office|spreadsheet|data analysis|cyber|online safety|internet|web development|programming|artificial intelligence|\bai\b|social media|digital marketing/.test(searchable)) {
+      } else if (/computer|digital|ict|office|spreadsheet|data analysis|cyber|online safety|internet|web development|programming|artificial intelligence|\\bai\\b|social media|digital marketing/.test(searchable)) {
         group = { id: "computer-digital", title: "Computer & Digital Skills", description: "Learn computer basics, office tools, spreadsheets, internet safety, AI, programming and digital work through one collection." };
       } else if (/leadership|communication|freelanc|career|professional|workplace/.test(searchable)) {
         group = { id: "career-professional", title: "Career & Professional Skills", description: "Develop communication, leadership and practical career skills." };
@@ -388,7 +379,7 @@ export default function AcademyPage() {
         group = { id: "technical", title: "Technical Skills", description: "Explore practical technical knowledge and safety awareness." };
       } else {
         const category = course.category || "General";
-        group = { id: `category-${category.toLocaleLowerCase().replace(/[^a-z0-9]+/g, "-")}`, title: `${category}`, description: `Related short courses in ${category.toLocaleLowerCase()}.` };
+        group = { id: `category-${category.toLocaleLowerCase().replace(/[^a-z0-9]+/g, "-")}`, title: category, description: `Related short courses in ${category.toLocaleLowerCase()}.` };
       }
 
       const existing = groups.get(group.id) || { ...group, courses: [] as Course[] };
@@ -399,11 +390,50 @@ export default function AcademyPage() {
   ).map((group) => ({ ...group, courses: group.courses.sort((a, b) => a.title.localeCompare(b.title)) }))
     .sort((a, b) => a.title.localeCompare(b.title));
 
-  const visibleCatalogueCount = catalogFilter === "programmes"
-    ? programmeShelves.length
-    : catalogFilter === "short"
-      ? shortCourseMegaGroups.length
-      : programmeShelves.length + shortCourseMegaGroups.length;
+  const parentProgrammeFor = (course: Course) => {
+    const searchable = `${course.id} ${course.title} ${course.category} ${course.description}`.toLocaleLowerCase();
+    if (/business|entrepreneur|financial|accounting|e-commerce|ecommerce|project management|procurement|supply chain/.test(searchable)) {
+      return { id: "business-enterprise", title: "Business & Enterprise", description: "Business, finance, enterprise and operational skills." };
+    }
+    if (/computer|digital|ict|office|spreadsheet|data analysis|cyber|online safety|internet|web development|programming|artificial intelligence|\\bai\\b|social media|digital marketing|graphic design|canva|pdf|cloud storage|microsoft 365|google workspace|libreoffice/.test(searchable)) {
+      return { id: "computer-digital", title: "Computer & Digital Skills", description: "One connected learning programme, with computer, software and digital-work short courses organised as topics." };
+    }
+    if (/leadership|communication|freelanc|career|professional|workplace/.test(searchable)) {
+      return { id: "career-professional", title: "Career & Professional Skills", description: "Communication, leadership and practical career skills." };
+    }
+    if (/literacy|numeracy|mathematics|english|study skills|science|social studies|citizenship/.test(searchable)) {
+      return { id: "foundational-learning", title: "Foundational Learning", description: "Reading, numeracy, communication and general learning skills." };
+    }
+    if (/agriculture|farming|agribusiness/.test(searchable)) {
+      return { id: "agriculture", title: "Agriculture & Agribusiness", description: "Agriculture, farming and agribusiness topics." };
+    }
+    if (/electrical|technical|engineering|tools|safety|cad|electronics|embedded/.test(searchable)) {
+      return { id: "technical", title: "Technical Skills", description: "Applied technical knowledge, engineering and safety topics." };
+    }
+    return { id: "general-skills", title: "General Skills", description: "Related practical learning topics." };
+  };
+
+  const programmeTopics = courses.filter((course) => !course.isProgrammeStage);
+  const programmeStages = courses.filter((course) => course.isProgrammeStage);
+  const programmeShelves = Array.from(
+    programmeTopics.reduce((groups, topic) => {
+      const parent = parentProgrammeFor(topic);
+      const stages = programmeStages
+        .filter((stage) => stage.pathwayId === topic.id)
+        .sort((left, right) => (left.programmeOrder ?? 99) - (right.programmeOrder ?? 99));
+      const existing = groups.get(parent.id) || { ...parent, courses: [] as { topic: Course; stages: Course[] }[] };
+      existing.courses.push({ topic, stages });
+      groups.set(parent.id, existing);
+      return groups;
+    }, new Map<string, { id: string; title: string; description: string; courses: { topic: Course; stages: Course[] }[] }>() ).values(),
+  ).map((group) => ({
+    ...group,
+    courses: group.courses.sort((left, right) => left.topic.title.localeCompare(right.topic.title)),
+  })).sort((left, right) => left.title.localeCompare(right.title));
+
+  const visibleCatalogueCount = catalogFilter === "short"
+    ? shortCourseMegaGroups.length
+    : programmeShelves.length;
 
   const activeCourseId = routeCourseId ?? expandedCourse;
   const selected = courses.find((course) => course.id === activeCourseId);
@@ -561,52 +591,58 @@ export default function AcademyPage() {
             )}
 
             <div className="space-y-10">
-              {(catalogFilter !== "short" ? programmeShelves : []).map((shelf) => {
-                const activeStage = shelf.courses.find((stage) => !stage.completion) ?? shelf.courses[shelf.courses.length - 1];
-                const course = activeStage;
-                return (
-                  <section key={shelf.id} className="rounded-2xl border border-white/10 bg-slate-900/65 p-3 sm:p-4">
-                    <div className="flex items-center justify-between gap-2">
-                      <h3 className="min-w-0 truncate text-sm font-bold text-white sm:text-base">{shelf.title}</h3>
-                      <span className="shrink-0 text-[10px] text-slate-500">5 stages</span>
+              {(catalogFilter !== "short" ? programmeShelves : []).map((shelf) => (
+                <section key={shelf.id} className="rounded-2xl border border-white/10 bg-slate-900/65 p-3 sm:p-4">
+                  <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
+                    <div>
+                      <h3 className="text-base font-bold text-white sm:text-lg">{shelf.title}</h3>
+                      <p className="mt-1 text-xs text-slate-400">{shelf.description}</p>
                     </div>
-                    <ol className="mt-2 flex gap-1 overflow-x-auto pb-1">
-                      {[
-                        ["01", "Certificate"], ["02", "Diploma"], ["03", "Degree"], ["04", "Masters"], ["05", "Doctoral prep"],
-                      ].map(([number, label]) => {
-                        const stage = shelf.courses.find((item) => item.programmeOrder === Number(number));
-                        const current = Boolean(stage && stage.id === activeStage?.id);
-                        return (
-                          <li key={number} className={`min-w-0 flex-1 rounded-md px-1.5 py-1.5 text-center ${stage?.completion ? "bg-emerald-400/10 text-emerald-200" : current ? "bg-cyan-300/15 text-cyan-100 ring-1 ring-cyan-300/30" : "bg-slate-950/70 text-slate-500"}`}>
-                            <span className="block text-[9px] font-bold">{number}</span><span className="block truncate text-[9px] font-semibold">{label}</span>
-                          </li>
-                        );
-                      })}
-                    </ol>
-                    {course && (
-                      <article className="mt-3 flex items-center gap-3 rounded-xl border border-white/10 bg-slate-950/70 p-3">
-                        <Image src={`/academy/course-illustrations/${course.id}.svg`} alt="" aria-hidden="true" width={72} height={72} className="h-14 w-14 shrink-0 rounded-lg border border-white/10 bg-slate-900 object-cover sm:h-16 sm:w-16" />
-                        <div className="min-w-0 flex-1">
-                          <div className="flex flex-wrap items-center gap-2"><span className="text-[10px] font-semibold text-cyan-300">{course.programmeLevel || "Programme"}</span><span className="text-[10px] text-amber-200">{money(course.priceKsh)}</span></div>
-                          <h4 className="mt-0.5 line-clamp-1 text-sm font-bold text-white">{course.title}</h4>
-                          <p className="mt-0.5 line-clamp-1 text-[11px] text-slate-400">{course.description}</p>
-                          {course.enrolled && <p className="mt-1 text-[10px] text-slate-500">{course.completion ? "Completed" : `${course.progressPercent}% complete`}</p>}
-                        </div>
-                        <button type="button" disabled={working === course.id || authRequired}
-                          onClick={() => {
-                            if (course.locked && course.prerequisiteCourseId) router.push(`/academy/study/${encodeURIComponent(course.prerequisiteCourseId)}`);
-                            else if (course.enrolled) router.push(`/academy/study/${encodeURIComponent(course.id)}`);
-                            else router.push(`/academy/study/${encodeURIComponent(course.id)}`);
-                          }}
-                          className="shrink-0 rounded-lg bg-cyan-300 px-3 py-2.5 text-[11px] font-extrabold text-slate-950 hover:bg-cyan-200 disabled:opacity-60">
-                          {working === course.id ? "Wait…" : course.locked ? "Continue previous" : course.enrolled ? (course.completion ? "View record" : "Continue") : "View course"}
-                        </button>
-                      </article>
-                    )}
-                  </section>
-                );
-              })}
-              {catalogFilter !== "programmes" && shortCourseMegaGroups.map((shelf) => (
+                    <span className="shrink-0 rounded-full bg-cyan-300/10 px-3 py-1 text-[10px] font-semibold text-cyan-200">{shelf.courses.length} topics</span>
+                  </div>
+                  <div className="divide-y divide-white/10">
+                    {shelf.courses.map(({ topic, stages }) => {
+                      const activeStage = stages.find((stage) => !stage.completion) ?? stages[stages.length - 1];
+                      const course = activeStage ?? topic;
+                      const stageLabels = ["Certificate", "Diploma", "Degree", "Masters", "Doctoral prep"];
+                      return (
+                        <article key={topic.id} className="py-3">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <h4 className="text-sm font-semibold text-white">{topic.title}</h4>
+                            <span className="text-[10px] text-slate-500">{stages.length ? "5-stage topic pathway" : "Short course"}</span>
+                          </div>
+                          <p className="mt-1 text-[11px] leading-5 text-slate-400">{topic.description}</p>
+                          {stages.length > 0 && (
+                            <ol className="mt-2 flex gap-1">
+                              {stageLabels.map((label, index) => {
+                                const stage = stages.find((item) => item.programmeOrder === index + 1);
+                                const current = Boolean(stage && stage.id === activeStage?.id);
+                                return (
+                                  <li key={label} className={`min-w-0 flex-1 rounded-md px-1 py-1.5 text-center ${stage?.completion ? "bg-emerald-400/10 text-emerald-200" : current ? "bg-cyan-300/15 text-cyan-100 ring-1 ring-cyan-300/30" : "bg-slate-950/70 text-slate-500"}`}>
+                                    <span className="block truncate text-[9px] font-semibold">{label}</span>
+                                  </li>
+                                );
+                              })}
+                            </ol>
+                          )}
+                          <div className="mt-2 flex items-center justify-between gap-3">
+                            <div className="min-w-0">
+                              <p className="text-[10px] text-amber-200">{money(course.priceKsh)} <span className="text-slate-500">· {course.lessonsCount} lessons</span></p>
+                              {course.enrolled && <p className="mt-0.5 text-[10px] text-slate-500">{course.completion ? "Topic stage completed" : `${course.progressPercent}% complete`}</p>}
+                            </div>
+                            <button type="button" disabled={working === course.id || authRequired}
+                              onClick={() => router.push(`/academy/study/${encodeURIComponent(course.id)}`)}
+                              className="shrink-0 rounded-lg bg-cyan-300 px-3 py-2 text-[11px] font-bold text-slate-950 hover:bg-cyan-200 disabled:opacity-60">
+                              {course.locked ? "Continue previous stage" : course.enrolled ? (course.completion ? "View record" : "Continue topic") : "Open topic"}
+                            </button>
+                          </div>
+                        </article>
+                      );
+                    })}
+                  </div>
+                </section>
+              ))}
+              {catalogFilter === "short" && shortCourseMegaGroups.map((shelf) => (
                 <section key={shelf.id} className="rounded-2xl border border-white/10 bg-slate-900/55 p-3 sm:p-4">
                   <div className="mb-2 flex items-center justify-between gap-2"><div className="min-w-0"><h3 className="text-sm font-bold text-white">{shelf.title}</h3><p className="mt-1 text-[11px] text-slate-400">{shelf.description}</p></div><span className="shrink-0 text-[10px] text-slate-500">{shelf.courses.length} topics</span></div>
                   <div className="divide-y divide-white/10">
