@@ -60,7 +60,7 @@ test("Preview URL is explicitly configured for the verified Corevia Preview depl
 });
 
 for (const route of publicRoutes) {
-  test(\`GET \${route} responds successfully on Preview without an auth redirect\`, { skip: !baseUrl }, async () => {
+  test("GET " + route + " responds successfully on Preview without an auth redirect", { skip: !baseUrl }, async () => {
     const target = new URL(route, baseUrl);
     const response = await fetch(target, {
       method: "GET",
@@ -72,12 +72,12 @@ for (const route of publicRoutes) {
     assert.equal(
       response.status,
       200,
-      \`\${route} returned HTTP \${response.status}; redirects are not followed so authentication or production redirects cannot look like a successful page check.\`
+      route + " returned HTTP " + response.status + "; redirects are not followed so authentication or production redirects cannot look like a successful page check."
     );
     assert.match(
       response.headers.get("content-type") ?? "",
       /text\/html/i,
-      \`\${route} did not return an HTML page\`
+      route + " did not return an HTML page"
     );
   });
 }
