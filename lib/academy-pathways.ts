@@ -1232,7 +1232,68 @@ const CYBERTECH_STAGE_QUESTIONS = productivityStageBank("cybertech", [
 ]
 ]);
 
-const assessmentQuestions = subject.id === "cybersecurity-for-computer-technicians"
+const ENGINEERING_DESIGN_STAGE_QUESTIONS = productivityStageBank("engdesign", [
+  [
+    ["What should a computer engineering design begin with?",["Clear requirements and constraints.","A final enclosure colour.","Unverified component purchases.","A marketing slogan."],0,"Requirements define the problem and acceptance criteria."],
+    ["What does a system block diagram communicate?",["Only the product price.","Major functional components and their interfaces.","Every source-code character.","The shipping route."],1,"Block diagrams communicate architecture and relationships."],
+    ["Why build a prototype?",["To avoid testing.","To explore feasibility and expose design issues early.","To certify a product automatically.","To replace requirements."],1,"Prototypes reduce uncertainty before full implementation."],
+  ],
+  [
+    ["Which makes a requirement testable?",["A vague phrase such as works well.","A measurable condition and acceptance threshold.","A preferred brand name.","An undocumented assumption."],1,"Measurable criteria enable objective verification."],
+    ["What should a test plan specify?",["Only the tester's name.","Objective, setup, procedure, expected result and evidence.","Unrelated features.","The project logo."],1,"A complete plan makes tests repeatable and traceable."],
+    ["A prototype fails a test. What should happen?",["Hide the result.","Record the failure, investigate its cause and update the design or test rationale.","Change the expected result after testing.","Ship without review."],1,"Documented failure analysis drives controlled improvement."],
+  ],
+  [
+    ["Why maintain requirements traceability?",["Link requirements to design elements and verification evidence.","Replace the bill of materials.","Store passwords.","Remove test cases."],0,"Traceability demonstrates that requirements are addressed and verified."],
+    ["What makes a useful engineering log entry?",["A memory written months later.","Date, configuration, method, observations, measurements and decisions.","Only the word successful.","An unlabelled photograph."],1,"Structured records support reproducibility and accountability."],
+    ["How should component tolerances be handled?",["Ignore them.","Check tolerance effects against design limits.","Assume nominal values always occur.","Select values randomly."],1,"Tolerance analysis checks whether variation can violate requirements."],
+  ],
+  [
+    ["A design review identifies a safety-related failure mode. What should happen?",["Close the issue to protect the schedule.","Assess risk, document mitigation and require verification.","Remove test evidence.","Transfer responsibility without records."],1,"Risk management must address safety before release."],
+    ["When is regression testing appropriate?",["After changes that may affect previously working functions.","Only before the first prototype.","Never after bug fixes.","Only when interface colours change."],0,"Regression tests detect unintended effects of changes."],
+    ["What makes a measurement credible?",["A value without units.","Suitable calibrated equipment, method, conditions and recorded uncertainty where relevant.","A guess from memory.","A screenshot without context."],1,"Measurement quality depends on equipment, method and traceable context."],
+  ],
+  [
+    ["What should a design verification report contain?",["A claim that all requirements passed regardless of results.","Pass/fail status, evidence, deviations and unresolved risks.","Only project cost.","Only the designer's opinion."],1,"Reports must reflect evidence and disclose limitations."],
+    ["A late change affects system interfaces. What is essential?",["Assume compatibility.","Assess impact, update controlled documents and repeat affected tests.","Delete revision history.","Skip stakeholder approval."],1,"Interface changes require traceable impact assessment and verification."],
+    ["What is the strongest basis for design release?",["A verbal assurance.","Approved requirements, verified tests, resolved critical risks and controlled documentation.","A polished prototype photo.","An arbitrary deadline."],1,"Release decisions should be evidence-based and authorised."],
+  ],
+]);
+
+const POWERBI_STAGE_QUESTIONS = productivityStageBank("powerbi", [
+  [
+    ["What is the first step in creating a Power BI report?",["Define the question and intended audience.","Choose the brightest chart.","Import every available file.","Publish without checking data."],0,"Reports should answer a defined question for a known audience."],
+    ["What is Power Query primarily used for?",["Transforming and preparing data.","Managing passwords.","Designing circuit boards.","Replacing source systems."],0,"Power Query supports repeatable data preparation."],
+    ["Why check column data types during import?",["They determine correct interpretation and calculations.","They change report branding.","They encrypt every table.","They remove the need for validation."],0,"Correct types prevent invalid date, arithmetic and relationship behaviour."],
+  ],
+  [
+    ["What is a relationship in a Power BI data model?",["A link between tables through related fields.","A chart colour setting.","A scheduled email.","A file compression option."],0,"Relationships connect tables for analysis."],
+    ["When should duplicate records be investigated?",["When they may distort counts or totals.","Only after publishing.","Never in a fact table.","Only when rows are coloured."],0,"Duplicates can distort analytical results and must be understood."],
+    ["What does a slicer allow a report user to do?",["Filter report data interactively.","Edit source database permissions.","Permanently redefine a measure.","Install Power BI."],0,"Slicers provide interactive filtering."],
+  ],
+  [
+    ["What is a DAX measure?",["A calculation evaluated in the current filter context.","A static image.","A source-file backup.","A user login."],0,"Measures calculate results dynamically in report context."],
+    ["Why use a star schema where appropriate?",["To organise fact and dimension tables for clearer analysis.","To decorate a dashboard.","To remove all keys.","To store presentation slides."],0,"Star schemas support understandable and efficient analytical models."],
+    ["What should be validated after a data transformation?",["Row counts, data types, key totals and sample records.","Only the report title.","The desktop wallpaper.","Nothing if refresh succeeds."],0,"Validation detects data loss and transformation errors."],
+  ],
+  [
+    ["A total changes unexpectedly after a slicer is selected. What should be investigated?",["Filter context, relationships and measure logic.","The monitor cable only.","The report font.","The keyboard layout."],0,"Filter context and model relationships govern measure results."],
+    ["What is a responsible way to share a report?",["Use approved workspace permissions and least-privilege access.","Publish confidential data publicly.","Share personal credentials.","Disable governance."],0,"Access controls protect report data."],
+    ["Why document refresh status and data limitations?",["To help users judge freshness and interpret results.","To make charts larger.","To avoid source validation.","To hide missing data."],0,"Transparency supports appropriate decisions."],
+  ],
+  [
+    ["How should a dashboard be assessed before release?",["Reconcile measures to trusted source totals and test filters, access and refresh.","Check only that it opens.","Add visuals regardless of purpose.","Assume imported data is accurate."],0,"Release validation checks accuracy, usability and governance."],
+    ["A report contains personal information. What is required?",["Apply data minimisation, authorised access and applicable privacy controls.","Share it publicly with a link.","Copy it into public samples.","Remove audit trails."],0,"Privacy and access controls apply throughout the reporting lifecycle."],
+    ["What is a sound performance improvement approach?",["Profile slow queries and model behaviour, then test targeted changes.","Delete measures at random.","Increase chart count.","Disable refresh monitoring."],0,"Evidence-led optimisation avoids unnecessary changes and preserves correctness."],
+  ],
+]);
+
+const assessmentQuestions = subject.id === "computer-engineering-design-testing"
+    ? ENGINEERING_DESIGN_STAGE_QUESTIONS[stageIndex] ?? sourceQuestions
+    : 
+    subject.id === "power-bi-data-visualisation"
+    ? POWERBI_STAGE_QUESTIONS[stageIndex] ?? sourceQuestions
+    : subject.id === subject.id === "cybersecurity-for-computer-technicians"
     ? CYBERTECH_STAGE_QUESTIONS[stageIndex] ?? sourceQuestions
     : subject.id === subject.id === "embedded-systems-microcontrollers"
     ? EMBEDDED_STAGE_QUESTIONS[stageIndex] ?? sourceQuestions
