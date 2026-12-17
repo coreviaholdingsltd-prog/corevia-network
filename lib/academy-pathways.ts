@@ -1119,7 +1119,98 @@ const NETWORKING_STAGE_QUESTIONS = productivityStageBank("network", [
   ]
 ]);
 
-const assessmentQuestions = subject.id === "computer-architecture-microprocessors"
+
+const EMBEDDED_STAGE_QUESTIONS = productivityStageBank("embedded", [
+  [
+    ["What is a microcontroller?", ["A compact integrated device containing a processor, memory and input/output peripherals.", "A monitor with a network cable.", "A storage-only device.", "A type of printer."], 0, "Microcontrollers integrate processing, memory and peripherals for embedded control."],
+    ["What is an actuator used for in an embedded system?", ["To store source code.", "To produce a physical action such as movement or switching.", "To assign IP addresses.", "To display source files."], 1, "Actuators convert control signals into physical action."],
+    ["Which device commonly measures a physical quantity for a controller?", ["A speaker.", "A heatsink.", "A sensor.", "A keyboard shortcut."], 2, "Sensors provide measurements such as temperature, light or pressure."]
+  ],
+  [
+    ["Why is a pull-up or pull-down resistor used with a digital input?", ["To increase processor clock speed.", "To replace the input pin.", "To store program memory.", "To establish a defined logic level when the input is otherwise undriven."], 3, "Pull resistors prevent floating input states."],
+    ["What does pulse-width modulation (PWM) control?", ["The average power delivered by varying a signal's duty cycle.", "The physical size of a circuit board.", "The IP address of a device.", "The amount of flash memory installed."], 0, "PWM varies the proportion of each period that a signal is active."],
+    ["What is firmware?", ["A type of external monitor.", "Software stored on a device that controls its operation.", "A network cable standard.", "A mechanical switch."], 1, "Firmware provides low-level control for embedded hardware."]
+  ],
+  [
+    ["An embedded sensor gives occasional extreme readings. What is a sensible first response?", ["Increase actuator power.", "Ignore all sensor values.", "Check wiring, supply stability, sampling, calibration and filtering.", "Erase the firmware without recording it."], 2, "Systematic checks distinguish sensor, electrical and software causes."],
+    ["Why is a watchdog timer useful?", ["It increases display resolution.", "It stores user documents.", "It prevents every possible software defect.", "It can reset or recover a system if expected software activity stops."], 3, "A watchdog can help recover from certain software hangs."],
+    ["What should be considered when selecting a microcontroller for a project?", ["Required I/O, memory, performance, power, interfaces, toolchain and operating environment.", "Only the board colour.", "Only the brand name.", "The size of the user's monitor."], 0, "Selection should follow functional and environmental requirements."]
+  ],
+  [
+    ["A battery-powered embedded device must operate for a year. What design approach is appropriate?", ["Keep all peripherals active continuously.", "Measure duty cycle and power use, then optimise sleep modes, sensing and communication.", "Choose the highest clock speed by default.", "Ignore battery ageing."], 1, "Energy budgeting and measurement guide low-power design."],
+    ["Why should embedded firmware use explicit fault states and safe defaults?", ["To make debugging impossible.", "To hide failures from operators.", "To reduce unsafe behaviour when inputs or components fail.", "To avoid documenting system behaviour."], 2, "Fail-safe behaviour helps keep a system within safe operating limits."],
+    ["What is important before updating firmware on deployed devices?", ["Update every device simultaneously without a recovery path.", "Disable authentication.", "Delete the previous release.", "Verify compatibility, authenticity, rollback strategy and staged deployment."], 3, "Controlled, authenticated updates reduce the risk of bricking or compromise."]
+  ],
+  [
+    ["A doctoral project evaluates a real-time embedded controller. Which evidence is strongest?", ["Measure latency, jitter, resource use and failure behaviour across representative workloads.", "Report only nominal clock frequency.", "Test one input once.", "Omit timing assumptions."], 0, "Real-time claims require measured timing behaviour and workload context."],
+    ["How should a researcher validate a simulated embedded control model?", ["Assume simulation guarantees field performance.", "Compare model predictions with calibrated hardware tests and disclose model limits.", "Hide mismatches.", "Change test conditions until results agree."], 1, "Hardware validation tests the assumptions and limits of simulation."],
+    ["An embedded prototype could affect physical safety. What is required?", ["Release it directly to the public.", "Rely only on informal user feedback.", "Conduct hazard analysis, independent review and controlled verification before deployment.", "Disable all protective mechanisms."], 2, "Safety-related systems need formal risk controls and verification."]
+  ]
+]);
+
+const PYTHON_STAGE_QUESTIONS = productivityStageBank("python", [
+  [
+    ["Which Python statement displays text in the console?", ["print().", "showtext().", "echo_screen().", "displayline()."], 0, "The print function writes output to the standard output stream."],
+    ["Which of these is a valid Python variable assignment?", ["5 = score", "score = 5", "int score := five", "let score equals 5"], 1, "Python assigns a value to a name with the equals operator."],
+    ["Which data type represents True or False?", ["str.", "list.", "bool.", "dict."], 2, "The bool type represents Boolean truth values."]
+  ],
+  [
+    ["Which structure is used to make a decision based on a condition?", ["import.", "return.", "class.", "if/elif/else."], 3, "Conditional statements select a path based on an expression."],
+    ["What does len([4, 7, 9]) return?", ["3.", "2.", "4.", "20."], 0, "The list contains three elements."],
+    ["Which loop is commonly used to iterate over each item in a list?", ["switch.", "for.", "repeat-until.", "case."], 1, "A for loop iterates over items in an iterable."]
+  ],
+  [
+    ["What is the purpose of a Python function?", ["To make every variable global.", "To prevent code reuse.", "To package reusable behaviour that can accept inputs and return results.", "To replace all data structures."], 2, "Functions organise reusable operations and clarify program structure."],
+    ["What is a dictionary in Python?", ["An ordered sequence of characters only.", "A numeric loop counter.", "A file extension.", "A mapping of keys to values."], 3, "Dictionaries associate keys with values."],
+    ["Why should a program handle exceptions?", ["To respond to expected or unexpected runtime errors in a controlled way.", "To guarantee no bug can occur.", "To hide every error permanently.", "To avoid validating input."], 0, "Exception handling allows controlled recovery or clear failure reporting."]
+  ],
+  [
+    ["A team maintains a growing Python application. Which practice improves maintainability?", ["Put all code in one huge function.", "Use modules, clear interfaces, type hints where useful, tests and consistent style.", "Avoid version control.", "Use unexplained global state everywhere."], 1, "Modularity, testing and clear conventions support maintainable software."],
+    ["What is a unit test intended to verify?", ["The entire internet connection.", "The visual appearance of a keyboard.", "A small, isolated unit of program behaviour.", "The computer's physical dimensions."], 2, "Unit tests check focused behaviour, often for a function or method."],
+    ["A script reads a CSV file containing untrusted input. What should it do?", ["Execute cell contents as code.", "Assume every row is valid.", "Store credentials in the output.", "Validate fields, handle malformed rows and avoid unsafe interpretation."], 3, "Input validation and safe parsing reduce errors and security risks."]
+  ],
+  [
+    ["A doctoral study compares Python data-processing methods. What is a sound experimental design?", ["Use representative datasets, defined metrics, controlled environments and repeated runs.", "Compare different datasets and hardware without disclosure.", "Publish only the fastest run.", "Ignore memory use and correctness."], 0, "Fair performance studies need comparable workloads, accuracy checks and repeatability."],
+    ["How should researchers make a Python analysis reproducible?", ["Share private credentials.", "Record code version, dependencies, data provenance, parameters and execution environment.", "Omit preprocessing steps.", "Round results until they match."], 1, "A reproducible workflow documents software, data and analytical choices."],
+    ["A Python model produces biased outcomes for a user group. What is the responsible next step?", ["Deploy without review.", "Hide the evaluation results.", "Investigate data and model causes, assess impact and document mitigation and limitations.", "Remove the test group."], 2, "Responsible evaluation investigates disparities and their causes before deployment."]
+  ]
+]);
+
+const LINUX_STAGE_QUESTIONS = productivityStageBank("linux", [
+  [
+    ["Which command commonly lists files in the current Linux directory?", ["ls.", "pwd.", "whoami.", "date."], 0, "The ls command lists directory entries."],
+    ["What does pwd display?", ["The current user's password.", "The present working directory.", "The process memory limit.", "The network gateway."], 1, "pwd prints the current directory path."],
+    ["Which command changes the current directory?", ["grep.", "cat.", "cd.", "chmod."], 2, "cd changes the shell's current working directory."]
+  ],
+  [
+    ["What does the command mkdir projects do?", ["Delete the projects directory.", "Display the directory contents.", "Move to the home directory.", "Create a directory named projects in the current location."], 3, "mkdir creates directories."],
+    ["Which command is commonly used to display a text file's contents?", ["cat.", "chmod.", "kill.", "ip."], 0, "cat outputs file contents to standard output."],
+    ["What does a leading ./ mean in a relative path?", ["The filesystem root.", "A path relative to the current directory.", "The parent directory.", "The user's home directory."], 1, "./ refers to the current directory."]
+  ],
+  [
+    ["What does chmod change?", ["The system's DNS records.", "The computer's CPU model.", "File or directory permission bits.", "The file's actual contents."], 2, "chmod modifies access permissions."],
+    ["Why should sudo be used carefully?", ["It makes all commands reversible.", "It only changes text colour.", "It disables authentication permanently.", "It can run commands with elevated privileges and increase the impact of mistakes."], 3, "Elevated privileges should be limited to necessary, understood operations."],
+    ["Which command can help find matching text in files?", ["grep.", "reboot.", "mount.", "passwd."], 0, "grep searches input for lines matching a pattern."]
+  ],
+  [
+    ["A Linux server is running slowly. Which first diagnostic approach is most useful?", ["Delete logs immediately.", "Inspect CPU, memory, disk and process activity with appropriate monitoring tools.", "Restart repeatedly without recording symptoms.", "Disable all services."], 1, "Evidence from system resource and process inspection guides diagnosis."],
+    ["Why are file ownership and permissions important on a multi-user server?", ["They increase network speed.", "They replace backups.", "They control which users and groups can access or modify resources.", "They encrypt every file automatically."], 2, "Ownership and permissions support least-privilege access control."],
+    ["Before running a shell script obtained from an unknown source, what should be done?", ["Run it as root immediately.", "Pipe it directly into a privileged shell.", "Disable security monitoring.", "Inspect its contents and provenance, test safely and limit privileges."], 3, "Review and sandbox untrusted scripts before execution."]
+  ],
+  [
+    ["A doctoral study analyses Linux service reliability. Which methodology is strongest?", ["Define service-level outcomes, collect controlled telemetry and compare changes against documented baselines.", "Count reboots only.", "Exclude failed experiments.", "Change several variables without recording them."], 0, "Reliable operational research requires defined metrics and traceable experiments."],
+    ["How should system logs be handled when they may contain personal information?", ["Publish them publicly by default.", "Restrict access, minimise or redact personal data and follow retention policy.", "Collect authentication secrets for analysis.", "Keep all records indefinitely."], 1, "Logs can contain sensitive information and require privacy controls."],
+    ["A researcher proposes a kernel or system configuration change on a production host. What is appropriate?", ["Apply it immediately to every host.", "Disable recovery mechanisms.", "Use a test environment, change approval, backups and a verified rollback plan.", "Ignore compatibility and security impact."], 2, "Controlled change management protects availability and recoverability."]
+  ]
+]);
+
+const assessmentQuestions = subject.id === "embedded-systems-microcontrollers"
+    ? EMBEDDED_STAGE_QUESTIONS[stageIndex] ?? sourceQuestions
+    : subject.id === "python-programming-fundamentals"
+      ? PYTHON_STAGE_QUESTIONS[stageIndex] ?? sourceQuestions
+      : subject.id === "linux-command-line-essentials"
+        ? LINUX_STAGE_QUESTIONS[stageIndex] ?? sourceQuestions
+        : subject.id === "computer-architecture-microprocessors"
     ? ARCHITECTURE_STAGE_QUESTIONS[stageIndex] ?? sourceQuestions
     : subject.id === "electronics-fundamentals-computer-engineering"
       ? ELECTRONICS_STAGE_QUESTIONS[stageIndex] ?? sourceQuestions
