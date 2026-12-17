@@ -1034,7 +1034,98 @@ const DIGITAL_LOGIC_STAGE_QUESTIONS = productivityStageBank("logic", [
   ]
 ]);
 
-const assessmentQuestions = subject.id === "computer-hardware-fundamentals"
+
+const ARCHITECTURE_STAGE_QUESTIONS = productivityStageBank("arch", [
+  [
+    ["What is the main role of a CPU register?", ["Hold a small amount of data or control information for immediate processor use.", "Store files permanently.", "Display graphics.", "Provide network connectivity."], 0, "Registers are very fast storage locations used directly by the processor."],
+    ["What does an instruction set describe?", ["The computer's screen resolution.", "The operations and instruction formats a processor can execute.", "The size of the power supply.", "The number of installed applications."], 1, "An instruction set architecture defines the processor-visible instructions and behaviour."],
+    ["Which component commonly connects the processor to main memory?", ["A printer driver.", "A cooling fan.", "A memory interface or controller.", "A keyboard switch."], 2, "The memory interface manages communication between processor and memory."]
+  ],
+  [
+    ["What is the purpose of the program counter?", ["Store the user's documents.", "Measure CPU temperature.", "Count network packets only.", "Hold the address associated with the next instruction to be fetched."], 3, "The program counter tracks instruction sequencing."],
+    ["Why is cache memory used?", ["To keep frequently accessed data closer to the processor and reduce average access time.", "To replace every storage device.", "To provide electrical isolation.", "To increase monitor refresh rate."], 0, "Caches exploit locality to reduce memory access latency."],
+    ["What does an interrupt allow a processor to do?", ["Permanently stop executing instructions.", "Respond to an event that requires attention.", "Erase its registers.", "Convert all data to analogue signals."], 1, "Interrupts provide a mechanism for handling events and exceptions."]
+  ],
+  [
+    ["What is a key distinction between an ISA and a microarchitecture?", ["They are always identical.", "An ISA describes the physical chip layout only.", "The ISA defines the programmer-visible contract; microarchitecture is an implementation of it.", "Microarchitecture defines application licensing."], 2, "Different microarchitectures can implement the same ISA."],
+    ["Why can pipelining improve processor throughput?", ["It eliminates all hazards.", "It makes each instruction require no energy.", "It removes the need for memory.", "It overlaps stages of multiple instructions."], 3, "Pipelining overlaps instruction processing, although hazards can limit gains."],
+    ["A branch misprediction occurs. What is a likely consequence?", ["Speculatively processed work may be discarded and the pipeline redirected.", "The hard disk is automatically formatted.", "The CPU permanently loses its instruction set.", "The monitor disconnects."], 0, "A wrong prediction can require flushing incorrect speculative work."]
+  ],
+  [
+    ["An engineering team compares two processor designs. Which evaluation is most meaningful?", ["Compare clock speed alone.", "Use representative workloads and report performance, power, memory behaviour and test conditions.", "Compare different workloads and omit the differences.", "Choose the design with the largest model number."], 1, "Architecture trade-offs require workload-aware and reproducible measurements."],
+    ["Why is memory consistency important in multicore systems?", ["It controls screen brightness.", "It determines the size of the keyboard.", "It defines how memory operations by different cores become observable.", "It prevents all cache misses."], 2, "Memory consistency models specify ordering and visibility of shared-memory operations."],
+    ["A processor design fails a timing constraint. What is an appropriate engineering response?", ["Hide the failing path.", "Increase the target frequency without analysis.", "Ignore setup and hold requirements.", "Analyse critical paths, constraints and implementation trade-offs before revising the design."], 3, "Timing closure requires evidence-based analysis of critical paths and constraints."]
+  ],
+  [
+    ["A doctoral study claims a new cache policy improves performance. What is essential?", ["Use representative benchmarks, suitable baselines, controlled configurations and statistical analysis.", "Report only the best run.", "Change workloads between policies.", "Ignore energy and memory overhead."], 0, "A robust claim requires fair comparisons, repeatability and uncertainty analysis."],
+    ["How should a researcher report an architectural simulator?", ["Only provide a screenshot.", "Document simulator version, configuration, assumptions, workloads and validation limits.", "Omit the model's limitations.", "Present simulated values as direct silicon measurements."], 1, "Simulation results depend on model assumptions and must be clearly distinguished from measurements."],
+    ["A novel processor design raises a security concern. What should the research team do?", ["Publish exploitable details without review.", "Dismiss the issue if benchmarks improve.", "Assess the threat, document mitigations and follow responsible disclosure and review processes.", "Remove all security tests."], 2, "Security analysis and responsible handling are part of sound architecture research."]
+  ]
+]);
+
+const ELECTRONICS_STAGE_QUESTIONS = productivityStageBank("electronics", [
+  [
+    ["What is the SI unit of electric current?", ["Ampere.", "Volt.", "Ohm.", "Watt-hour."], 0, "Electric current is measured in amperes."],
+    ["What does a resistor do in a basic circuit?", ["Generate software instructions.", "Oppose current flow and create a voltage drop.", "Store files.", "Measure network latency."], 1, "Resistance relates voltage and current according to Ohm's law for an ohmic component."],
+    ["What is the usual function of a diode?", ["Amplify every signal.", "Store magnetic data.", "Allow current more readily in one direction than the other.", "Convert all AC to a constant value without a circuit."], 2, "A diode is a polarity-dependent semiconductor device."]
+  ],
+  [
+    ["Using Ohm's law, what current flows through a 10-ohm resistor with 5 volts across it?", ["0.5 A.", "5 A.", "50 A.", "2 A."], 3, "I = V/R = 5/10 = 0.5 ampere."],
+    ["What is the main purpose of a capacitor in a simple circuit?", ["Store electrical energy in an electric field.", "Create source code.", "Increase resistance without limit.", "Measure distance."], 0, "A capacitor stores charge and energy in an electric field."],
+    ["Why is polarity important when connecting many electrolytic capacitors?", ["They work only with alternating current.", "Incorrect polarity can damage the component or create a safety hazard.", "Polarity changes the component into a resistor.", "It determines the computer's IP address."], 1, "Polarised capacitors must be connected according to their specified polarity."]
+  ],
+  [
+    ["What is the purpose of a pull-up resistor on a digital input?", ["Make the input permanently analog.", "Short the supply to ground.", "Provide a defined logic-high state when no active device pulls the line low.", "Increase processor clock frequency."], 2, "A pull-up prevents a floating input and establishes a default high level."],
+    ["What does an oscilloscope display?", ["Only the resistance printed on a component.", "A circuit's source code.", "The physical layout of a PCB.", "A measured signal, commonly voltage, as it varies over time."], 3, "An oscilloscope visualises time-varying electrical signals."],
+    ["Why should a learner use a current-limited low-voltage supply in an approved lab?", ["It helps limit fault current and reduces risk during supervised experiments.", "It guarantees no component can fail.", "It removes the need for supervision.", "It allows safe work on household mains."], 0, "Current limiting and low voltage reduce some risks but do not replace lab controls."]
+  ],
+  [
+    ["A sensor circuit gives noisy readings. Which approach is appropriate?", ["Increase supply voltage randomly.", "Check grounding, wiring, interference, filtering and measurement setup systematically.", "Remove all protective components.", "Ignore the sensor datasheet."], 1, "Noise diagnosis should consider the full signal chain and measurement conditions."],
+    ["What is the role of an analogue-to-digital converter?", ["Convert digital code into mechanical motion.", "Store data permanently.", "Sample an analogue signal and represent it as digital values.", "Route packets between networks."], 2, "An ADC quantises sampled analogue signals into digital representations."],
+    ["Before selecting a transistor for a switching circuit, what should be reviewed?", ["Only its package colour.", "Only the manufacturer's logo.", "The number of pins alone.", "Voltage/current ratings, switching characteristics, thermal limits and drive requirements."], 3, "Component selection must respect electrical and thermal operating limits."]
+  ],
+  [
+    ["A doctoral project evaluates a low-power sensor interface. Which methodology is strongest?", ["Define accuracy, bandwidth and power metrics; calibrate instruments; compare baselines under controlled conditions.", "Measure one sample and generalise to all devices.", "Ignore instrument uncertainty.", "Change test conditions between prototypes."], 0, "A rigorous experiment needs calibrated measurements and controlled comparisons."],
+    ["How should uncertainty in electronic measurements be handled?", ["Round every result to an arbitrary whole number.", "Report instrument specifications, calibration, repeatability and uncertainty propagation.", "Hide variation between readings.", "Assume every instrument is exact."], 1, "Measurement uncertainty is necessary for interpreting experimental results."],
+    ["A circuit experiment involves potentially hazardous energy. What is the proper research practice?", ["Allow untrained participants to improvise.", "Bypass interlocks to save time.", "Use formal risk assessment, approved facilities, trained supervision and documented controls.", "Treat protective equipment as optional."], 2, "Risk controls and competent supervision are mandatory for hazardous laboratory work."]
+  ]
+]);
+
+const NETWORKING_STAGE_QUESTIONS = productivityStageBank("network", [
+  [
+    ["What does a local area network (LAN) connect?", ["Devices within a limited local area such as an office or building.", "Every computer in the world as one private cable.", "Only satellites.", "Only mobile phone towers."], 0, "A LAN connects devices in a geographically limited area."],
+    ["What is an IP address used for?", ["Identify a keyboard layout.", "Address an interface for communication on an IP network.", "Measure CPU temperature.", "Encrypt every file automatically."], 1, "IP addressing enables packets to be delivered between network interfaces."],
+    ["Which device commonly forwards traffic between different IP networks?", ["A monitor.", "A USB hub.", "A router.", "A microphone."], 2, "Routers forward packets between networks based on routing information."]
+  ],
+  [
+    ["What service commonly translates domain names into IP addresses?", ["DHCP.", "FTP.", "NTP.", "DNS."], 3, "DNS resolves names to records such as IP addresses."],
+    ["What is the usual purpose of DHCP on a client network?", ["Automatically provide network configuration such as IP address, gateway and DNS server.", "Encrypt every wireless frame.", "Replace all routers.", "Convert websites into PDFs."], 0, "DHCP leases network configuration to clients."],
+    ["What does a subnet mask or prefix length identify?", ["The computer's screen size.", "Which bits represent the network portion of an IP address.", "The Wi-Fi password.", "The cable's physical length."], 1, "Subnetting separates network and host portions of an IP address."]
+  ],
+  [
+    ["A host can reach its default gateway but not an external IP address. What is a useful next diagnostic step?", ["Replace the monitor.", "Change every device's IP address.", "Check gateway routing, upstream connectivity and relevant firewall rules.", "Reinstall office software."], 2, "The evidence suggests local link and gateway reachability; investigate beyond that point."],
+    ["What is the main function of a VLAN?", ["Increase monitor resolution.", "Replace IP addressing.", "Guarantee encryption for all traffic.", "Logically segment a switched network into separate broadcast domains."], 3, "VLANs provide logical Layer 2 segmentation."],
+    ["Why is WPA2 or WPA3 preferable to an open Wi-Fi network?", ["It provides wireless link security and authentication mechanisms.", "It guarantees immunity from every attack.", "It removes the need for updates.", "It makes all devices anonymous."], 0, "Modern Wi-Fi security helps protect wireless communication but does not eliminate all risks."]
+  ],
+  [
+    ["A company plans a multi-site network. What should be established before selecting equipment?", ["Only the router brand.", "Requirements for users, applications, availability, security, capacity and growth.", "A single flat subnet for every location.", "A design with no monitoring."], 1, "Requirements-driven design supports scalability and service reliability."],
+    ["What is the benefit of network segmentation?", ["It eliminates all vulnerabilities.", "It makes every device publicly reachable.", "It can limit broadcast scope and help contain access and security risks.", "It removes the need for access controls."], 2, "Segmentation can reduce lateral movement and constrain traffic when correctly enforced."],
+    ["A network change causes intermittent outages. What is the best operational response?", ["Make more changes without records.", "Disable monitoring.", "Blame end users.", "Use change control, compare configuration baselines, review logs and prepare rollback."], 3, "Controlled changes and rollback plans reduce operational risk."]
+  ],
+  [
+    ["A doctoral study evaluates a new routing approach. What supports a credible performance claim?", ["Compare against suitable baselines using repeatable topologies, traffic models and latency, loss and throughput metrics.", "Test only one topology and omit its settings.", "Report only peak throughput.", "Change hardware and traffic patterns between runs."], 0, "Reproducible experiments require controlled conditions and multiple relevant metrics."],
+    ["How should a researcher handle network traces that may contain user data?", ["Publish raw traces without review.", "Minimise or anonymise data, obtain appropriate authorisation and restrict access.", "Collect passwords for completeness.", "Keep identifiable traces indefinitely."], 1, "Network telemetry can expose personal and confidential information."],
+    ["A proposed network architecture has a single point of failure. What should the design review consider?", ["Ignore it if the diagram is simple.", "Remove all monitoring.", "Assess failure impact and evaluate redundancy, failover behaviour and recovery objectives.", "Assume outages cannot happen."], 2, "Resilience requires explicit failure analysis and tested recovery behaviour."]
+  ]
+]);
+
+const assessmentQuestions = subject.id === "computer-architecture-microprocessors"
+    ? ARCHITECTURE_STAGE_QUESTIONS[stageIndex] ?? sourceQuestions
+    : subject.id === "electronics-fundamentals-computer-engineering"
+      ? ELECTRONICS_STAGE_QUESTIONS[stageIndex] ?? sourceQuestions
+      : subject.id === "computer-networking-engineering"
+        ? NETWORKING_STAGE_QUESTIONS[stageIndex] ?? sourceQuestions
+        : subject.id === "computer-hardware-fundamentals"
     ? HARDWARE_STAGE_QUESTIONS[stageIndex] ?? sourceQuestions
     : subject.id === "computer-maintenance-it-support"
       ? MAINTENANCE_STAGE_QUESTIONS[stageIndex] ?? sourceQuestions
