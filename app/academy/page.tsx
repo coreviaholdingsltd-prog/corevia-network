@@ -72,6 +72,16 @@ completedLessons: number;
   completion: Completion;
 };
 
+type ParentProgrammeSummary = {
+  programmeId: string;
+  stageCount: number;
+  completedStageCount: number;
+  activeStageCount: number;
+  totalLessons: number;
+  completedLessons: number;
+  progressPercent: number;
+};
+
 type AssessmentResult = {
   courseId: string;
   score: number;
@@ -107,6 +117,7 @@ export default function AcademyPage() {
     : "";
 
   const [courses, setCourses] = useState<Course[]>([]);
+  const [programmeSummaries, setProgrammeSummaries] = useState<Record<string, ParentProgrammeSummary>>({});
   const [catalogFilter] = useState<"programmes" | "short" | "all">("programmes");
   const [searchQuery, setSearchQuery] = useState("");
   const [memberName, setMemberName] = useState("Corevia member");
