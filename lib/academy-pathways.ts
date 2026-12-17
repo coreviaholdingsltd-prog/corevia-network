@@ -769,7 +769,108 @@ stageQuestion("study-p3","How should researchers report mixed intervention resul
 ]
 ];
 
-const assessmentQuestions = subject.id === "primary-science-environment"
+
+const productivityStageBank = (
+  prefix: string,
+  stages: [string, string[], number, string][][],
+): AcademyCourse["questions"][] =>
+  stages.map((items, stageIndex) =>
+    items.map(([prompt, options, answerIndex, explanation], questionIndex) =>
+      stageQuestion(prefix + "-" + (stageIndex + 1) + "-" + (questionIndex + 1), prompt, options, answerIndex, explanation),
+    ),
+  );
+
+const ONENOTE_STAGE_QUESTIONS = productivityStageBank("onenote", [
+  [
+    ["What is the best starting structure for class notes in OneNote?", ["Create a notebook, add relevant sections, then organise pages by topic.", "Put every note on one unlabelled page.", "Create a separate notebook for every sentence.", "Use page colour as the only organisation."], 0, "Notebooks, sections and pages provide a practical hierarchy."],
+    ["How can a learner quickly mark an action item in notes?", ["Delete the sentence.", "Apply a meaningful tag such as To Do and review tagged items.", "Change the notebook name.", "Move the page to the recycle bin."], 1, "Tags make important items easier to identify and retrieve."],
+    ["What should be checked before sharing a notebook?", ["Only the cover colour.", "Whether every page has a picture.", "The recipient, permission level and sensitivity of its contents.", "Whether the notebook has the longest title."], 2, "Sharing should follow least-privilege access and information sensitivity."]
+  ],
+  [
+    ["A project notebook is becoming difficult to navigate. What is the best improvement?", ["Add more unrelated sections.", "Rename every page 'Notes'.", "Delete older work without review.", "Use consistent section groups, descriptive page titles and a simple naming convention."], 3, "Consistent information architecture improves navigation and retrieval."],
+    ["A learner needs to find all notes tagged for follow-up. Which approach is suitable?", ["Use the tag summary/search and review matching tagged content.", "Read every page from the beginning.", "Create a new notebook.", "Sort pages only by background colour."], 0, "Tag search supports focused retrieval across notes."],
+    ["Two collaborators need different access to a notebook. What should the owner do?", ["Give both people full control by default.", "Assign permissions appropriate to each person's role and verify access.", "Publish the notebook publicly.", "Share the owner's account password."], 1, "Role-appropriate permissions reduce unnecessary exposure."]
+  ],
+  [
+    ["A research team wants traceable meeting decisions in OneNote. What structure is strongest?", ["Unstructured notes with no dates.", "One shared page overwritten after every meeting.", "Dated meeting pages with attendees, decisions, owners and due dates.", "Private notes stored only on one member's device."], 2, "Dated decision records preserve accountability and context."],
+    ["A notebook contains duplicate and outdated pages. What should an administrator do first?", ["Delete all pages immediately.", "Ignore the duplicates.", "Move everything into one section.", "Define retention rules, identify authoritative copies and archive or remove content carefully."], 3, "A controlled clean-up protects records and reduces ambiguity."],
+    ["How should a team evaluate whether its OneNote structure works?", ["Test representative retrieval tasks, gather user feedback and revise the taxonomy.", "Count page colours.", "Measure only notebook size.", "Assume the structure is effective because it was created."], 0, "Usability should be assessed against real retrieval needs."]
+  ],
+  [
+    ["An organisation is designing notebook governance across departments. What is essential?", ["Allow unrestricted public links.", "Set ownership, naming, access review, retention and recovery procedures.", "Let each team share passwords.", "Remove all metadata."], 1, "Governance requires clear accountability and lifecycle controls."],
+    ["Sensitive research notes are shared with an external reviewer. What is the safest practice?", ["Share the entire organisational notebook.", "Use a public link with no expiry.", "Share only the necessary material with controlled access and an agreed review period.", "Send credentials in the notebook."], 2, "Data minimisation and time-bounded access reduce disclosure risk."],
+    ["A department reports that users cannot consistently locate project records. What should be analysed?", ["Only the notebook theme.", "The number of emojis used.", "Whether users prefer paper.", "Search terms, metadata, naming patterns, permissions and information architecture."], 3, "Retrieval failures can arise from structure, metadata or access design."]
+  ],
+  [
+    ["A doctoral study proposes that structured digital notebooks improve team knowledge retention. What design is most defensible?", ["Define constructs, compare suitable groups or periods, collect validated measures and address confounders.", "Ask one colleague whether they like notebooks.", "Assume page counts measure learning.", "Publish selected positive comments only."], 0, "A credible study operationalises outcomes and addresses alternative explanations."],
+    ["What is required when research notes contain identifiable participant information?", ["Share them with all collaborators.", "Use approved lawful and ethical safeguards, access controls, minimisation and retention limits.", "Store them in a public notebook.", "Remove consent records."], 1, "Participant information requires ethical, privacy and security safeguards."],
+    ["How should a doctoral researcher report a notebook-based intervention with mixed results?", ["Report only improvements.", "Change the outcome measures after analysis.", "Present methods, outcomes, uncertainty, limitations and adverse findings transparently.", "Claim the intervention works for every context."], 2, "Transparent reporting distinguishes evidence from interpretation."]
+  ]
+]);
+
+const GOOGLE_WORKSPACE_STAGE_QUESTIONS = productivityStageBank("gworkspace", [
+  [
+    ["Which Google Workspace tool is primarily used to create and edit text documents?", ["Google Sheets.", "Google Docs.", "Google Slides.", "Google Forms."], 1, "Docs is the word-processing tool in Google Workspace."],
+    ["Where should a team store shared project files for managed access?", ["A personal downloads folder.", "A public social-media post.", "A shared Google Drive location with appropriate permissions.", "An email attachment sent to everyone."], 2, "Drive supports shared storage and permission management."],
+    ["What is a spreadsheet cell reference such as B3?", ["The column B and row 3 intersection.", "A document title.", "A slide number.", "A folder permission."], 0, "A cell is identified by its column and row."]
+  ],
+  [
+    ["A team wants several people to edit a proposal without emailing versions. What should it use?", ["Download separate copies.", "Share the Google Doc with named collaborators and suitable roles.", "Publish the document publicly.", "Share one account password."], 1, "Collaborative editing and role-based sharing reduce version conflicts."],
+    ["A formula should total values in cells C2 through C10. Which formula is appropriate?", ["=COUNT(C2:C10)", "=AVERAGE(C2:C10)", "=SUM(C2:C10)", "=MAX(C2:C10)"], 2, "SUM adds the numeric values in the specified range."],
+    ["A file contains confidential client information. What sharing setting is safest?", ["Anyone with the link can edit.", "Public on the web.", "Post the link in a public chat.", "Restrict access to named, authorised people and review their roles."], 3, "Restricted sharing follows least-privilege access."]
+  ],
+  [
+    ["A spreadsheet report contains inconsistent dates and duplicate records. What should an analyst do?", ["Validate formats, identify duplicates and document cleaning decisions before analysis.", "Delete rows at random.", "Hide the date column.", "Replace all dates with today's date."], 0, "Reproducible cleaning protects data integrity."],
+    ["A document needs review from several departments. Which workflow is strongest?", ["Allow anonymous public edits.", "Use comments, suggested edits, named reviewers and a controlled final approval.", "Create unrelated copies for each reviewer.", "Remove revision history."], 1, "A structured review workflow preserves accountability and change history."],
+    ["A team uses Drive folders for regulated records. What should be periodically checked?", ["Only folder colours.", "Whether files have long names.", "Membership, external sharing, ownership, retention and audit requirements.", "Whether every file is a PDF."], 2, "Access and lifecycle reviews help maintain governance."]
+  ],
+  [
+    ["An organisation is standardising Workspace across multiple business units. What is the best first governance step?", ["Enable public sharing everywhere.", "Allow unmanaged personal accounts for all records.", "Migrate everything without classification.", "Define data classification, identity, sharing, retention and administrator responsibilities."], 3, "A governance framework should precede broad deployment."],
+    ["A spreadsheet dashboard is used for management decisions. What improves reliability?", ["Document data sources, formulas, refresh timing, validation and limitations.", "Remove formula cells.", "Hide all assumptions.", "Use decorative charts without labels."], 0, "Decision-grade reporting requires traceability and transparent assumptions."],
+    ["A user accidentally exposes a sensitive Drive file. What is the appropriate response?", ["Ignore it if no one complains.", "Restrict access promptly, preserve relevant evidence, notify the responsible team and follow incident procedures.", "Delete the whole shared drive.", "Send the public link to more people."], 1, "Containment and established incident response reduce further exposure."]
+  ],
+  [
+    ["A doctoral project evaluates cloud collaboration and productivity. Which approach best supports a defensible conclusion?", ["Use only anecdotal praise.", "Assume more edits mean better outcomes.", "Use a justified design, validated measures, appropriate comparisons and transparent limitations.", "Exclude participants who disagree."], 2, "Research claims need sound measurement and methods."],
+    ["What should be addressed before transferring research data into a cloud workspace?", ["Only the account display name.", "Whether the folder has a custom icon.", "Whether collaborators prefer dark mode.", "Data residency and processor terms, consent, access, retention, security and institutional policy."], 3, "Cloud research workflows must meet legal, ethical and institutional requirements."],
+    ["How should a researcher handle an unexpected negative result in a Workspace-based study?", ["Report it with context, uncertainty and any protocol deviations.", "Remove it from the dataset without explanation.", "Rewrite the hypothesis after the fact and conceal the change.", "Publish only screenshots that support the claim."], 0, "Transparent reporting protects research integrity."]
+  ]
+]);
+
+const LIBREOFFICE_STAGE_QUESTIONS = productivityStageBank("libreoffice", [
+  [
+    ["Which LibreOffice application is designed mainly for word processing?", ["Calc.", "Writer.", "Impress.", "Base."], 1, "Writer is LibreOffice's word processor."],
+    ["Which application is used to build spreadsheets?", ["Draw.", "Writer.", "Calc.", "Impress."], 2, "Calc is the spreadsheet application."],
+    ["What is a key benefit of using styles in Writer?", ["Consistent formatting and easier document-wide updates.", "Every paragraph becomes an image.", "The document cannot be edited.", "It removes the need for headings."], 0, "Styles support consistency, navigation and maintainability."]
+  ],
+  [
+    ["A Writer document must have consistent chapter headings. What is the best method?", ["Format each heading with unrelated manual settings.", "Apply heading styles and adjust the style definitions.", "Insert screenshots of headings.", "Use spaces to align text."], 1, "Heading styles maintain consistency and support document navigation."],
+    ["A Calc sheet must calculate the total of D2 to D8. Which formula is correct?", ["=AVERAGE(D2:D8)", "=COUNT(D2:D8)", "=SUM(D2:D8)", "=MIN(D2:D8)"], 2, "SUM calculates the total across the selected range."],
+    ["A presentation is being prepared for a mixed audience. What improves accessibility?", ["Use tiny text and low contrast.", "Put all meaning in colour alone.", "Use decorative transitions on every slide.", "Use readable type, strong contrast, meaningful titles and concise content."], 3, "Accessible presentation design supports comprehension for more viewers."]
+  ],
+  [
+    ["A Calc workbook produces inconsistent totals after rows are added. What should be checked?", ["Formula ranges, relative and absolute references, data types and validation.", "Only the sheet tab colour.", "The computer wallpaper.", "Whether the file name is short."], 0, "Formula references and data quality determine calculation reliability."],
+    ["A team exchanges documents with users of other office suites. What is a sensible practice?", ["Assume every format preserves all features perfectly.", "Use appropriate open formats where practical and test exported files in the target application.", "Convert every document to an image.", "Remove all styles before sharing."], 1, "Interoperability should be verified, especially for complex formatting."],
+    ["An organisation needs reusable reports. What is the strongest approach?", ["Copy old reports without checking them.", "Use one uncontrolled file for all departments.", "Create governed templates with styles, versioning and clear ownership.", "Allow every user to redefine the official template."], 2, "Controlled templates improve consistency and maintenance."]
+  ],
+  [
+    ["A business is considering LibreOffice for a large deployment. What should its evaluation include?", ["Only the installation size.", "A decision based on one user's preference.", "Assume all macros and workflows are compatible.", "Pilot representative workflows, interoperability, accessibility, support, security and total cost."], 3, "A deployment decision should be based on operational evidence."],
+    ["A spreadsheet is used for financial reporting. What control is most important?", ["Documented formulas, protected input areas, validation, reconciliation and review.", "Hide every formula and assumption.", "Allow unrestricted edits to final figures.", "Use colour as the only validation."], 0, "Financial workbooks need traceable calculations and review controls."],
+    ["A document contains personal information and is sent outside the organisation. What should happen first?", ["Send the entire folder.", "Review necessity, redact where appropriate, verify recipient and use an approved secure channel.", "Upload it to a public file host.", "Remove the file extension."], 1, "Data minimisation and secure transfer reduce disclosure risk."]
+  ],
+  [
+    ["A doctoral study compares office-suite workflows across organisations. What is the strongest research design?", ["Select only organisations that already prefer one suite.", "Treat software popularity as proof of productivity.", "Define workflow outcomes, sampling, comparable tasks, analysis methods and confounding controls.", "Use unverified online comments as the only evidence."], 2, "A defensible comparison requires operationalised outcomes and suitable methods."],
+    ["How should a researcher make a Calc-based analysis reproducible?", ["Keep formulas undocumented.", "Manually overwrite intermediate results.", "Publish only a final chart.", "Preserve source data appropriately, document transformations, formulas, versions and assumptions."], 3, "Reproducibility depends on transparent data and analytical procedures."],
+    ["What is the correct response if a research workbook contains an error that changes a published result?", ["Correct the analysis, assess the impact, preserve an audit trail and issue a transparent correction.", "Silently replace the file.", "Ignore the error if it is inconvenient.", "Delete the original data."], 0, "Research integrity requires traceable correction and disclosure."]
+  ]
+]);
+
+const assessmentQuestions = subject.id === "onenote-digital-note-taking"
+    ? ONENOTE_STAGE_QUESTIONS[stageIndex] ?? sourceQuestions
+    : subject.id === "google-workspace-productivity"
+      ? GOOGLE_WORKSPACE_STAGE_QUESTIONS[stageIndex] ?? sourceQuestions
+      : subject.id === "libreoffice-productivity-suite"
+        ? LIBREOFFICE_STAGE_QUESTIONS[stageIndex] ?? sourceQuestions
+        : subject.id === "primary-science-environment"
     ? PRIMARY_SCIENCE_STAGE_QUESTIONS[stageIndex] ?? sourceQuestions
     : subject.id === "primary-social-studies-citizenship"
       ? SOCIAL_STUDIES_STAGE_QUESTIONS[stageIndex] ?? sourceQuestions
