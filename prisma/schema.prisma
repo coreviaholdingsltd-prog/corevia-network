@@ -365,7 +365,7 @@ model AcademyEnrollment {
   completion     AcademyCompletion?
   payments       AcademyPayment[]
   projectSubmissions AcademyProjectSubmission[]
-  programmeAccessGrants AcademyProgrammeAccessGrant[]
+  programmeAccessGrant  AcademyProgrammeAccessGrant?
 
   @@unique([userId, courseId])
   @@index([userId, status])
