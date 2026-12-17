@@ -1293,9 +1293,9 @@ const assessmentQuestions = subject.id === "computer-engineering-design-testing"
     : 
     subject.id === "power-bi-data-visualisation"
     ? POWERBI_STAGE_QUESTIONS[stageIndex] ?? sourceQuestions
-    : subject.id === subject.id === "cybersecurity-for-computer-technicians"
+    : subject.id === "cybersecurity-for-computer-technicians"
     ? CYBERTECH_STAGE_QUESTIONS[stageIndex] ?? sourceQuestions
-    : subject.id === subject.id === "embedded-systems-microcontrollers"
+    : subject.id === "embedded-systems-microcontrollers"
     ? EMBEDDED_STAGE_QUESTIONS[stageIndex] ?? sourceQuestions
     : subject.id === "python-programming-fundamentals"
       ? PYTHON_STAGE_QUESTIONS[stageIndex] ?? sourceQuestions
