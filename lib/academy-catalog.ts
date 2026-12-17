@@ -38,7 +38,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
     {
     id: "digital-foundations",
     title: "Digital Foundations",
-    category: "Digital & ICT Skills",
+    category: "Computer & Digital Skills",
     description: "Build safe, practical confidence using computers, the internet, and everyday digital tools.",
     level: "Foundation",
     priceKsh: 300,
@@ -227,7 +227,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
     {
     id: "business-essentials",
     title: "Business Essentials",
-    category: "Business & Entrepreneurship",
+    category: "Business & Enterprise",
     description: "Learn to identify a customer problem, estimate costs, set a basic price, and track cash flow.",
     level: "Beginner",
     priceKsh: 500,
@@ -415,7 +415,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
     {
     id: "ai-literacy-basics",
     title: "AI Literacy Basics",
-    category: "AI & Programming",
+    category: "Computer & Digital Skills",
     description: "Understand generative AI, write clearer prompts, and check outputs responsibly.",
     level: "Beginner",
     priceKsh: 500,
@@ -604,7 +604,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
     {
     id: "digital-marketing-social-media",
     title: "Digital Marketing & Social Media",
-    category: "Digital Marketing & Office Tools",
+    category: "Computer & Digital Skills",
     description: "Plan useful content, understand audiences, and measure the performance of digital campaigns.",
     level: "Intermediate",
     priceKsh: 750,
@@ -792,7 +792,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
     {
     id: "computer-office-skills",
     title: "Computer Basics & Microsoft 365",
-    category: "Digital & Office Skills",
+    category: "Computer & Digital Skills",
     description: "A complete beginner-to-practical computer course covering computer essentials and Microsoft 365: Word, Excel, PowerPoint, Outlook, Access, Teams, Project, Visio, Forms and OneDrive.",
     level: "Foundation",
     priceKsh: 300,
@@ -2285,7 +2285,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
     {
     id: "cybersecurity-online-safety",
     title: "Cybersecurity & Online Safety",
-    category: "Digital & ICT Skills",
+    category: "Computer & Digital Skills",
     description: "Recognise common online threats and protect accounts, devices, and personal information.",
     level: "Foundation",
     priceKsh: 300,
@@ -2473,7 +2473,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
     {
     id: "web-development-programming",
     title: "Web Development & Programming",
-    category: "AI & Programming",
+    category: "Computer & Digital Skills",
     description: "Learn how websites are structured, styled, and made interactive, with a beginner-friendly project workflow.",
     level: "Advanced",
     priceKsh: 1000,
@@ -2661,7 +2661,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
     {
     id: "financial-literacy-record-keeping",
     title: "Financial Literacy & Record Keeping",
-    category: "Business & Entrepreneurship",
+    category: "Business & Enterprise",
     description: "Understand budgeting, basic financial records, saving, and responsible money decisions.",
     level: "Beginner",
     priceKsh: 500,
@@ -2849,7 +2849,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
     {
     id: "entrepreneurship-business-planning",
     title: "Entrepreneurship & Business Planning",
-    category: "Business & Entrepreneurship",
+    category: "Business & Enterprise",
     description: "Turn a business idea into a simple plan with customer research, operations, costs, and milestones.",
     level: "Intermediate",
     priceKsh: 750,
@@ -3037,7 +3037,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
     {
     id: "ecommerce-online-selling",
     title: "E-commerce & Online Selling",
-    category: "Business & Entrepreneurship",
+    category: "Business & Enterprise",
     description: "Learn the basics of presenting products online, managing orders, and building buyer trust.",
     level: "Intermediate",
     priceKsh: 750,
@@ -3226,7 +3226,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
     {
     id: "leadership-communication",
     title: "Leadership & Communication",
-    category: "Professional & Technical Skills",
+    category: "Career & Professional Skills",
     description: "Practice clear workplace communication, teamwork, goal setting, and constructive feedback.",
     level: "Intermediate",
     priceKsh: 750,
@@ -3415,7 +3415,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
     {
     id: "freelancing-digital-careers",
     title: "Freelancing & Digital Careers",
-    category: "Learning Pathways",
+    category: "Career & Professional Skills",
     description: "Explore digital career options, prepare a portfolio, and approach clients professionally.",
     level: "Intermediate",
     priceKsh: 750,
@@ -4100,7 +4100,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
     {
     id: "foundational-english-communication",
     title: "Foundational English Communication",
-    category: "Communication",
+    category: "Foundational Learning",
     level: "Foundation",
     description: "Build confidence in everyday English speaking, listening, reading, and writing.",
     priceKsh: 300,
@@ -4348,7 +4348,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
     {
     id: "study-skills-learning-confidence",
     title: "Study Skills & Learning Confidence",
-    category: "Personal Development",
+    category: "General Skills",
     level: "Foundation",
     description: "Develop effective study habits, goal setting, revision, and time management.",
     priceKsh: 300,
@@ -4597,7 +4597,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
     {
     id: "primary-science-environment",
     title: "Primary Science & Environment",
-    category: "Science",
+    category: "Foundational Learning",
     level: "Foundation",
     description: "Explore basic scientific ideas, living things, health, and the environment.",
     priceKsh: 300,
@@ -4845,7 +4845,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
     {
     id: "primary-social-studies-citizenship",
     title: "Social Studies & Citizenship",
-    category: "Social Studies",
+    category: "Foundational Learning",
     level: "Foundation",
     description: "Understand communities, citizenship, responsibility, culture, and society.",
     priceKsh: 300,
@@ -5092,7 +5092,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
     {
     id: "agriculture-agribusiness",
     title: "Agriculture & Agribusiness",
-    category: "Agriculture",
+    category: "Agriculture & Agribusiness",
     level: "Foundation",
     description: "Explore farming practices, farm planning, markets, and agricultural enterprise.",
     priceKsh: 300,
@@ -5540,7 +5540,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
     {
     id: "project-management-fundamentals",
     title: "Project Management Fundamentals",
-    category: "Business",
+    category: "Business & Enterprise",
     level: "Foundation",
     description: "Learn project planning, task scheduling, budgeting, teamwork, and monitoring.",
     priceKsh: 300,
@@ -5764,7 +5764,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
     {
     id: "data-analysis-spreadsheet-skills",
     title: "Data Analysis & Spreadsheet Skills",
-    category: "Digital Skills",
+    category: "Computer & Digital Skills",
     level: "Foundation",
     description: "Practise spreadsheet organisation, formulas, tables, charts, and basic analysis.",
     priceKsh: 300,
@@ -5988,7 +5988,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
     {
     id: "procurement-supply-chain-fundamentals",
     title: "Procurement & Supply Chain Fundamentals",
-    category: "Business",
+    category: "Business & Enterprise",
     level: "Foundation",
     description: "Understand purchasing, supplier selection, inventory, logistics, and records.",
     priceKsh: 300,
@@ -6212,7 +6212,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
     {
     id: "ai-literacy-responsible-use",
     title: "AI Literacy & Responsible Use",
-    category: "Digital Skills",
+    category: "Computer & Digital Skills",
     level: "Foundation",
     description: "Understand artificial intelligence, practical applications, limitations, and responsible use.",
     priceKsh: 300,
@@ -6436,7 +6436,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
     {
     id: "research-methods-critical-thinking",
     title: "Research Methods & Critical Thinking",
-    category: "Personal Development",
+    category: "General Skills",
     level: "Foundation",
     description: "Develop research questions, evaluate evidence, identify bias, and communicate findings.",
     priceKsh: 300,
