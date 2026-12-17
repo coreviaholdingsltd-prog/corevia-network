@@ -21,14 +21,48 @@ const STAGES: ProgrammeStage[] = [
   { label: "PhD", learnerLabel: "Doctoral Research Preparation", priceKsh: 20000, focus: "original inquiry, research-gap identification, rigorous methodology, independent scholarship and contribution to knowledge", outcome: "develop and defend an original, evidence-led contribution while documenting ethics, limitations and reproducibility", project: "a substantial original research portfolio, thesis-style report, contribution statement and oral defence presentation", research: "map and critique prior scholarship, establish a defensible gap, justify a rigorous method and present a scrutinizable contribution", verb: "investigate, contribute and defend", depth: "doctoral-level originality, methodological rigour and independent scholarly contribution" },
 ];
 
-const UNIT_TITLES = [
-  "Disciplinary foundations and key concepts",
-  "Principles, methods and specialist tools",
-  "Application, analysis and problem-solving",
-  "Ethics, standards, risk and quality assurance",
-  "Independent project and evidence portfolio",
-  "Critical synthesis, communication and progression",
-];
+const STAGE_UNIT_TITLES: Record<ProgrammeStage["label"], string[]> = {
+  Certificate: [
+    "Essential vocabulary and first principles",
+    "Recognising core tools and safe procedures",
+    "Guided practice and routine task completion",
+    "Responsible use, privacy and basic quality checks",
+    "Demonstration of foundational subject skills",
+    "Reflection, communication and next learning steps",
+  ],
+  Diploma: [
+    "Technical concepts and operational workflows",
+    "Selecting tools, methods and work procedures",
+    "Independent application and systematic troubleshooting",
+    "Professional standards, risk controls and quality records",
+    "Applied casework and documented practical delivery",
+    "Evaluation, client communication and process improvement",
+  ],
+  Degree: [
+    "Disciplinary theory and analytical frameworks",
+    "Comparative methods, models and specialist resources",
+    "Complex case analysis and evidence-based decisions",
+    "Ethical reasoning, governance and methodological quality",
+    "Integrated applied project and research report",
+    "Critical evaluation, synthesis and scholarly communication",
+  ],
+  Masters: [
+    "Advanced concepts and specialist debates",
+    "Critical appraisal of methods and strategic approaches",
+    "Complex intervention design and systems evaluation",
+    "Research ethics, governance and advanced quality assurance",
+    "Strategic capstone, implementation and impact assessment",
+    "Critical synthesis, limitations and professional leadership",
+  ],
+  PhD: [
+    "Research foundations and the scholarly knowledge frontier",
+    "Original inquiry, theory construction and methodological choice",
+    "Research design, analysis and reproducibility",
+    "Research ethics, integrity and defensible scholarly practice",
+    "Original contribution, thesis development and validation",
+    "Contribution defence, dissemination and future research agenda",
+  ],
+};
 
 
 
@@ -70,7 +104,7 @@ function buildLessons(subject: AcademyCourse, stage: ProgrammeStage, stageIndex:
     ? sourceNotes[index % sourceNotes.length]
     : subject.description;
 
-  return UNIT_TITLES.map((unit, index) => {
+  return STAGE_UNIT_TITLES[stage.label].map((unit, index) => {
     const tailoredUnit = subjectCurriculum?.[index];
     const topic = tailoredUnit?.title || topics[index % topics.length];
     const unitEvidence = [0, 1, 2, 3, 4].map((offset) =>
