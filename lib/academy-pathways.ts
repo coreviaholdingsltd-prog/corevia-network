@@ -252,13 +252,102 @@ function buildQuestions(subject: AcademyCourse, stage: ProgrammeStage, stageInde
       {id:"co-p5",prompt:"What supports a credible contribution claim for a new collaborative-workflow governance framework?",options:["Derivation from literature and requirements, evaluation, empirical testing where appropriate and clear boundary conditions.","A name and diagram.","An undocumented novelty claim.","One colleague's feedback."],answerIndex:0,explanation:"A contribution needs a defensible gap, method, evaluation and stated limits."}
     ]
   ];
+
+  const cybersecurityStageQuestions: AcademyCourse["questions"][][] = [
+    [
+      {id:"cy-c1",prompt:"A message asks you to share a one-time login code. What is the safest response?",options:["Send it if the sender knows your name.","Never share the code; verify the request through the official service.","Post it in a support group.","Reply and ask for a discount."],answerIndex:1,explanation:"One-time codes are authentication secrets and should never be disclosed to another person."},
+      {id:"cy-c2",prompt:"Why should a phone receive security updates?",options:["They guarantee no attack can succeed.","They increase screen brightness.","They can fix known vulnerabilities and improve protection.","They remove the need for backups."],answerIndex:2,explanation:"Updates often correct known weaknesses; they are one layer of protection."},
+      {id:"cy-c3",prompt:"What is a strong first step when a suspicious link arrives?",options:["Pause and check the sender and destination independently without opening the link.","Open it quickly.","Forward it to everyone.","Enter a password to see whether it is genuine."],answerIndex:0,explanation:"Independent verification avoids interacting with a potentially harmful link."}
+    ],
+    [
+      {id:"cy-d1",prompt:"A small business has no written incident process. What should it create first?",options:["A list of staff passwords.","A plan assigning reporting contacts, containment steps, evidence handling and recovery responsibilities.","A public folder of customer records.","A rule to ignore alerts after hours."],answerIndex:1,explanation:"A simple, assigned incident process helps staff respond consistently."},
+      {id:"cy-d2",prompt:"Which control best reduces the impact of a compromised staff account?",options:["Shared administrator access.","Disabling all backups.","Least privilege, multi-factor authentication and prompt access revocation.","Using one password across the team."],answerIndex:2,explanation:"Layered identity and access controls reduce account misuse and limit its reach."},
+      {id:"cy-d3",prompt:"How should a team prioritise a list of security weaknesses?",options:["Fix them in alphabetical order.","Choose the easiest-looking item only.","Ignore business context.","Assess likelihood, impact, exposure and available mitigations, then document priorities."],answerIndex:3,explanation:"Risk-based prioritisation connects remediation to likely harm and context."}
+    ],
+    [
+      {id:"cy-g1",prompt:"A vulnerability scan reports a critical issue on a public-facing service. What should the analyst do?",options:["Validate the finding safely, assess exposure and business impact, then recommend a controlled remediation and retest.","Immediately delete production data.","Assume every scanner result is accurate.","Publish the system details."],answerIndex:0,explanation:"Validation and controlled remediation reduce false positives and operational risk."},
+      {id:"cy-g2",prompt:"Which evidence is most useful when evaluating whether phishing training works?",options:["Attendance alone.","A single promotional testimonial.","Repeated measures of reporting behaviour and simulation outcomes, with privacy and limitations considered.","The number of slides in the training."],answerIndex:2,explanation:"Effectiveness needs behavioural evidence and careful interpretation, not attendance alone."},
+      {id:"cy-g3",prompt:"An organisation has strong technical controls but no named owners. What is the key weakness?",options:["Too many backups.","Lack of accountability for operation, exceptions and review of controls.","Too much documentation.","A need to publish internal logs."],answerIndex:1,explanation:"Controls require accountable ownership and review to remain effective."}
+    ],
+    [
+      {id:"cy-m1",prompt:"A security programme reports fewer incidents but reporting has also fallen sharply. What is the strongest interpretation?",options:["Risk is certainly eliminated.","The programme is automatically successful.","Only antivirus counts matter.","The apparent improvement may reflect under-reporting; triangulate with independent indicators and reporting confidence."],answerIndex:3,explanation:"Outcome trends must be interpreted alongside reporting behaviour and independent evidence."},
+      {id:"cy-m2",prompt:"How should leadership evaluate a proposed enterprise security control?",options:["Compare risk reduction, implementation cost, operational impact, residual risk and measurable ownership.","Buy the most expensive tool.","Rely only on a vendor claim.","Avoid documenting assumptions."],answerIndex:0,explanation:"Governance decisions need transparent trade-offs and residual-risk ownership."},
+      {id:"cy-m3",prompt:"A third-party supplier cannot provide evidence for a critical control. What should the organisation do?",options:["Assume compliance.","Ignore the supplier relationship.","Record the assurance gap, assess exposure and require proportionate evidence or compensating measures.","Share customer credentials."],answerIndex:2,explanation:"Unverified supplier controls are an assurance gap that requires risk treatment."}
+    ],
+    [
+      {id:"cy-p1",prompt:"Which research design best evaluates whether a security awareness intervention reduces risky behaviour?",options:["Survey only the intervention designer.","Define behaviours and outcomes in advance, use an ethical comparison design and report confounders and limitations.","Select only favourable incidents.","Change measures after seeing results without disclosure."],answerIndex:1,explanation:"Predefined measures and transparent methods support credible evaluation."},
+      {id:"cy-p2",prompt:"A cybersecurity study proposes collecting identifiable employee activity logs. What is essential before collection?",options:["Publish raw logs.","Retain everything indefinitely.","Obtain appropriate approvals, minimise data, justify purpose and define access and retention safeguards.","Allow unrestricted access."],answerIndex:2,explanation:"Research involving identifiable activity requires ethical and privacy safeguards."},
+      {id:"cy-p3",prompt:"Two security studies reach different conclusions. What should a doctoral researcher examine?",options:["Differences in population, threat model, measures, context and method before drawing conclusions.","Discard one study automatically.","Choose the result that agrees with a hypothesis.","Claim universal certainty."],answerIndex:0,explanation:"Methodological and contextual differences can explain conflicting findings."}
+    ]
+  ];
+  const webDevelopmentStageQuestions: AcademyCourse["questions"][][] = [
+    [
+      {id:"web-c1",prompt:"Which HTML element is most appropriate for the main heading of a page?",options:["A semantic heading such as h1.","A random span with large text.","A screenshot of text.","An empty div."],answerIndex:0,explanation:"Semantic headings communicate document structure to browsers and assistive technology."},
+      {id:"web-c2",prompt:"What does CSS primarily control?",options:["Database passwords.","Page presentation, layout and visual styling.","The server's private keys.","The domain registration."],answerIndex:1,explanation:"CSS describes how HTML content is presented."},
+      {id:"web-c3",prompt:"What should a developer do before publishing a contact form?",options:["Assume it works because it looks correct.","Remove labels.","Test valid and invalid input, keyboard access and the response message.","Put secrets in browser code."],answerIndex:2,explanation:"Functional and accessibility testing is required beyond visual appearance."}
+    ],
+    [
+      {id:"web-d1",prompt:"A page looks good on a laptop but overflows on a phone. What is the best next step?",options:["Hide all content.","Test responsive layout at narrow widths and adjust flexible containers and media rules.","Require users to rotate every phone.","Replace text with images."],answerIndex:1,explanation:"Responsive layouts adapt content to different viewport sizes."},
+      {id:"web-d2",prompt:"A developer needs to store a private API key. Where should it be kept?",options:["In a public JavaScript bundle.","In a GitHub issue.","In an image filename.","In a protected server-side secret store or environment configuration."],answerIndex:3,explanation:"Secrets must not be exposed to client-side code or public repositories."},
+      {id:"web-d3",prompt:"A form accepts malformed data when browser validation is bypassed. What is required?",options:["Server-side validation and appropriate error handling.","A brighter submit button.","More placeholder text.","Disable all browser testing."],answerIndex:0,explanation:"Client-side validation improves usability but cannot replace server-side validation."}
+    ],
+    [
+      {id:"web-g1",prompt:"A page has low accessibility scores. Which evaluation is most complete?",options:["Check only the colour palette.","Use automated checks plus keyboard, semantic, contrast and assistive-technology testing, then fix issues and retest.","Ask only the developer.","Remove all images."],answerIndex:1,explanation:"Accessibility needs multiple methods; automated tools alone cannot detect every barrier."},
+      {id:"web-g2",prompt:"A JavaScript feature works locally but fails after deployment. What should be examined first?",options:["Change the page title.","Delete the repository.","Inspect deployment logs, environment differences, network requests and browser console errors.","Assume the user's device is faulty."],answerIndex:2,explanation:"Comparing runtime evidence helps isolate environment and integration failures."},
+      {id:"web-g3",prompt:"Which test gives the strongest confidence that a critical user journey works?",options:["A screenshot of the landing page.","A code comment.","A developer's verbal assurance.","An automated end-to-end test of the journey, complemented by edge-case and accessibility checks."],answerIndex:3,explanation:"End-to-end tests validate integrated behaviour while complementary tests cover other quality dimensions."}
+    ],
+    [
+      {id:"web-m1",prompt:"A team wants to improve web performance without harming accessibility. What is the best approach?",options:["Measure representative user journeys, identify bottlenecks and validate changes against performance and accessibility criteria.","Remove labels to reduce markup.","Load every asset immediately.","Optimise only for one developer's laptop."],answerIndex:0,explanation:"Evidence-led optimisation balances performance with usable and accessible experiences."},
+      {id:"web-m2",prompt:"A production release introduces a severe defect. Which release practice best limits harm?",options:["Disable monitoring.","Use a tested rollback or mitigation plan, communicate impact and preserve diagnostic evidence.","Delete issue reports.","Wait without assigning an owner."],answerIndex:1,explanation:"Controlled rollback and incident communication reduce user impact."},
+      {id:"web-m3",prompt:"How should a team choose a framework for a long-lived application?",options:["Follow social media popularity only.","Choose the newest framework automatically.","Evaluate requirements, maintainability, security, accessibility, team capability and lifecycle support.","Ignore migration cost."],answerIndex:2,explanation:"Technology choices should be justified against operational and user requirements."}
+    ],
+    [
+      {id:"web-p1",prompt:"Which study best evaluates a new web accessibility technique?",options:["Claim success from a single screenshot.","Define accessibility outcomes, recruit an appropriate sample ethically, compare against a baseline and report limitations.","Select only successful pages.","Change the criteria after testing."],answerIndex:1,explanation:"A transparent evaluation design supports reproducible and appropriately bounded claims."},
+      {id:"web-p2",prompt:"A research dataset contains user interaction logs. What is the priority?",options:["Publish identifiers.","Collect more data by default.","Minimise and protect personal data, establish lawful/ethical basis and define retention.","Share raw logs publicly."],answerIndex:2,explanation:"Privacy and research ethics must be designed into data collection."},
+      {id:"web-p3",prompt:"Two experiments report different performance results for the same technique. What should be compared?",options:["Hardware, network, workload, measurement method and participant context.","Only the paper titles.","Which author is more famous.","The colour of the charts."],answerIndex:0,explanation:"Experimental context and measurement methods affect whether results are comparable."}
+    ]
+  ];
+  const financialLiteracyStageQuestions: AcademyCourse["questions"][][] = [
+    [
+      {id:"fin-c1",prompt:"A person receives irregular weekly income. What is a sensible first budgeting step?",options:["Spend the highest week every week.","Estimate income conservatively and list essential costs and due dates.","Ignore small expenses.","Borrow to match a target budget."],answerIndex:1,explanation:"A conservative plan protects essentials when income changes."},
+      {id:"fin-c2",prompt:"Why should a receipt be kept after a purchase?",options:["It replaces a bank statement in every case.","It guarantees a refund.","It provides evidence to check the amount, date and purpose of a transaction.","It is a savings account."],answerIndex:2,explanation:"Receipts support record keeping and reconciliation."},
+      {id:"fin-c3",prompt:"What should you do before sharing a mobile-money PIN or one-time code?",options:["Never share it; legitimate support should not need your secret code.","Share it with a caller who sounds official.","Write it in a public post.","Send it to a friend for safekeeping."],answerIndex:0,explanation:"PINs and one-time codes protect access to funds and accounts."}
+    ],
+    [
+      {id:"fin-d1",prompt:"A small shop's cashbook shows KES 12,000 but the cash count is KES 10,500. What is the proper response?",options:["Change the count to KES 12,000.","Record an unexplained profit.","Delete the day's transactions.","Recheck entries and supporting evidence, identify the KES 1,500 difference and document a supported correction."],answerIndex:3,explanation:"Reconciliation differences should be investigated, not concealed by unsupported adjustments."},
+      {id:"fin-d2",prompt:"A loan advert shows a low monthly instalment but omits fees. What should a borrower compare?",options:["Only the instalment amount.","The total cost of credit, fees, interest, repayment period and consequences of late payment.","The advert's colours.","The lender's social media followers."],answerIndex:1,explanation:"The total cost and terms matter more than a headline instalment."},
+      {id:"fin-d3",prompt:"Why should business and personal transactions be recorded separately?",options:["It makes every tax issue disappear.","It guarantees profit.","It improves clarity, reconciliation and evidence of business performance.","It removes the need for receipts."],answerIndex:2,explanation:"Separate records make business activity easier to understand and verify."}
+    ],
+    [
+      {id:"fin-g1",prompt:"A household compares two savings products. Which analysis is most useful?",options:["Compare fees, access, risks, protections, terms and suitability using current provider disclosures.","Choose the one with the largest advertisement.","Assume all products are identical.","Ignore withdrawal conditions."],answerIndex:0,explanation:"A fair comparison uses relevant costs, terms, access and risks."},
+      {id:"fin-g2",prompt:"A business reports a profit but cannot pay suppliers on time. What should be examined?",options:["Only the logo.","Only the sales total.","Cash-flow timing, receivables, payables, stock and financing obligations.","The number of social media posts."],answerIndex:2,explanation:"Profit and cash availability differ; working-capital timing can create liquidity pressure."},
+      {id:"fin-g3",prompt:"How should inflation affect a long-term savings plan?",options:["Assume prices never change.","Ignore purchasing power.","Spend all savings immediately.","Consider how rising prices affect the real value of future money and review assumptions."],answerIndex:3,explanation:"Inflation reduces purchasing power, so plans should state and review assumptions."}
+    ],
+    [
+      {id:"fin-m1",prompt:"A business has growing sales but worsening cash flow. What is the strongest management response?",options:["Analyse collection periods, inventory, supplier terms and operating cash flows before selecting corrective actions.","Increase sales forecasts only.","Stop recording expenses.","Treat unpaid invoices as cash."],answerIndex:0,explanation:"Cash conversion and working-capital drivers explain why sales growth may not create liquidity."},
+      {id:"fin-m2",prompt:"A financial product promises unusually high guaranteed returns. What should a reviewer advise?",options:["Invest immediately.","Verify the provider and regulatory status, examine risks and fees, and treat guaranteed high returns as a warning sign.","Borrow to invest.","Trust testimonials only."],answerIndex:1,explanation:"Independent checks and risk assessment help protect consumers from misleading offers."},
+      {id:"fin-m3",prompt:"A budget repeatedly misses actual spending. What is the best improvement?",options:["Hide the differences.","Delete prior budgets.","Review assumptions and categories against evidence, identify causes and document revised forecasts.","Increase every estimate without explanation."],answerIndex:2,explanation:"Forecasts improve through evidence-based variance analysis and transparent revisions."}
+    ],
+    [
+      {id:"fin-p1",prompt:"Which design best evaluates whether a financial education programme improves decision quality?",options:["Ask only programme sponsors.","Count leaflets distributed as the sole outcome.","Report only positive testimonials.","Predefine knowledge and behaviour measures, use an ethical comparison where feasible and report context and limitations."],answerIndex:3,explanation:"Outcome evaluation needs transparent measures and cautious interpretation."},
+      {id:"fin-p2",prompt:"A study collects household financial records. What safeguards are essential?",options:["Informed consent, data minimisation, secure storage, restricted access and clear retention rules.","Publish account identifiers.","Collect unrelated personal data.","Keep records indefinitely."],answerIndex:0,explanation:"Financial records are sensitive and require strong privacy and research safeguards."},
+      {id:"fin-p3",prompt:"A study finds that budgeting training correlates with higher savings. What is needed before claiming causation?",options:["A larger headline.","Examine alternative explanations, selection effects, baseline differences and study design limitations.","Ignore missing data.","Assume correlation proves causation."],answerIndex:1,explanation:"Causal claims require design and analysis that address confounding and selection."}
+    ]
+  ];
+
   const assessmentQuestions = subject.id === "accounting-software-practice"
     ? accountingQuestions
     : subject.id === "digital-foundations"
       ? digitalFoundationsStageQuestions[stageIndex] ?? sourceQuestions
       : subject.id === "computer-office-skills"
         ? computerOfficeStageQuestions[stageIndex] ?? sourceQuestions
-        : sourceQuestions;
+        : subject.id === "cybersecurity-online-safety"
+          ? cybersecurityStageQuestions[stageIndex] ?? sourceQuestions
+          : subject.id === "web-development-programming"
+            ? webDevelopmentStageQuestions[stageIndex] ?? sourceQuestions
+            : subject.id === "financial-literacy-record-keeping"
+              ? financialLiteracyStageQuestions[stageIndex] ?? sourceQuestions
+              : sourceQuestions;
   const levelFraming = [
     "CERTIFICATE FOUNDATION CHECK — Define and recognise the subject principle. ",
     "DIPLOMA APPLICATION CHECK — Apply the subject principle to a practical task. ",
