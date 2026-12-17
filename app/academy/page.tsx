@@ -427,7 +427,7 @@ export default function AcademyPage() {
     if (/business|entrepreneur|financial|accounting|e-commerce|ecommerce|project management|procurement|supply chain/.test(searchable)) {
       return { id: "business-enterprise", title: "Business & Enterprise", description: "Business, finance, enterprise and operational skills." };
     }
-    if (/computer|digital|ict|office|spreadsheet|data analysis|cyber|online safety|internet|web development|programming|artificial intelligence|\\bai\\b|social media|digital marketing|graphic design|canva|pdf|cloud storage|microsoft 365|google workspace|libreoffice/.test(searchable)) {
+    if (/computer|digital|ict|office|spreadsheet|data analysis|cyber|online safety|internet|web development|programming|artificial intelligence|\\bai\\b|social media|digital marketing|linux|command line|windows|operating system|software installation|app management|file management|graphic design|canva|pdf|cloud storage|microsoft 365|google workspace|libreoffice/.test(searchable)) {
       return { id: "computer-digital", title: "Computer & Digital Skills", description: "One connected learning programme, with computer, software and digital-work short courses organised as topics." };
     }
     if (/electrical|technical|engineering|tools|safety|cad|electronics|embedded/.test(searchable)) {
