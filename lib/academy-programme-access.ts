@@ -2,7 +2,7 @@ import { prisma } from "@/lib/prisma";
 import { ACADEMY_COURSES, findAcademyCourse } from "@/lib/academy-catalog";
 import { buildAcademyPathwayCourses } from "@/lib/academy-pathways";
 import { getAcademyCourseForLearning, isRetiredDuplicateAcademyCourse } from "@/lib/academy-catalog-policy";
-import { isComputerDigitalProgrammeCourse } from "@/lib/academy-programme-catalog";
+import { COMPUTER_DIGITAL_PROGRAMME, isComputerDigitalProgrammeCourse } from "@/lib/academy-programme-catalog";
 
 const PROGRAMME_ID = "computer-digital";
 
@@ -52,7 +52,7 @@ export async function getComputerDigitalLearningEnrollment(
     if (error && typeof error === "object" && "code" in error && error.code === "P2021") return null;
     throw error;
   });
-  if (!programme) return null;
+  if (!programme || programme.mappingVersion !== COMPUTER_DIGITAL_PROGRAMME.mappingVersion) return null;
 
   // Keep the five stages sequential. A parent package does not bypass the
   // subject's prerequisite completion requirements.
