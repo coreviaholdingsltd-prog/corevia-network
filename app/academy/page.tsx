@@ -590,9 +590,14 @@ export default function AcademyPage() {
               </div>
             )}
 
-            <div className="space-y-10">
+            <section className="rounded-2xl border border-cyan-300/20 bg-slate-900/70 p-3 sm:p-5">
+              <header className="mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
+                <div><p className="text-[10px] font-bold uppercase tracking-[0.2em] text-cyan-300">Corevia Rise Academy · Library catalogue</p><h3 className="mt-1 text-lg font-black text-white">Academy Library</h3><p className="mt-1 text-xs text-slate-400">One organised collection. Browse by subject, then choose a topic alphabetically.</p></div>
+                <span className="rounded-full bg-cyan-300/10 px-3 py-1 text-[10px] font-semibold text-cyan-200">{visibleCourses.length} course records</span>
+              </header>
+              <div className="space-y-7">
               {(catalogFilter !== "short" ? programmeShelves : []).map((shelf) => (
-                <section key={shelf.id} className="rounded-2xl border border-white/10 bg-slate-900/65 p-3 sm:p-4">
+                <section key={shelf.id} className="border-b border-white/10 pb-5 last:border-b-0">
                   <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
                     <div>
                       <h3 className="text-base font-bold text-white sm:text-lg">{shelf.title}</h3>
@@ -643,7 +648,7 @@ export default function AcademyPage() {
                 </section>
               ))}
               {catalogFilter === "short" && shortCourseMegaGroups.map((shelf) => (
-                <section key={shelf.id} className="rounded-2xl border border-white/10 bg-slate-900/55 p-3 sm:p-4">
+                <section key={shelf.id} className="border-b border-white/10 pb-5 last:border-b-0">
                   <div className="mb-2 flex items-center justify-between gap-2"><div className="min-w-0"><h3 className="text-sm font-bold text-white">{shelf.title}</h3><p className="mt-1 text-[11px] text-slate-400">{shelf.description}</p></div><span className="shrink-0 text-[10px] text-slate-500">{shelf.courses.length} topics</span></div>
                   <div className="divide-y divide-white/10">
                     {shelf.courses.map((course) => (
@@ -666,7 +671,8 @@ export default function AcademyPage() {
               {!visibleCourses.length && !loading && (
                 <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-8 text-slate-300">No learning collections are listed here yet.</div>
               )}
-            </div>
+              </div>
+            </section>
           </>
         )}
 
