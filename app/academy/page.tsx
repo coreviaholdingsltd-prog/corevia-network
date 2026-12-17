@@ -392,25 +392,29 @@ export default function AcademyPage() {
 
   const parentProgrammeFor = (course: Course) => {
     const searchable = `${course.id} ${course.title} ${course.category} ${course.description}`.toLocaleLowerCase();
-    if (/business|entrepreneur|financial|accounting|e-commerce|ecommerce|project management|procurement|supply chain/.test(searchable)) {
-      return { id: "business-enterprise", title: "Business & Enterprise", description: "Business, finance, enterprise and operational skills." };
-    }
-    if (/computer|digital|ict|office|spreadsheet|data analysis|cyber|online safety|internet|web development|programming|artificial intelligence|\bai\b|social media|digital marketing|graphic design|canva|pdf|cloud storage|microsoft 365|google workspace|libreoffice/.test(searchable)) {
-      return { id: "computer-digital", title: "Computer & Digital Skills", description: "One connected learning programme, with computer, software and digital-work short courses organised as topics." };
-    }
-    if (/leadership|communication|freelanc|career|professional|workplace/.test(searchable)) {
-      return { id: "career-professional", title: "Career & Professional Skills", description: "Communication, leadership and practical career skills." };
+    // Test the more specific subjects first: "agribusiness" contains "business",
+    // "foundational English" contains "communication", and "digital careers"
+    // contains "digital". This keeps every topic in its intended parent shelf.
+    if (/agriculture|farming|agribusiness/.test(searchable)) {
+      return { id: "agriculture", title: "Agriculture & Agribusiness", description: "Agriculture, farming and agribusiness topics." };
     }
     if (/literacy|numeracy|mathematics|english|study skills|research methods|critical thinking|common foundations|foundational|science|social studies|citizenship/.test(searchable)) {
       return { id: "foundational-learning", title: "Foundational Learning", description: "Reading, numeracy, communication and general learning skills." };
     }
-    if (/agriculture|farming|agribusiness/.test(searchable)) {
-      return { id: "agriculture", title: "Agriculture & Agribusiness", description: "Agriculture, farming and agribusiness topics." };
+    if (/leadership|communication|freelanc|career|professional|workplace/.test(searchable)) {
+      return { id: "career-professional", title: "Career & Professional Skills", description: "Communication, leadership and practical career skills." };
+    }
+    if (/business|entrepreneur|financial|accounting|e-commerce|ecommerce|project management|procurement|supply chain/.test(searchable)) {
+      return { id: "business-enterprise", title: "Business & Enterprise", description: "Business, finance, enterprise and operational skills." };
+    }
+    if (/computer|digital|ict|office|spreadsheet|data analysis|cyber|online safety|internet|web development|programming|artificial intelligence|\\bai\\b|social media|digital marketing|graphic design|canva|pdf|cloud storage|microsoft 365|google workspace|libreoffice/.test(searchable)) {
+      return { id: "computer-digital", title: "Computer & Digital Skills", description: "One connected learning programme, with computer, software and digital-work short courses organised as topics." };
     }
     if (/electrical|technical|engineering|tools|safety|cad|electronics|embedded/.test(searchable)) {
       return { id: "technical", title: "Technical Skills", description: "Applied technical knowledge, engineering and safety topics." };
     }
-    return { id: "general-skills", title: "General Skills", description: "Related practical learning topics." };
+    // Keep uncategorised general foundation topics inside the six approved shelves.
+    return { id: "foundational-learning", title: "Foundational Learning", description: "Reading, numeracy, communication and general learning skills." };
   };
 
   const programmeTopics = visibleCourses.filter((course) => !course.isProgrammeStage);
