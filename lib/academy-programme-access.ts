@@ -46,6 +46,11 @@ export async function getComputerDigitalLearningEnrollment(
 
   const programme = await prisma.academyProgrammeEnrollment.findFirst({
     where: { userId, programmeId: PROGRAMME_ID, status: "ACTIVE" },
+  }).catch((error: unknown) => {
+    // A not-yet-applied additive migration must fail closed, not interrupt
+    // access for existing individually enrolled learners.
+    if (error && typeof error === "object" && "code" in error && error.code === "P2021") return null;
+    throw error;
   });
   if (!programme) return null;
 
