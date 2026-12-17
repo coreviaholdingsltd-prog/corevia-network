@@ -12,6 +12,7 @@ CREATE TABLE "AcademyProgrammeEnrollment" (
   "id" TEXT NOT NULL,
   "userId" TEXT NOT NULL,
   "programmeId" TEXT NOT NULL,
+  "mappingVersion" INTEGER NOT NULL DEFAULT 1,
   "status" "AcademyProgrammeEnrollmentStatus" NOT NULL DEFAULT 'PENDING_PAYMENT',
   "amountPaid" DECIMAL(14,2) NOT NULL DEFAULT 0,
   "enrolledAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
