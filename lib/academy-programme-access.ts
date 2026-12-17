@@ -52,6 +52,10 @@ export async function getComputerDigitalLearningEnrollment(
       : null;
   }
 
+  // The retired OneDrive duplicate is already consolidated into Computer Basics & Microsoft 365.
+  // Keep historical access above, but never mint a second parent-package child record for it.
+  if (isRetiredDuplicateAcademyCourse(courseId)) return null;
+
   const course = getComputerDigitalProgrammeCourse(courseId);
   if (!course || !course.published || !isComputerDigitalProgrammeCourse(course.id, course.pathwayId)) {
     return null;
