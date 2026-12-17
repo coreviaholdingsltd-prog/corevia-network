@@ -371,7 +371,7 @@ export default function AcademyPage() {
         group = { id: "computer-digital", title: "Computer & Digital Skills", description: "Learn computer basics, office tools, spreadsheets, internet safety, AI, programming and digital work through one collection." };
       } else if (/leadership|communication|freelanc|career|professional|workplace/.test(searchable)) {
         group = { id: "career-professional", title: "Career & Professional Skills", description: "Develop communication, leadership and practical career skills." };
-      } else if (/literacy|numeracy|mathematics|english|study skills|science|social studies|citizenship/.test(searchable)) {
+      } else if (/literacy|numeracy|mathematics|english|study skills|research methods|critical thinking|common foundations|science|social studies|citizenship/.test(searchable)) {
         group = { id: "foundational-learning", title: "Foundational Learning", description: "Strengthen essential reading, numeracy, communication and general learning skills." };
       } else if (/agriculture|farming|agribusiness/.test(searchable)) {
         group = { id: "agriculture", title: "Agriculture & Agribusiness", description: "Explore farming, agricultural practice and enterprise." };
