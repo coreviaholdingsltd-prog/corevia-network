@@ -1204,7 +1204,37 @@ const LINUX_STAGE_QUESTIONS = productivityStageBank("linux", [
   ]
 ]);
 
-const assessmentQuestions = subject.id === "embedded-systems-microcontrollers"
+const CYBERTECH_STAGE_QUESTIONS = productivityStageBank("cybertech", [
+[
+["What should a technician establish before hardening a workstation?", ["Its role, owner, data sensitivity and current configuration.", "Its wallpaper preference.", "The user's personal email password.", "The colour of its case."], 0, "Asset context and a configuration baseline guide proportionate hardening."],
+["Which password practice best reduces account compromise?", ["Reuse one password everywhere.", "Use unique, long passwords stored in an approved password manager.", "Share credentials with colleagues.", "Write passwords on a public notice."], 1, "Unique credentials limit the impact of password reuse."],
+["Why apply security updates?", ["To change desktop themes.", "To remediate known vulnerabilities after validation.", "To remove audit records.", "To bypass access controls."], 1, "Updates reduce exposure to known software vulnerabilities."]
+],
+[
+["A staff member no longer needs administrator access. What is appropriate?", ["Keep the privilege permanently.", "Remove unnecessary rights under the approved access process.", "Share an administrator login.", "Disable account monitoring."], 1, "Least privilege reduces the impact of account misuse."],
+["Which backup is strongest against ransomware?", ["A permanently connected writable copy on the same device.", "A tested, isolated or immutable backup with controlled access.", "A shortcut to the original files.", "An unverified connected USB drive."], 1, "Isolation and tested restoration improve recovery resilience."],
+["Which records are useful in endpoint log review?", ["Only wallpaper changes.", "Relevant authentication, system and security events with timestamps.", "Only file names.", "No records unless a user complains."], 1, "Relevant logs help identify suspicious activity and build a timeline."]
+],
+[
+["Malware is suspected on a business endpoint. What is the safest initial response?", ["Wipe it immediately without recording evidence.", "Follow incident procedures, isolate as authorised and preserve relevant evidence.", "Forward files to a personal email.", "Disable every security control."], 1, "Controlled containment and evidence preservation support incident response."],
+["How should a security baseline be maintained across devices?", ["Make undocumented manual changes.", "Use approved configuration policies and compliance checks.", "Let each user choose all settings.", "Disable monitoring."], 1, "Managed baselines make configurations consistent and auditable."],
+["What does multi-factor authentication add?", ["A replacement for backups.", "An independent proof beyond the password.", "Public password sharing.", "A way to remove account ownership."], 1, "MFA reduces dependence on a single compromised factor."]
+],
+[
+["How should a technician prioritise a vulnerability?", ["By description length.", "By severity, exploitability, exposure and business impact.", "By device colour.", "By installation date alone."], 1, "Risk-based prioritisation combines technical and business context."],
+["What belongs in an incident record?", ["Assumptions presented as facts.", "Observed indicators, timestamps, actions, approvals and outcomes.", "Personal opinions only.", "Passwords in plain text."], 1, "Accurate records support handover, audit and lessons learned."],
+["Why test recovery procedures periodically?", ["To demonstrate backups and restoration meet recovery objectives.", "To delete older records.", "To avoid documenting failures.", "To increase user permissions."], 0, "A backup is valuable only when recovery is demonstrated."]
+],
+[
+["A security change may disrupt a critical service. What is professional practice?", ["Deploy immediately to every system.", "Assess risk, obtain approval, test, schedule and prepare rollback.", "Ignore service owners.", "Disable alerting during the change."], 1, "Governed changes balance security with service availability."],
+["Which measure best reflects patch programme effectiveness?", ["Number of desktop icons.", "Coverage and age of unresolved critical vulnerabilities.", "Number of emails sent.", "Monitor brightness."], 1, "Coverage and remediation age reveal exposure and delivery performance."],
+["What should follow a significant security incident?", ["Delete the incident record.", "Review the incident, improve controls and track corrective actions.", "Blame the reporter.", "Restore vulnerable settings."], 1, "Lessons learned reduce recurrence and improve response maturity."]
+]
+]);
+
+const assessmentQuestions = subject.id === "cybersecurity-for-computer-technicians"
+    ? CYBERTECH_STAGE_QUESTIONS[stageIndex] ?? sourceQuestions
+    : subject.id === subject.id === "embedded-systems-microcontrollers"
     ? EMBEDDED_STAGE_QUESTIONS[stageIndex] ?? sourceQuestions
     : subject.id === "python-programming-fundamentals"
       ? PYTHON_STAGE_QUESTIONS[stageIndex] ?? sourceQuestions
