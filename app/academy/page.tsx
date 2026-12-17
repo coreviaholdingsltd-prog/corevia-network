@@ -758,14 +758,32 @@ export default function AcademyPage() {
               </div>
             )}
             <div className="mt-5 flex flex-wrap gap-3">
-              <button type="button" disabled={working === selected.id || selected.locked || !selected.enrollmentOpen} onClick={() => void enroll(selected)} className="rounded-xl bg-cyan-300 px-5 py-3 text-sm font-extrabold text-slate-950 disabled:cursor-not-allowed disabled:opacity-50">{working === selected.id ? "Please wait…" : (selected.academicApproved || selected.pilotEnrollmentOpen) ? `Enrol & Pay · ${money(selected.priceKsh)}` : `Enrol & Pay · ${money(selected.priceKsh)} (Not yet open)`}</button>
+              {selected.curriculumBacked && selected.lessons.length > 0 && (
+                <Link href="#free-preview" className="rounded-xl bg-cyan-300 px-5 py-3 text-sm font-extrabold text-slate-950 hover:bg-cyan-200">Start free lesson preview</Link>
+              )}
+              <button type="button" disabled={working === selected.id || selected.locked || !selected.enrollmentOpen} onClick={() => void enroll(selected)} className="rounded-xl bg-slate-700 px-5 py-3 text-sm font-extrabold text-white disabled:cursor-not-allowed disabled:opacity-50">{working === selected.id ? "Please wait…" : (selected.academicApproved || selected.pilotEnrollmentOpen) ? `Enrol & Pay · ${money(selected.priceKsh)}` : `Enrol & Pay · ${money(selected.priceKsh)} (Not yet open)`}</button>
               <Link href="/academy" className="rounded-xl border border-white/20 px-5 py-3 text-sm font-semibold text-white hover:bg-white/10">Back to catalogue</Link>
             </div>
-            <p className="mt-3 text-xs text-slate-500">{selected.pilotEnrollmentOpen
-              ? "Preview is free. This company-authorised Accounting Certificate pilot can start a KES 1,500 Paystack checkout; course access is activated only after Paystack confirms payment."
-              : selected.enrollmentOpen
-                ? "Preview is free. Paid enrolment is open for this course; access is activated only after payment is confirmed."
-                : "Preview is free. Paid enrolment is not open for this course, and no payment will be initiated until it is authorised."}</p>
+            <p className="mt-3 text-xs text-slate-500">{selected.curriculumBacked && selected.lessons.length > 0
+              ? "Read the available lessons free. Preview activity does not create enrolment, save lesson progress, unlock assessments or issue a completion record."
+              : "Course overview only: the subject-specific lesson preview is still being prepared. Paid enrolment remains closed until the curriculum and academic approval requirements are met."}</p>
+          </section>
+        )}
+
+        {routeCourseId && selected && !selected.enrolled && selected.curriculumBacked && selected.lessons.length > 0 && (
+          <section id="free-preview" className="mt-8 max-w-4xl rounded-3xl border border-cyan-300/25 bg-slate-900/80 p-5 sm:p-8">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-300">Free lesson preview</p>
+            <h3 className="mt-2 text-2xl font-black text-white">{selected.title}</h3>
+            <p className="mt-2 text-sm leading-6 text-slate-300">Explore the published lesson material before deciding whether to enrol. This preview is read-only: it does not save progress, unlock assessments or issue a completion record.</p>
+            {selected.lessons.map((lesson, index) => (
+              <article key={lesson.id} className="mt-5 rounded-2xl border border-white/10 bg-slate-950 p-5">
+                <p className="text-xs font-bold uppercase tracking-wider text-cyan-300">Preview lesson {index + 1} · {lesson.minutes} minutes</p>
+                <h4 className="mt-2 text-xl font-bold text-white">{lesson.title}</h4>
+                <div className="mt-4 space-y-3 leading-7 text-slate-300">
+                  {lesson.content.map((paragraph, paragraphIndex) => <p key={paragraphIndex}>{paragraph}</p>)}
+                </div>
+              </article>
+            ))}
           </section>
         )}
 
