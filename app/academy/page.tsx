@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { isComputerDigitalProgrammeCourse } from "@/lib/academy-programme-catalog";
 
 type Lesson = {
   id: string;
@@ -427,6 +428,10 @@ export default function AcademyPage() {
   const parentProgrammeFor = (course: Course) => {
     const searchable = `${course.id} ${course.title} ${course.category} ${course.description}`.toLocaleLowerCase();
     const category = course.category.trim().toLocaleLowerCase();
+    // The explicit topic-ID map overrides broad or stale source categories.
+    if (isComputerDigitalProgrammeCourse(course.id, course.pathwayId)) {
+      return { id: "computer-digital", title: "Computer & Digital Skills", description: "One connected learning programme, with computer, software and digital-work short courses organised as topics." };
+    }
     // Agriculture is a dedicated parent shelf; subject meaning overrides a stale broad category.
     if (/agriculture|farming|agribusiness/.test(searchable)) {
       return { id: "agriculture", title: "Agriculture & Agribusiness", description: "Agriculture, farming and agribusiness topics." };
