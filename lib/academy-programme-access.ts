@@ -14,6 +14,10 @@ const programmeStageById = new Map(
   buildAcademyPathwayCourses(publishedSubjects).map((course) => [course.id, course]),
 );
 
+export function getComputerDigitalProgrammeCourse(courseId: string) {
+  return getAcademyCourseForLearning(courseId) ?? programmeStageById.get(courseId) ?? findAcademyCourse(courseId);
+}
+
 /**
  * Resolves access without changing historical enrolments. A paid parent
  * programme may create a zero-value child learning record on first access;
@@ -35,7 +39,7 @@ export async function getComputerDigitalLearningEnrollment(
       : null;
   }
 
-  const course = getAcademyCourseForLearning(courseId) ?? programmeStageById.get(courseId) ?? findAcademyCourse(courseId);
+  const course = getComputerDigitalProgrammeCourse(courseId);
   if (!course || !course.published || !isComputerDigitalProgrammeCourse(course.id, course.pathwayId)) {
     return null;
   }
