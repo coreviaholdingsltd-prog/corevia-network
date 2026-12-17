@@ -365,7 +365,9 @@ export default function AcademyPage() {
       const searchable = `${course.id} ${course.title} ${course.category} ${course.description}`.toLocaleLowerCase();
       let group = { id: "general", title: "General Skills", description: "A collection of related practical short courses." };
 
-      if (/agriculture|farming|agribusiness/.test(searchable)) {\n        group = { id: "agriculture", title: "Agriculture & Agribusiness", description: "Explore farming, agricultural practice and enterprise." };\n      } else if (/business|entrepreneur|financial|accounting|e-commerce|ecommerce|project management|procurement|supply chain/.test(searchable)) {
+      if (/agriculture|farming|agribusiness/.test(searchable)) {
+        group = { id: "agriculture", title: "Agriculture & Agribusiness", description: "Explore farming, agricultural practice and enterprise." };
+      } else if (/business|entrepreneur|financial|accounting|e-commerce|ecommerce|project management|procurement|supply chain/.test(searchable)) {
         group = { id: "business-enterprise", title: "Business & Enterprise", description: "Build business, money-management, enterprise and operational skills in one learning collection." };
       } else if (/computer|digital|ict|office|spreadsheet|data analysis|cyber|online safety|internet|web development|programming|artificial intelligence|\bai\b|social media|digital marketing/.test(searchable)) {
         group = { id: "computer-digital", title: "Computer & Digital Skills", description: "Learn computer basics, office tools, spreadsheets, internet safety, AI, programming and digital work through one collection." };
@@ -392,7 +394,11 @@ export default function AcademyPage() {
 
   const parentProgrammeFor = (course: Course) => {
     const searchable = `${course.id} ${course.title} ${course.category} ${course.description}`.toLocaleLowerCase();
-    const category = course.category.trim().toLocaleLowerCase();\n    // Agriculture is a dedicated parent shelf; subject meaning overrides a stale broad category.\n    if (/agriculture|farming|agribusiness/.test(searchable)) {\n      return { id: "agriculture", title: "Agriculture & Agribusiness", description: "Agriculture, farming and agribusiness topics." };\n    }
+    const category = course.category.trim().toLocaleLowerCase();
+    // Agriculture is a dedicated parent shelf; subject meaning overrides a stale broad category.
+    if (/agriculture|farming|agribusiness/.test(searchable)) {
+      return { id: "agriculture", title: "Agriculture & Agribusiness", description: "Agriculture, farming and agribusiness topics." };
+    }
     // Preserve an explicitly assigned catalogue category before using title keywords.
     // This prevents "AI Literacy" and "Financial Literacy" being misrouted by "literacy",
     // and keeps "Foundational English Communication" out of the careers shelf.
