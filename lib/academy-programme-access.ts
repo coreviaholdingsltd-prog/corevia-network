@@ -12,7 +12,7 @@ const publishedSubjects = ACADEMY_COURSES
   .map((course) => getAcademyCourseForLearning(course.id) ?? course);
 
 const programmeStageById = new Map(
-  buildAcademyPathwayCourses(publishedSubjects).map((course) => [course.id, course]),
+  buildAcademyPathwayCourses(publishedSubjects).map((course) => [course.id, course] as const),
 );
 
 export function getComputerDigitalProgrammeCourse(courseId: string) {
