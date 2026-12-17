@@ -4,7 +4,7 @@ import { getAcademyUser } from "@/lib/academy-auth";
 import { ACADEMY_COURSES } from "@/lib/academy-catalog";
 import { buildAcademyPathwayCourses } from "@/lib/academy-pathways";
 import { getAcademyCourseForLearning, isAcademyCurriculumBackedCourse, isAcademyPilotCourse, isRetiredDuplicateAcademyCourse } from "@/lib/academy-catalog-policy";
-import { isComputerDigitalProgrammeCourse } from "@/lib/academy-programme-catalog";
+import { COMPUTER_DIGITAL_PROGRAMME, isComputerDigitalProgrammeCourse } from "@/lib/academy-programme-catalog";
 
 export async function GET() {
   try {
@@ -25,7 +25,7 @@ export async function GET() {
 
     const activeComputerDigitalProgramme = await prisma.academyProgrammeEnrollment.findFirst({
       where: { userId: user.id, programmeId: "computer-digital", status: "ACTIVE" },
-      select: { id: true },
+      select: { id: true, mappingVersion: true },
     }).catch((error: unknown) => {
       // During staged deployment, an unapplied additive migration never
       // grants access and must not take down the existing learner catalogue.
@@ -90,6 +90,7 @@ export async function GET() {
         (!paidShortCourse || pilotEnrollmentOpen) &&
         curriculumBacked;
       const parentPackageAccess = !!activeComputerDigitalProgramme
+        && activeComputerDigitalProgramme.mappingVersion === COMPUTER_DIGITAL_PROGRAMME.mappingVersion
         && isComputerDigitalProgrammeCourse(course.id, course.pathwayId)
         && (!course.prerequisiteCourseId || enrollments.some((item) =>
           item.courseId === course.prerequisiteCourseId && item.status === "COMPLETED"
@@ -99,7 +100,7 @@ export async function GET() {
         (enrollment.status === "ACTIVE" && (
           !enrollment.programmeAccessGrant ||
           (enrollment.programmeAccessGrant.programmeEnrollment.status === "ACTIVE" &&
-            enrollment.programmeAccessGrant.programmeEnrollment.mappingVersion === 1)
+            enrollment.programmeAccessGrant.programmeEnrollment.mappingVersion === COMPUTER_DIGITAL_PROGRAMME.mappingVersion)
         ))
       );
       const unlocked = validExistingAccess || parentPackageAccess;
