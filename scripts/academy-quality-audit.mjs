@@ -115,7 +115,7 @@ const sharedTemplateAssessment = /ASSESSMENT_TEMPLATES/.test(pathwayText);
 const subjectAuthoredAssessment = /subject\.questions/.test(pathwayText);
 const sharedStageUnitTitles = /const UNIT_TITLES\s*=\s*\[/.test(pathwayText);
 const inheritedStageAssessmentBank = /const sourceQuestions\s*=\s*Array\.isArray\(subject\.questions\)/.test(pathwayText);
-const stageSpecificAssessmentAuthoring = /stageQuestions|stageSpecificQuestions|programmeQuestions/.test(pathwayText);
+const stageSpecificAssessmentAuthoring = /stageQuestions|stageSpecificQuestions|programmeQuestions|digitalFoundationsStageQuestions/.test(pathwayText);
 const persistedProjectWorkflow = /model\s+AcademyProjectSubmission\s*\{/.test(schemaText) && /model\s+AcademyProjectReview\s*\{/.test(schemaText);
 const reviewerGovernance = /model\s+AcademyAcademicReviewer\s*\{/.test(schemaText) && /model\s+AcademyAcademicSignoff\s*\{/.test(schemaText);
 const hasStructuredBibliography = /model\s+AcademyAcademicReference\s*\{/.test(schemaText);
