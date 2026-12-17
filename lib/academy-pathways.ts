@@ -180,11 +180,51 @@ function buildQuestions(subject: AcademyCourse, stage: ProgrammeStage, stageInde
       {id:"df-phd-5",prompt:"A pilot study produces an unexpected result. What is the most defensible response?",options:["Report the result, examine data quality and alternative explanations, and revise the next study transparently.","Delete the result because it was unexpected.","Claim the hypothesis is proven.","Invent additional observations."],answerIndex:0,explanation:"Unexpected findings should be investigated and reported honestly without overstating conclusions."}
     ]
   ];
+
+  const computerOfficeStageQuestions: AcademyCourse["questions"][] = [
+    [
+      {id:"co-c1",prompt:"How should a learner organise course files in Windows?",options:["Create a clearly named folder in the correct location.","Save everything to the desktop.","Rename a system folder.","Keep files only in email."],answerIndex:0,explanation:"A clear folder structure improves retrieval."},
+      {id:"co-c2",prompt:"Which Word feature keeps headings consistent?",options:["Repeated spaces.","Built-in heading styles.","Different fonts chosen by eye.","Screenshots."],answerIndex:1,explanation:"Heading styles create consistent structure and navigation."},
+      {id:"co-c3",prompt:"What does =SUM(B2:B6) do?",options:["Counts text.","Deletes cells.","Adds values in B2 through B6.","Locks the workbook."],answerIndex:2,explanation:"SUM adds the numeric values in a range."},
+      {id:"co-c4",prompt:"What improves PowerPoint accessibility?",options:["Many animations.","Tiny text.","No titles.","Readable text, logical order and alternative text for meaningful images."],answerIndex:3,explanation:"Accessible structure and visuals support the audience."},
+      {id:"co-c5",prompt:"An unexpected Microsoft 365 message requests sign-in. What is safest?",options:["Navigate independently to the known sign-in page.","Enter your password immediately.","Forward the link.","Disable alerts."],answerIndex:0,explanation:"An independent trusted route helps avoid phishing."}
+    ],
+    [
+      {id:"co-d1",prompt:"An Excel formula is copied down but its tax-rate cell must stay fixed. Which reference is appropriate?",options:["Relative D2.","Absolute $B$1.","A deleted cell.","A text label."],answerIndex:1,explanation:"An absolute reference remains fixed when copied."},
+      {id:"co-d2",prompt:"A Word report has inconsistent spacing and a broken table layout. What is the best repair?",options:["Insert blank lines repeatedly.","Convert pages to images.","Use styles and table layout controls, then inspect the exported PDF.","Shrink all text."],answerIndex:2,explanation:"Structured layout controls are more reliable than manual spacing."},
+      {id:"co-d3",prompt:"An Excel workbook accepts inconsistent date formats. Which control helps?",options:["Cell colour only.","Unrestricted free text.","Remove headings.","Data validation and a consistent date format, followed by review of existing entries."],answerIndex:3,explanation:"Validation prevents some new errors; existing data also need review."},
+      {id:"co-d4",prompt:"A Teams meeting must produce decisions and assigned actions. What workflow is strongest?",options:["Record decisions, owners and due dates in an agreed shared location.","Rely on chat reactions.","Leave without recording outcomes.","Publish the link publicly."],answerIndex:0,explanation:"A shared action record makes ownership traceable."},
+      {id:"co-d5",prompt:"How should confidential personnel files in OneDrive be shared?",options:["Public link.","Named authorised people with minimum permissions and periodic review.","Edit access for everyone.","Former employee account."],answerIndex:1,explanation:"Named access and least privilege reduce disclosure risk."}
+    ],
+    [
+      {id:"co-g1",prompt:"A workbook contains missing values, duplicates and inconsistent categories. What precedes analysis?",options:["Delete rows until charts look clear.","Replace missing values with zero without justification.","Profile data, document cleaning rules, assess missingness and preserve an auditable original.","Publish the first pivot table."],answerIndex:2,explanation:"Transparent preparation supports validity and reproducibility."},
+      {id:"co-g2",prompt:"Which Word design best supports screen-reader navigation?",options:["Bold text alone as headings.","Tables for all layout.","A single image of the policy.","Semantic heading styles, meaningful links, accessible tables and language metadata."],answerIndex:3,explanation:"Semantic structure supports assistive technology."},
+      {id:"co-g3",prompt:"What should accompany a complex PowerPoint chart?",options:["Clear title, labelled axes and units, explanation and source attribution.","Decorative effects obscuring values.","Unexplained abbreviations.","Unreadable screenshot."],answerIndex:0,explanation:"Context and labels make evidence interpretable."},
+      {id:"co-g4",prompt:"A researcher proposes using Teams chat exports to study employees. What comes first?",options:["Assume internal messages are public.","Establish lawful and ethical basis, minimise data and address confidentiality and bias.","Collect all messages indefinitely.","Publish identifiable quotations."],answerIndex:1,explanation:"Workplace communications require privacy and ethics safeguards."},
+      {id:"co-g5",prompt:"A manager claims more files created proves Microsoft 365 improved productivity. What evaluation is strongest?",options:["Accept file count.","Ignore user experience.","Define outcome measures, compare a baseline and assess quality, task mix and confounders.","Count installed applications."],answerIndex:2,explanation:"Activity volume alone is not a valid productivity measure."}
+    ],
+    [
+      {id:"co-m1",prompt:"Which approach best balances usability and control in Microsoft 365 governance?",options:["Unrelated team rules.","Unrestricted sharing.","Disable audit logging.","Classify information, define retention and access, assign owners, configure controls and monitor exceptions."],answerIndex:3,explanation:"Governance links lifecycle rules to ownership, controls and assurance."},
+      {id:"co-m2",prompt:"Which assurance is strongest for an Excel model used in financial decisions?",options:["Separate inputs, calculations and outputs; protect formulas; test edge cases; reconcile independently; version changes.","Hide formulas.","Allow unrestricted edits.","Rely on author's reputation."],answerIndex:0,explanation:"Layered controls improve transparency and validation."},
+      {id:"co-m3",prompt:"What should precede migration of shared drives to SharePoint?",options:["Copy everything and grant broad access.","Inventory and classify content, map owners and permissions, define acceptance tests and adoption plans.","Delete source before testing.","Assume folder names indicate sensitivity."],answerIndex:1,explanation:"Discovery and permission mapping reduce migration risks."},
+      {id:"co-m4",prompt:"What matters most in a governed PowerPoint reporting template?",options:["Identical slide counts.","Animation consistency.","Accessible layouts, data standards, source attribution and audience-specific analysis.","Remove sources."],answerIndex:2,explanation:"Consistency should not sacrifice accessibility or evidence."},
+      {id:"co-m5",prompt:"Teams adoption is high but confidential files are repeatedly overshared. What should leadership do?",options:["Declare success.","Remove all tools.","Ignore incidents.","Analyse workflows, redesign defaults and training, assign owners and track residual risk."],answerIndex:3,explanation:"Adoption alone does not demonstrate safe effectiveness."}
+    ],
+    [
+      {id:"co-p1",prompt:"A study asks whether spreadsheet automation improves decision quality. Which design is most defensible?",options:["Operationalise decision quality, specify comparison and sampling, predefine analysis and address confounders and ethics.","Ask the vendor.","Count formulas as quality.","Select only supporters."],answerIndex:0,explanation:"Rigorous design anticipates bias, confounding and ethical constraints."},
+      {id:"co-p2",prompt:"A researcher analyses Teams collaboration metadata. Which limitation must be addressed?",options:["Metadata reveal communication meaning.","Activity metadata may not represent collaboration quality and may encode role and workload differences.","More messages mean better collaboration.","Anonymisation removes every ethical issue."],answerIndex:1,explanation:"Metadata are proxies; validity and privacy need explicit treatment."},
+      {id:"co-p3",prompt:"A study compares document accessibility before and after a Word template intervention. What strengthens validity?",options:["Undocumented convenience sampling.","Changing criteria between measurements.","Predefined criteria, consistent testing, user testing and transparent limitations.","Reporting only improved documents."],answerIndex:2,explanation:"Consistent measures strengthen validity."},
+      {id:"co-p4",prompt:"An audit-log retention setting changes during data collection. What is the proper response?",options:["Silently merge periods.","Invent missing events.","Omit the limitation.","Document the deviation, assess its effect and revise claims transparently."],answerIndex:3,explanation:"Transparent deviation reporting lets readers assess evidential impact."},
+      {id:"co-p5",prompt:"What supports a credible contribution claim for a new collaborative-workflow governance framework?",options:["Derivation from literature and requirements, evaluation, empirical testing where appropriate and clear boundary conditions.","A name and diagram.","An undocumented novelty claim.","One colleague's feedback."],answerIndex:0,explanation:"A contribution needs a defensible gap, method, evaluation and stated limits."}
+    ]
+  ];
   const assessmentQuestions = subject.id === "accounting-software-practice"
     ? accountingQuestions
     : subject.id === "digital-foundations"
       ? digitalFoundationsStageQuestions[stageIndex] ?? sourceQuestions
-      : sourceQuestions;
+      : subject.id === "computer-office-skills"
+        ? computerOfficeStageQuestions[stageIndex] ?? sourceQuestions
+        : sourceQuestions;
   const levelFraming = [
     "CERTIFICATE FOUNDATION CHECK — Define and recognise the subject principle. ",
     "DIPLOMA APPLICATION CHECK — Apply the subject principle to a practical task. ",
