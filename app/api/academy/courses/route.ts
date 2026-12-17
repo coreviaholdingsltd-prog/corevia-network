@@ -17,6 +17,9 @@ export async function GET() {
         lessonProgress: true,
         attempts: { orderBy: { createdAt: "desc" }, take: 1 },
         completion: true,
+        programmeAccessGrant: {
+          include: { programmeEnrollment: { select: { status: true, mappingVersion: true } } },
+        },
       },
     });
 
@@ -91,8 +94,15 @@ export async function GET() {
         && (!course.prerequisiteCourseId || enrollments.some((item) =>
           item.courseId === course.prerequisiteCourseId && item.status === "COMPLETED"
         ));
-      const unlocked = (!!enrollment && (enrollment.status === "ACTIVE" || enrollment.status === "COMPLETED"))
-        || parentPackageAccess;
+      const validExistingAccess = !!enrollment && (
+        enrollment.status === "COMPLETED" ||
+        (enrollment.status === "ACTIVE" && (
+          !enrollment.programmeAccessGrant ||
+          (enrollment.programmeAccessGrant.programmeEnrollment.status === "ACTIVE" &&
+            enrollment.programmeAccessGrant.programmeEnrollment.mappingVersion === 1)
+        ))
+      );
+      const unlocked = validExistingAccess || parentPackageAccess;
       const completedIds = new Set(enrollment?.lessonProgress.map((item) => item.lessonId) ?? []);
       const completedLessons = course.lessons.filter((lesson) => completedIds.has(lesson.id)).length;
       const latest = enrollment?.attempts[0];
@@ -111,7 +121,7 @@ export async function GET() {
         verifiedReferencesCount: verifiedReferenceCount,
         requiredVerifiedReferences: 3,
         enrolled: unlocked,
-        enrollmentStatus: enrollment?.status ?? (parentPackageAccess ? "ACTIVE" : null),
+        enrollmentStatus: validExistingAccess ? enrollment?.status ?? null : (parentPackageAccess ? "ACTIVE" : null),
         isProgrammeStage: course.isProgrammeStage ?? false,
         pathwayId: course.pathwayId ?? null,
         programmeLevel: course.programmeLevel ?? null,
