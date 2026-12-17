@@ -30,12 +30,24 @@ export async function getComputerDigitalLearningEnrollment(
 ) {
   const existing = await prisma.academyEnrollment.findUnique({
     where: { userId_courseId: { userId, courseId } },
+    include: {
+      programmeAccessGrant: {
+        include: {
+          programmeEnrollment: { select: { status: true, mappingVersion: true } },
+        },
+      },
+    },
   });
 
-  // Individual enrolments and previously created programme child records keep
-  // their normal access. Pending individual payments are never overwritten.
+  // Completed learning records and individual enrolments remain valid.
+  // Programme-created active child records require the parent entitlement to
+  // remain active; pending individual payments are never overwritten.
   if (existing) {
-    return existing.status === "ACTIVE" || existing.status === "COMPLETED"
+    if (existing.status === "COMPLETED") return existing;
+    if (existing.status !== "ACTIVE") return null;
+    if (!existing.programmeAccessGrant) return existing;
+    const parent = existing.programmeAccessGrant.programmeEnrollment;
+    return parent.status === "ACTIVE" && parent.mappingVersion === COMPUTER_DIGITAL_PROGRAMME.mappingVersion
       ? existing
       : null;
   }
