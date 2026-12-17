@@ -503,6 +503,7 @@ export default function AcademyPage() {
 
   const activeCourseId = routeCourseId ?? expandedCourse;
   const selected = courses.find((course) => course.id === activeCourseId);
+  const selectedIsComputerDigital = !!selected && isComputerDigitalProgrammeCourse(selected.id, selected.pathwayId);
 
   const resultForSelected =
     assessmentResult && assessmentResult.courseId === activeCourseId
@@ -656,6 +657,7 @@ export default function AcademyPage() {
                     <div>
                       <h3 className="text-base font-bold text-white sm:text-lg">{shelf.title}</h3>
                       <p className="mt-1 text-xs text-slate-400">{shelf.description}</p>
+                      {shelf.id === "computer-digital" && <p className="mt-1 text-[11px] font-semibold text-cyan-200">One KSh 1,500 entry package · all 31 topics · five progressive stages. Paid enrolment remains closed pending academic approval.</p>}
                     </div>
                     <span className="shrink-0 rounded-full bg-cyan-300/10 px-3 py-1 text-[10px] font-semibold text-cyan-200">{shelf.courses.length} topics</span>
                   </div>
@@ -698,7 +700,7 @@ export default function AcademyPage() {
                           )}
                           <div className="mt-2 flex items-center justify-between gap-3">
                             <div className="min-w-0">
-                              <p className="text-[10px] text-amber-200">{course.isProgrammeStage ? `${course.programmeLevel ?? "Current"} stage · ` : ""}{money(course.priceKsh)} <span className="text-slate-500">· {course.lessonsCount} lessons</span></p>
+                              <p className="text-[10px] text-amber-200">{shelf.id === "computer-digital" ? "Included in one KSh 1,500 package" : <>{course.isProgrammeStage ? `${course.programmeLevel ?? "Current"} stage · ` : ""}{money(course.priceKsh)}</>} <span className="text-slate-500">· {course.lessonsCount} lessons</span></p>
                               {course.enrolled && <p className="mt-0.5 text-[10px] text-slate-500">{course.completion ? "Topic stage completed" : `${course.progressPercent}% complete`}</p>}
                             </div>
                             <button type="button" disabled={working === course.id || authRequired}
@@ -786,19 +788,21 @@ export default function AcademyPage() {
             )}
             {!selected.enrollmentOpen && selected.priceKsh > 0 && (
               <div className="mt-4 rounded-xl border border-amber-300/25 bg-amber-300/10 p-4">
-                <p className="text-sm font-bold text-amber-100">{selected.isProgrammeStage ? "Payment opens after academic approval" : "Paid enrolment is not yet open"}</p>
-                <p className="mt-1 text-xs leading-5 text-amber-100/80">{selected.isProgrammeStage
-                  ? (selected.curriculumBacked
-                    ? `This course is available to preview. Paid enrolment requires approved academic sign-off and at least ${selected.requiredVerifiedReferences} verified subject-specific references. ${selected.verifiedReferencesCount} of ${selected.requiredVerifiedReferences} references are verified so far.`
-                    : "This programme is available to preview while its subject-specific curriculum is developed. Paid enrolment remains closed.")
-                  : "This course is available to preview. Its paid enrolment has not been authorised yet, so no payment can be started."}</p>
+                <p className="text-sm font-bold text-amber-100">{selectedIsComputerDigital ? "One package — enrolment pending academic approval" : selected.isProgrammeStage ? "Payment opens after academic approval" : "Paid enrolment is not yet open"}</p>
+                <p className="mt-1 text-xs leading-5 text-amber-100/80">{selectedIsComputerDigital
+                  ? "The KSh 1,500 package is designed to cover all 31 computer and digital topics across the five learning stages. No payment or individual topic checkout is available until the programme receives academic approval."
+                  : selected.isProgrammeStage
+                    ? (selected.curriculumBacked
+                      ? `This course is available to preview. Paid enrolment requires approved academic sign-off and at least ${selected.requiredVerifiedReferences} verified subject-specific references. ${selected.verifiedReferencesCount} of ${selected.requiredVerifiedReferences} references are verified so far.`
+                      : "This programme is available to preview while its subject-specific curriculum is developed. Paid enrolment remains closed.")
+                    : "This course is available to preview. Its paid enrolment has not been authorised yet, so no payment can be started."}</p>
               </div>
             )}
             <div className="mt-5 flex flex-wrap gap-3">
               {selected.curriculumBacked && selected.lessons.length > 0 && (
                 <Link href="#free-preview" className="rounded-xl bg-cyan-300 px-5 py-3 text-sm font-extrabold text-slate-950 hover:bg-cyan-200">Start free lesson preview</Link>
               )}
-              <button type="button" disabled={working === selected.id || selected.locked || !selected.enrollmentOpen} onClick={() => void enroll(selected)} className="rounded-xl bg-slate-700 px-5 py-3 text-sm font-extrabold text-white disabled:cursor-not-allowed disabled:opacity-50">{working === selected.id ? "Please wait…" : (selected.academicApproved || selected.pilotEnrollmentOpen) ? `Enrol & Pay · ${money(selected.priceKsh)}` : `Enrol & Pay · ${money(selected.priceKsh)} (Not yet open)`}</button>
+              <button type="button" disabled={working === selected.id || selected.locked || !selected.enrollmentOpen || selectedIsComputerDigital} onClick={() => void enroll(selected)} className="rounded-xl bg-slate-700 px-5 py-3 text-sm font-extrabold text-white disabled:cursor-not-allowed disabled:opacity-50">{working === selected.id ? "Please wait…" : selectedIsComputerDigital ? "Package enrolment pending approval" : (selected.academicApproved || selected.pilotEnrollmentOpen) ? `Enrol & Pay · ${money(selected.priceKsh)}` : `Enrol & Pay · ${money(selected.priceKsh)} (Not yet open)`}</button>
               <Link href="/academy" className="rounded-xl border border-white/20 px-5 py-3 text-sm font-semibold text-white hover:bg-white/10">Back to catalogue</Link>
             </div>
             <p className="mt-3 text-xs text-slate-500">{selected.curriculumBacked && selected.lessons.length > 0
