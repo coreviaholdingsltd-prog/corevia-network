@@ -108,7 +108,7 @@ export async function GET() {
         questionsCount: course.questions.length,
         completedLessons,
         progressPercent: enrollment?.completion ? 100 : Math.round((completedLessons / course.lessons.length) * 100),
-        lessons: unlocked ? course.lessons.map((lesson) => ({ ...lesson, completed: completedIds.has(lesson.id) })) : [],
+        lessons: (unlocked || curriculumBacked) ? course.lessons.map((lesson) => ({ ...lesson, completed: unlocked && completedIds.has(lesson.id) })) : [],
         questions: unlocked ? course.questions.map(({ id, prompt, options }) => ({ id, prompt, options })) : [],
         latestAttempt: latest ? { score: latest.score, totalQuestions: latest.totalQuestions, passed: latest.passed, createdAt: latest.createdAt } : null,
         completion: enrollment?.completion ? { certificateCode: enrollment.completion.certificateCode, issuedAt: enrollment.completion.issuedAt } : null,
