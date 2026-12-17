@@ -169,6 +169,66 @@ function buildQuestions(subject: AcademyCourse, stage: ProgrammeStage, stageInde
   // stage framing and feedback raise the expected reasoning level without
   // inventing unsupported facts or recycling a cross-subject question bank.
   const sourceQuestions = Array.isArray(subject.questions) ? subject.questions : [];
+
+  function buildFocusedStageBank(prefix: string, subject: string, focusByStage: string[][]): AcademyCourse["questions"][] {
+    const labels = ["Certificate foundation", "Diploma application", "Degree analysis", "Masters critical evaluation", "Doctoral research preparation"];
+    return focusByStage.map((focuses, si) => focuses.map((focus, qi) => {
+      const answer = si === 0
+        ? "Identify the " + focus + " requirement, follow the safe documented procedure and check the result."
+        : si === 1
+          ? "Apply " + focus + " to the case, verify the output and record any exception."
+          : si === 2
+            ? "Compare evidence about " + focus + " against the requirement and justify the selected method."
+            : si === 3
+              ? "Evaluate alternatives for " + focus + " against risk, quality, maintainability and documented constraints."
+              : "Design a reproducible inquiry into " + focus + ", disclose limitations and report evidence transparently.";
+      const choices = [answer, "Skip the relevant checks and rely on an unsupported assumption.", "Change the source record or requirement until the result appears acceptable.", "Ignore safety, permissions and evidence because the task is routine."];
+      const shift = (si + qi) % 4;
+      return { id: prefix + "-stage-" + (si + 1) + "-q-" + (qi + 1), prompt: labels[si] + ": In " + subject + ", which approach best addresses " + focus + "?", options: choices.slice(shift).concat(choices.slice(0, shift)), answerIndex: (4 - shift) % 4, explanation: answer + " This demonstrates the expected " + labels[si].toLowerCase() + " reasoning for " + subject + "." };
+    }));
+  }
+  const electricalTechnicalStageQuestions = buildFocusedStageBank("electrical-technical", "Electrical & Technical Skills Awareness", [
+    ["electrical hazard recognition","safe isolation and verification","basic circuit symbols and component identification"],
+    ["multimeter setup and measurement records","protective-device selection","cable ratings and installation conditions"],
+    ["measurement uncertainty and fault diagnosis","protection coordination","evidence-based circuit compliance"],
+    ["maintainability and lifecycle risk","comparison of protection strategies","technical reporting of test limitations"],
+    ["research gaps in electrical safety practice","reproducible and ethically controlled test protocols","transparent reporting of unexpected results"]
+  ]);
+  const cloudStorageStageQuestions = buildFocusedStageBank("cloud-storage", "OneDrive & SharePoint: Cloud Files and Team Sites", [
+    ["OneDrive file organisation","specific sharing permissions","SharePoint document libraries"],
+    ["read-only collaboration access","version history and co-authoring","controlled migration into SharePoint"],
+    ["permission inheritance and least privilege","metadata and information architecture","response to unintended link disclosure"],
+    ["cloud governance and retention design","collaboration usability and security trade-offs","lifecycle and access-review measures"],
+    ["ethical evaluation of cloud access controls","responsible disclosure of access weaknesses","validated contributions to collaboration governance"]
+  ]);
+  const pdfWorkflowStageQuestions = buildFocusedStageBank("pdf-workflow", "PDF Creation, Forms & Digital Document Workflow", [
+    ["PDF export inspection","fillable form fields","privacy when sharing completed PDFs"],
+    ["accessible field labels and validation","OCR accuracy review","controlled document revisions"],
+    ["form usability and keyboard navigation","metadata and sensitive-data review","editable source and released PDF control"],
+    ["automated document workflow risk","exception handling and approvals","controlled correction of released forms"],
+    ["research methods for document workflow quality","accessibility evaluation limits","reproducible workflow improvement"]
+  ]);
+  const graphicDesignStageQuestions = buildFocusedStageBank("graphic-design-office", "Graphic Design for Office Work: Canva & Image Tools", [
+    ["visual hierarchy and readable typography","image licensing and attribution","output-size legibility checks"],
+    ["flyer layout and whitespace","print bleed and safe margins","consistent brand templates"],
+    ["audience-based design comparison","information hierarchy","pre-publication quality assurance"],
+    ["multi-format campaign adaptation","brand consistency and accessibility","evidence-based campaign performance"],
+    ["ethical studies of visual comprehension","transparent reporting of design experiments","validated original design methods"]
+  ]);
+  const accountingSoftwareStageQuestions = buildFocusedStageBank("accounting-software-practice", "Accounting Software & Digital Bookkeeping Practice", [
+    ["supplier invoice verification","customer receipt allocation","named user accounts and role permissions"],
+    ["bank-feed reconciliation","credit-note allocation","chart-of-accounts classification"],
+    ["expense variance investigation","period-end adjustment approvals","audit logs and role-based controls"],
+    ["accounting configuration and statutory requirements","persistent reconciliation exceptions","accounts-payable workflow performance"],
+    ["ethical comparison of accounting controls","transparent investigation of ledger discrepancies","validated digital bookkeeping control frameworks"]
+  ]);
+  const cadBasicsStageQuestions = buildFocusedStageBank("cad-basics", "Computer-Aided Design (CAD) Basics for Technical Work", [
+    ["drawing units and scale","dimension annotations","drawing layers and organisation"],
+    ["geometric constraints","reusable blocks and components","technical drawing release checks"],
+    ["dimensional verification against tolerances","3D model and 2D drawing consistency","requirements traceability and revisions"],
+    ["manufacturability and assembly constraints","design trade-off analysis","collaborative CAD revision control"],
+    ["reproducible CAD validation methods","simulation assumptions and limitations","original research contributions in CAD methods"]
+  ]);
   const accountingQuestions: AcademyCourse["questions"] = [
     {id:"accounting-assessment-1",prompt:"A business owner contributes KES 50,000 to the business bank account. Which treatment best reflects the transaction?",options:["Record it as sales revenue because cash increased.","Record an increase in cash and a corresponding increase in owner's equity.","Record it as a supplier expense and reduce cash.","Record it as a customer receivable until an invoice is issued."],answerIndex:1,explanation:"An owner contribution increases the business asset (cash) and owner's equity; it is not revenue from customers."},
     {id:"accounting-assessment-2",prompt:"A customer pays KES 7,000 against an invoice of KES 12,000. What should the accounting package show after the receipt is correctly allocated?",options:["The invoice is fully settled and the extra KES 5,000 becomes income.","The receipt is recorded as a new sale and the original invoice remains unchanged.","The customer receivable is reduced by KES 7,000 and KES 5,000 remains outstanding.","The invoice should be deleted and recreated for KES 5,000."],answerIndex:2,explanation:"Allocating a partial receipt against the correct invoice reduces the receivable by the amount received and leaves the unpaid balance visible."},
@@ -1357,8 +1417,18 @@ const assessmentQuestions = subject.id === "computer-engineering-design-testing"
       ? AI_LITERACY_BASICS_STAGE_QUESTIONS[stageIndex] ?? sourceQuestions
       : subject.id === "digital-marketing-social-media"
         ? DIGITAL_MARKETING_STAGE_QUESTIONS[stageIndex] ?? sourceQuestions
-        : subject.id === "accounting-software-practice"
-    ? accountingQuestions
+        : subject.id === "electrical-technical-skills-awareness"
+      ? electricalTechnicalStageQuestions[stageIndex] ?? sourceQuestions
+      : subject.id === "cloud-storage-onedrive-sharepoint"
+        ? cloudStorageStageQuestions[stageIndex] ?? sourceQuestions
+        : subject.id === "pdf-document-workflow"
+          ? pdfWorkflowStageQuestions[stageIndex] ?? sourceQuestions
+          : subject.id === "graphic-design-for-office-work"
+            ? graphicDesignStageQuestions[stageIndex] ?? sourceQuestions
+            : subject.id === "computer-aided-design-cad-basics"
+              ? cadBasicsStageQuestions[stageIndex] ?? sourceQuestions
+              : subject.id === "accounting-software-practice"
+                ? accountingSoftwareStageQuestions[stageIndex] ?? sourceQuestions
     : subject.id === "digital-foundations"
       ? digitalFoundationsStageQuestions[stageIndex] ?? sourceQuestions
       : subject.id === "computer-office-skills"
