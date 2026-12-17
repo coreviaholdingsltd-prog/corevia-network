@@ -949,7 +949,98 @@ const SOFTWARE_INSTALLATION_STAGE_QUESTIONS = productivityStageBank("software", 
   ]
 ]);
 
-const assessmentQuestions = subject.id === "desktop-publishing-and-layout"
+
+const HARDWARE_STAGE_QUESTIONS = productivityStageBank("hardware", [
+  [
+    ["Which component executes instructions in a computer?", ["CPU.", "Monitor.", "Keyboard.", "Speaker."], 0, "The central processing unit executes program instructions."],
+    ["Which component provides temporary working memory?", ["SSD.", "RAM.", "Power supply.", "Printer."], 1, "RAM holds data and instructions currently in use."],
+    ["Which device is primarily used for long-term local storage?", ["CPU cache.", "Register.", "SSD or hard disk.", "Cooling fan."], 2, "Persistent storage retains data when power is off."]
+  ],
+  [
+    ["A computer powers on but displays no image. Which initial check is sensible?", ["Replace the CPU immediately.", "Format the storage drive.", "Remove every component.", "Check monitor power, display cable and selected input before deeper diagnosis."], 3, "Begin with simple external checks before invasive troubleshooting."],
+    ["Why does a motherboard matter?", ["It connects components and provides communication pathways.", "It stores all files permanently.", "It replaces the operating system.", "It displays images without a GPU."], 0, "The motherboard provides the platform and interconnects for system components."],
+    ["A user wants faster application loading. Which upgrade may help when storage is the bottleneck?", ["A larger monitor.", "An SSD.", "A new keyboard.", "More speakers."], 1, "An SSD can reduce storage access latency compared with a mechanical drive."]
+  ],
+  [
+    ["A workstation shuts down under heavy load. What diagnostic approach is best?", ["Assume the keyboard is faulty.", "Disable all protections.", "Check temperatures, cooling, power delivery and system logs under controlled conditions.", "Replace the motherboard without testing."], 2, "Thermal and power faults should be investigated using evidence."],
+    ["A technician is selecting compatible memory. What must be checked?", ["Only the module colour.", "Whether it fits in a pocket.", "The brand of monitor.", "Motherboard-supported memory type, capacity, speed and configuration."], 3, "Compatibility depends on motherboard and processor specifications."],
+    ["What is the purpose of firmware such as UEFI?", ["It initialises hardware and helps start the boot process.", "It replaces all user applications.", "It stores every document.", "It increases internet bandwidth."], 0, "Firmware prepares hardware and hands control to the boot process."]
+  ],
+  [
+    ["An organisation is specifying a fleet of workstations. What is the soundest method?", ["Choose parts solely by appearance.", "Define workloads, performance targets, compatibility, reliability, security and lifecycle cost.", "Buy the most expensive parts regardless of use.", "Ignore warranty and support."], 1, "System design should match requirements and total cost of ownership."],
+    ["A hardware failure is intermittent. What improves diagnostic confidence?", ["Change several components simultaneously.", "Ignore environmental conditions.", "Record symptoms, reproduce safely, isolate variables and test known-good components.", "Replace all devices in the room."], 2, "Controlled fault isolation avoids unsupported conclusions."],
+    ["What should be considered before disposing of a failed storage device?", ["Only its physical size.", "Whether its label is attractive.", "Whether it still fits a computer.", "Data sensitivity, sanitisation requirements and approved disposal procedures."], 3, "Storage media can retain sensitive information after failure."]
+  ],
+  [
+    ["A doctoral study investigates energy-efficient computing hardware. Which design is most defensible?", ["Define comparable workloads and energy metrics, control system configuration and report uncertainty.", "Compare unrelated computers using different workloads.", "Measure only case temperature.", "Select only results that support the hypothesis."], 0, "Comparable workloads and controlled conditions support valid measurement."],
+    ["How should a researcher handle hardware benchmark reproducibility?", ["Publish only the highest score.", "Document hardware revisions, firmware, software, workload, environment and measurement method.", "Hide unsuccessful runs.", "Change test settings between devices without disclosure."], 1, "Reproducibility requires a complete record of test conditions."],
+    ["A study identifies a safety issue during hardware testing. What is required?", ["Continue testing without changes.", "Conceal the incident.", "Stop unsafe activity, follow risk controls and report the issue through approved procedures.", "Publish participant details."], 2, "Research safety and incident reporting take precedence over data collection."]
+  ]
+]);
+
+const MAINTENANCE_STAGE_QUESTIONS = productivityStageBank("itmaint", [
+  [
+    ["What is a safe first step before opening a desktop computer?", ["Disconnect power and follow appropriate electrostatic-discharge precautions.", "Pour water on the case.", "Leave the power cable connected.", "Touch exposed circuit contacts."], 0, "Power isolation and ESD precautions reduce injury and component damage."],
+    ["What is preventive maintenance?", ["Repairing only after total failure.", "Planned checks and care intended to reduce faults.", "Deleting user accounts weekly.", "Replacing every component monthly."], 1, "Preventive maintenance aims to reduce failures and extend useful life."],
+    ["Why should important files be backed up?", ["To make the computer heavier.", "To remove the need for security.", "To support recovery after loss, damage or accidental deletion.", "To increase screen brightness."], 2, "Backups provide a recovery path when primary data is unavailable."]
+  ],
+  [
+    ["A laptop is overheating and its fan is unusually loud. What should a technician do first?", ["Block the air vents.", "Keep running demanding tests indefinitely.", "Disable thermal protection.", "Check vents, fan operation and safe environmental conditions; clean only using approved procedures."], 3, "Airflow and cooling checks are appropriate early diagnostic steps."],
+    ["A user reports intermittent network access. What is a useful first diagnostic action?", ["Check connection status, cables or Wi-Fi signal and compare with another device.", "Reinstall the operating system immediately.", "Replace the display.", "Delete all documents."], 0, "Basic connectivity checks help isolate device, link and service issues."],
+    ["Why should a technician document each support action?", ["It makes repairs slower without benefit.", "It creates a traceable record for handover, audit and future diagnosis.", "It replaces user consent.", "It guarantees every fault is fixed."], 1, "Clear records support continuity and accountability."]
+  ],
+  [
+    ["Several computers develop the same fault after an update. What is the best response?", ["Treat every case as unrelated.", "Delete all logs.", "Look for a common change, compare affected systems and follow change/rollback procedures.", "Replace all computers immediately."], 2, "A shared timeline and controlled comparison can reveal a common cause."],
+    ["A support team is overwhelmed by incidents. What improves prioritisation?", ["First come first served in every situation.", "Handle only easy tickets.", "Ignore business impact.", "Classify by impact, urgency, affected users and service criticality."], 3, "Impact and urgency provide a rational basis for prioritisation."],
+    ["A technician suspects malware on a workstation. What should happen?", ["Follow incident-response procedures, isolate as directed and preserve relevant evidence.", "Copy suspicious files to colleagues.", "Disable all security monitoring.", "Delete logs before reporting."], 0, "Containment and evidence preservation help manage security incidents."]
+  ],
+  [
+    ["An organisation is designing an IT maintenance programme. What should it include?", ["Only a list of spare parts.", "Asset inventory, maintenance schedules, service levels, change control, backups and escalation.", "Unrecorded repairs only.", "Unrestricted administrator access for everyone."], 1, "A mature programme combines asset, service and risk controls."],
+    ["A critical system needs maintenance during business hours. What is the best approach?", ["Proceed without informing users.", "Disable backups.", "Assess risk, approve a change, communicate downtime and prepare a tested recovery plan.", "Ignore service dependencies."], 2, "Planned change management reduces avoidable service disruption."],
+    ["How should a manager assess service-desk performance?", ["Count tickets closed only, regardless of quality.", "Reward premature closure.", "Ignore repeat incidents.", "Use appropriate measures such as resolution time, recurrence, user outcomes and service-level performance."], 3, "Balanced service metrics measure both efficiency and service quality."]
+  ],
+  [
+    ["A doctoral study evaluates predictive maintenance for computer equipment. What is most important?", ["Define failure outcomes, compare prediction against suitable baselines and account for asset age and workload.", "Count alerts without checking accuracy.", "Assume every alert predicts failure.", "Exclude false alarms from analysis."], 0, "Prediction quality requires outcome validation and relevant baselines."],
+    ["What is an ethical consideration when analysing employee support tickets?", ["Publish names and device identifiers.", "Minimise personal data, restrict access and use transparent, approved analysis.", "Collect passwords from tickets.", "Retain all data forever."], 1, "Support records can contain sensitive personal and organisational information."],
+    ["A maintenance intervention reduces downtime but raises costs. How should findings be presented?", ["Report only reduced downtime.", "Hide the added costs.", "Present costs, benefits, uncertainty and context for decision-makers.", "Claim the programme is always optimal."], 2, "A balanced evaluation makes trade-offs visible."]
+  ]
+]);
+
+const DIGITAL_LOGIC_STAGE_QUESTIONS = productivityStageBank("logic", [
+  [
+    ["In Boolean logic, what is the output of NOT 1?", ["0.", "1.", "2.", "Undefined in every system."], 0, "NOT inverts a binary value."],
+    ["Which gate outputs 1 only when both inputs are 1?", ["OR.", "AND.", "NOT.", "XOR."], 1, "AND is true only when both inputs are true."],
+    ["What does a truth table show?", ["The physical size of a processor.", "A list of programming languages.", "Outputs for every possible combination of input values.", "The price of logic components."], 2, "Truth tables enumerate input combinations and their outputs."]
+  ],
+  [
+    ["For an OR gate with inputs A=0 and B=1, what is the output?", ["0.", "2.", "Undefined.", "1."], 3, "OR outputs 1 when at least one input is 1."],
+    ["Which gate produces 1 when its two inputs differ?", ["XOR.", "AND.", "NOR.", "XNOR."], 0, "XOR is true when the inputs are unequal."],
+    ["What is the purpose of a logic diagram?", ["To show a computer's file hierarchy.", "To represent logical operations and signal connections.", "To list software licences.", "To measure battery capacity."], 1, "Logic diagrams communicate circuit structure and behaviour."]
+  ],
+  [
+    ["Which expression is equivalent to NOT(A AND B) by De Morgan's law?", ["NOT A AND NOT B.", "A OR B.", "NOT A OR NOT B.", "A AND NOT B."], 2, "De Morgan's law transforms the complement of a conjunction into a disjunction of complements."],
+    ["Why simplify a Boolean expression?", ["To increase the number of gates.", "To make the truth table incomplete.", "To remove all input variables.", "To reduce implementation complexity while preserving function."], 3, "Equivalent simplification can reduce gate count, delay or cost."],
+    ["A circuit output is wrong for one input combination. What should be checked first?", ["Compare the implemented logic and wiring against the truth table for that combination.", "Replace every gate at random.", "Change the power supply rating without testing.", "Ignore the mismatch."], 0, "A targeted truth-table comparison helps locate the logic error."]
+  ],
+  [
+    ["An engineer is implementing a combinational control circuit. What should be done before hardware construction?", ["Choose gates by appearance.", "Specify inputs, outputs, truth table, constraints and verify the simplified logic.", "Skip simulation.", "Use undocumented assumptions."], 1, "A complete specification and verification reduce design errors."],
+    ["What is a key difference between combinational and sequential logic?", ["Combinational circuits always require memory.", "Sequential circuits never use clocks.", "Sequential outputs can depend on stored state as well as current inputs.", "Combinational circuits cannot have outputs."], 2, "Sequential systems include state, often held in memory elements."],
+    ["A logic circuit is safety-critical. What evidence is important before release?", ["A single successful demonstration.", "An attractive schematic only.", "An informal verbal assurance.", "Requirements traceability, simulation, testing, review and documented failure analysis."], 3, "Safety-critical design requires systematic verification and evidence."]
+  ],
+  [
+    ["A doctoral project compares Boolean minimisation techniques. What is a defensible evaluation?", ["Use defined circuit sets and metrics such as gate count, delay and power under consistent constraints.", "Compare unrelated circuits without controls.", "Report only the smallest result.", "Assume fewer terms always means lower power."], 0, "A fair comparison defines consistent workloads and meaningful implementation metrics."],
+    ["How should a researcher report a discrepancy between a formal model and physical circuit?", ["Hide the physical result.", "Document assumptions, measurement conditions, likely causes and follow-up validation.", "Change the model without recording it.", "Claim the circuit is correct because simulation passed."], 1, "Differences between model and hardware must be analysed transparently."],
+    ["What is essential when publishing reusable digital-logic research?", ["Only a screenshot of the final circuit.", "Omit test vectors.", "Provide sufficient design, test, tool and constraint information for independent evaluation.", "Include private credentials."], 2, "Reproducible technical research requires methods and test evidence."]
+  ]
+]);
+
+const assessmentQuestions = subject.id === "computer-hardware-fundamentals"
+    ? HARDWARE_STAGE_QUESTIONS[stageIndex] ?? sourceQuestions
+    : subject.id === "computer-maintenance-it-support"
+      ? MAINTENANCE_STAGE_QUESTIONS[stageIndex] ?? sourceQuestions
+      : subject.id === "digital-logic-boolean-design"
+        ? DIGITAL_LOGIC_STAGE_QUESTIONS[stageIndex] ?? sourceQuestions
+        : subject.id === "desktop-publishing-and-layout"
     ? DESKTOP_PUBLISHING_STAGE_QUESTIONS[stageIndex] ?? sourceQuestions
     : subject.id === "windows-operating-system-file-management"
       ? WINDOWS_FILE_MANAGEMENT_STAGE_QUESTIONS[stageIndex] ?? sourceQuestions
