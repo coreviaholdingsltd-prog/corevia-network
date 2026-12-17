@@ -413,8 +413,8 @@ export default function AcademyPage() {
     return { id: "general-skills", title: "General Skills", description: "Related practical learning topics." };
   };
 
-  const programmeTopics = courses.filter((course) => !course.isProgrammeStage);
-  const programmeStages = courses.filter((course) => course.isProgrammeStage);
+  const programmeTopics = visibleCourses.filter((course) => !course.isProgrammeStage);
+  const programmeStages = visibleCourses.filter((course) => course.isProgrammeStage);
   const programmeShelves = Array.from(
     programmeTopics.reduce((groups, topic) => {
       const parent = parentProgrammeFor(topic);
