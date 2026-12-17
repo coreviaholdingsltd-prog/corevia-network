@@ -197,7 +197,7 @@ function buildQuestions(subject: AcademyCourse, stage: ProgrammeStage, stageInde
     ...question,
     id: subject.id + "-" + stage.label.toLowerCase() + "-subject-assessment-" + (index + 1),
     prompt: levelFraming + question.prompt + " Select the best-supported answer.",
-    explanation: (question.explanation?.trim() || "Review the relevant subject lesson and identify the evidence supporting the answer.") + " At " + stage.learnerLabel + " level, demonstrate: " + stage.outcome + ".",
+    explanation: (question.explanation?.trim() || "Review the relevant subject lesson and identify the evidence supporting the answer.") + " At " + stage.learnerLabel + " level, demonstrate: " + stage.outcome + ". WORKED-ANSWER GUIDE — Identify the principle tested, point to the key clue in the question, explain why the selected option follows from that clue, and state why a tempting alternative is weaker. SELF-MARKING GUIDE — Check that your response (1) selects the defensible answer, (2) uses a relevant principle or evidence to justify it, and (3) applies the principle accurately to the situation. The quiz records the selected option; use these three checks for written practice and tutor feedback, not as an automated three-mark score.",
   }));
 }
 
