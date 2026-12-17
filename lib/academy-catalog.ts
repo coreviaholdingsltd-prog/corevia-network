@@ -6214,7 +6214,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
     title: "AI Literacy & Responsible Use",
     category: "Computer & Digital Skills",
     level: "Foundation",
-    description: "Understand artificial intelligence, practical applications, limitations, and responsible use.",
+    description: "Focus on AI ethics in practice: privacy, bias, fairness, human oversight, transparency and accountable workplace use. For prompt-writing and output-checking skills, see AI Literacy Basics.",
     priceKsh: 300,
     published: true,
     lessons: [
