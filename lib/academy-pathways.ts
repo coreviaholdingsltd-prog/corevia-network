@@ -656,7 +656,38 @@ const DIGITAL_MARKETING_STAGE_QUESTIONS: AcademyCourse["questions"][] = [
     ]
   ];
 
-  const assessmentQuestions = subject.id === "freelancing-digital-careers"
+  
+const STUDY_SKILLS_STAGE_QUESTIONS: AcademyCourse["questions"][] = [
+[
+stageQuestion("study-c1","Which habit best supports reliable learning?",["Use short planned sessions and regular review.","Read once without checking understanding.","Wait until the night before an assessment.","Copy notes without thinking."],0,"Spaced practice and active recall support retention."),
+stageQuestion("study-c2","A learner does not understand a lesson. What is useful?",["Give up.","Identify the unclear point and ask a focused question.","Memorise unrelated notes.","Assume the material is impossible."],1,"A specific question helps close a learning gap."),
+stageQuestion("study-c3","What should a realistic weekly study plan include?",["Only the exam date.","Every hour without breaks.","Clear tasks, time estimates, review and rest.","Tasks with no deadlines."],2,"A balanced plan makes progress visible and allows rest.")
+],
+[
+stageQuestion("study-d1","Which technique helps check what a learner remembers?",["Highlight every sentence.","Reread without a goal.","Avoid practice questions.","Close notes, retrieve key ideas, then check gaps."],3,"Active retrieval reveals what is remembered and what needs study."),
+stageQuestion("study-d2","Two assignments are due soon. How should a learner prioritise?",["Compare deadlines, importance and effort, then schedule milestones.","Choose only the easiest.","Ignore both.","Work on the latest notification."],0,"A priority plan reduces deadline risk."),
+stageQuestion("study-d3","What is the best use of feedback on a draft?",["Treat it as personal criticism.","Identify issues, revise and check the changes.","Delete the draft.","Change only the font."],1,"Feedback is useful when converted into specific revisions.")
+],
+[
+stageQuestion("study-g1","How should a learner compare two study methods fairly?",["Use unrelated topics and measures.","Choose a favourite method.","Define comparable tasks and measures, record conditions and note limitations.","Claim one method works for everyone after one session."],2,"Fair comparisons require clear measures and attention to confounding factors."),
+stageQuestion("study-g2","A group project has uneven contributions. What is strongest?",["Clarify roles, deliverables, milestones and a respectful way to raise blockers.","Let one person do everything.","Remove deadlines.","Grade using assumptions."],0,"Explicit responsibilities and progress checks improve accountability."),
+stageQuestion("study-g3","Which evidence best shows mastery of a skill?",["A highlighted page.","Hours spent alone.","A claim that it is easy.","Completing a new task independently to stated criteria."],3,"Transfer to a new task is strong evidence of learning.")
+],
+[
+stageQuestion("study-m1","A programme has high completion but weak practical performance. What should be examined?",["Only enrolment numbers.","Alignment of outcomes, teaching, assessment validity and feedback.","The course title.","Whether learners can skip practice."],1,"Evaluation should examine alignment and evidence of competence."),
+stageQuestion("study-m2","How should an institution support different learner access needs?",["Use one fixed format.","Remove learning outcomes.","Offer accessible materials and reasonable alternatives while preserving standards.","Assume learners will arrange everything."],2,"Accessibility supports participation while preserving intended outcomes."),
+stageQuestion("study-m3","What is a defensible way to evaluate a study-skills intervention?",["Predefine outcomes, use suitable comparison evidence, protect participants and report limitations.","Select only positive testimonials.","Change measures after seeing results.","Publish personal learner records."],0,"Predefined measures and transparent limitations strengthen evaluation.")
+],
+[
+stageQuestion("study-p1","A study claims a strategy causes higher achievement. What is essential?",["A persuasive title.","Many social-media likes.","Assume correlation proves cause.","A design addressing alternative explanations, measurement and ethics."],3,"Causal claims require designs that address confounding and alternatives."),
+stageQuestion("study-p2","What makes a doctoral-level learning intervention proposal researchable?",["A broad ambition without a population.","A clear problem, literature-grounded questions, methods, ethics and feasible evaluation.","Guaranteed results.","A list of preferred conclusions."],1,"A proposal connects a justified problem to feasible methods and ethical evaluation."),
+stageQuestion("study-p3","How should researchers report mixed intervention results?",["Report only the strongest outcome.","Hide unexpected findings.","Present prespecified outcomes, uncertainty and limits; distinguish evidence from interpretation.","Claim universal effectiveness."],2,"Transparent reporting avoids selective conclusions.")
+]
+];
+
+const assessmentQuestions = subject.id === "study-skills-learning-confidence"
+    ? STUDY_SKILLS_STAGE_QUESTIONS[stageIndex] ?? sourceQuestions
+    : subject.id === "freelancing-digital-careers"
     ? FREELANCING_STAGE_QUESTIONS[stageIndex] ?? sourceQuestions
     : subject.id === "ai-literacy-responsible-use"
       ? AI_RESPONSIBLE_STAGE_QUESTIONS[stageIndex] ?? sourceQuestions
