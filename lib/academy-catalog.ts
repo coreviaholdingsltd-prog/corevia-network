@@ -12649,3 +12649,28 @@ ACADEMY_COURSES.push(...buildAcademyPathwayCourses([...ACADEMY_COURSES]));
 export function findAcademyCourse(courseId: string) {
   return ACADEMY_COURSES.find((course) => course.id === courseId && course.published) ?? null;
 }
+
+
+// Official further-reading references for the first Computer & Digital Skills
+// subjects. These links are starting points for instructor verification, not
+// claims of endorsement or accreditation.
+const COMPUTER_DIGITAL_OFFICIAL_READINGS: Record<string, string> = {
+  "OneNote & Digital Note Organisation": "Microsoft Support — OneNote help and learning: https://support.microsoft.com/en-us/onenote",
+  "Google Workspace: Docs, Sheets, Slides & Drive": "Google Workspace Learning Center — official user guides: https://support.google.com/a/users/",
+  "LibreOffice: Writer, Calc, Impress, Draw & Base": "The Document Foundation — official LibreOffice documentation: https://documentation.libreoffice.org/",
+  "Desktop Publishing, Flyers & Digital Layout": "Canva Design School — design principles and learning resources: https://www.canva.com/designschool/",
+  "Windows Operating System & File Management": "Microsoft Support — Windows help and learning: https://support.microsoft.com/en-us/windows",
+  "Software Installation, Updates & App Management": "Microsoft Support — Windows app and update guidance: https://support.microsoft.com/en-us/windows",
+  "Computer Hardware & System Components": "Cisco Networking Academy — IT Essentials and computer hardware learning: https://www.netacad.com/courses/it-essentials",
+  "Computer Maintenance & IT Support": "CompTIA — A+ certification objectives and support-skills framework: https://www.comptia.org/certifications/a",
+  "Digital Logic & Boolean Design": "All About Circuits — Digital circuits textbook: https://www.allaboutcircuits.com/textbook/digital/",
+  "Computer Architecture & Microprocessors": "Cornell University — Computer Systems Organization course materials: https://www.cs.cornell.edu/courses/cs3410/"
+};
+for (const course of ACADEMY_COURSES) {
+  const reading = COMPUTER_DIGITAL_OFFICIAL_READINGS[course.title];
+  if (!reading || !Array.isArray(course.lessons) || !course.lessons.length) continue;
+  const first = course.lessons[0];
+  if (!first.content.some((item) => item.includes("OFFICIAL FURTHER READING —"))) {
+    first.content.push("OFFICIAL FURTHER READING — " + reading + " Consult the provider's current documentation, check the publication context, and use it alongside instructor guidance. Accessed 17 December 2026.");
+  }
+}
