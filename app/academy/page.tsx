@@ -392,9 +392,29 @@ export default function AcademyPage() {
 
   const parentProgrammeFor = (course: Course) => {
     const searchable = `${course.id} ${course.title} ${course.category} ${course.description}`.toLocaleLowerCase();
-    // Test the more specific subjects first: "agribusiness" contains "business",
-    // "foundational English" contains "communication", and "digital careers"
-    // contains "digital". This keeps every topic in its intended parent shelf.
+    const category = course.category.trim().toLocaleLowerCase();
+    // Preserve an explicitly assigned catalogue category before using title keywords.
+    // This prevents "AI Literacy" and "Financial Literacy" being misrouted by "literacy",
+    // and keeps "Foundational English Communication" out of the careers shelf.
+    if (category === "computer & digital skills") {
+      return { id: "computer-digital", title: "Computer & Digital Skills", description: "One connected learning programme, with computer, software and digital-work short courses organised as topics." };
+    }
+    if (category === "business & enterprise") {
+      return { id: "business-enterprise", title: "Business & Enterprise", description: "Business, finance, enterprise and operational skills." };
+    }
+    if (category === "career & professional skills") {
+      return { id: "career-professional", title: "Career & Professional Skills", description: "Communication, leadership and practical career skills." };
+    }
+    if (category === "foundational learning") {
+      return { id: "foundational-learning", title: "Foundational Learning", description: "Reading, numeracy, communication and general learning skills." };
+    }
+    if (category === "agriculture & agribusiness") {
+      return { id: "agriculture", title: "Agriculture & Agribusiness", description: "Agriculture, farming and agribusiness topics." };
+    }
+    if (category === "technical skills") {
+      return { id: "technical", title: "Technical Skills", description: "Applied technical knowledge, engineering and safety topics." };
+    }
+    // Resolve the few legacy "General Skills" entries by their subject meaning.
     if (/agriculture|farming|agribusiness/.test(searchable)) {
       return { id: "agriculture", title: "Agriculture & Agribusiness", description: "Agriculture, farming and agribusiness topics." };
     }
@@ -413,7 +433,6 @@ export default function AcademyPage() {
     if (/electrical|technical|engineering|tools|safety|cad|electronics|embedded/.test(searchable)) {
       return { id: "technical", title: "Technical Skills", description: "Applied technical knowledge, engineering and safety topics." };
     }
-    // Keep uncategorised general foundation topics inside the six approved shelves.
     return { id: "foundational-learning", title: "Foundational Learning", description: "Reading, numeracy, communication and general learning skills." };
   };
 
