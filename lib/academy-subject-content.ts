@@ -110,9 +110,59 @@ const DIGITAL_FOUNDATIONS_STAGE_EXTENSIONS: ProgrammeStageExtension[] = [
   ]
 ];
 
+
+ 
+// Distinct applied learning for Computer Basics & Microsoft 365. Each unit
+// progresses from guided operation to evaluation, governance and research.
+const COMPUTER_OFFICE_STAGE_EXTENSIONS: ProgrammeStageExtension[] = [
+  [
+    "CERTIFICATE PRACTICE — Identify the Windows desktop, taskbar, settings and common file locations on a training device. Open and close an application safely and record the steps.",
+    "DIPLOMA PRACTICE — Compare device and operating-system requirements for a small office, checking current vendor specifications, support dates, accessibility and total cost.",
+    "DEGREE ANALYSIS — Evaluate endpoint choices for a defined organisation using compatibility, security, support lifecycle, user needs and operational cost; justify a recommendation.",
+    "MASTERS DESIGN — Design an endpoint-management standard covering configuration baselines, identity, patching, asset inventory, accessibility and exception governance.",
+    "DOCTORAL RESEARCH PREPARATION — Develop an ethical research proposal on office-device usability or access, defining constructs, sampling, measures, privacy safeguards and limitations."
+  ],
+  [
+    "CERTIFICATE PRACTICE — Create a folder structure, save a Word document with a clear filename and reopen it to verify the saved copy.",
+    "DIPLOMA PRACTICE — Produce a Word report using styles, headings, page numbers, tables and references; test accessibility and exported PDF layout.",
+    "DEGREE ANALYSIS — Compare document-production workflows for accessibility, version control, collaboration, records retention and quality assurance.",
+    "MASTERS DESIGN — Create an organisation-wide document governance standard covering templates, metadata, permissions, retention, accessibility and approval workflows.",
+    "DOCTORAL RESEARCH PREPARATION — Propose a reproducible study of document accessibility or collaboration, including an evaluation rubric, participant consent and analysis plan."
+  ],
+  [
+    "CERTIFICATE PRACTICE — Enter a small sample table in Excel, use SUM and AVERAGE, and check one result manually.",
+    "DIPLOMA PRACTICE — Build a workbook with validated inputs, formulas, relative and absolute references, filters and a labelled chart; test edge cases.",
+    "DEGREE ANALYSIS — Evaluate a spreadsheet model for accuracy, assumptions, formula integrity, sensitivity and decision-use limitations.",
+    "MASTERS DESIGN — Design spreadsheet governance with protected ranges, input validation, change control, reconciliation, access rules and independent review.",
+    "DOCTORAL RESEARCH PREPARATION — Design a study evaluating spreadsheet error or decision quality, specifying sampling, reproducible test cases and ethical data handling."
+  ],
+  [
+    "CERTIFICATE PRACTICE — Create a short PowerPoint presentation with a clear title, readable slides, meaningful visuals and speaker notes.",
+    "DIPLOMA PRACTICE — Deliver a structured presentation using consistent layouts, accessible contrast, chart labels and a clear narrative for a defined audience.",
+    "DEGREE ANALYSIS — Evaluate alternative communication formats against audience needs, accessibility, evidence quality and information density.",
+    "MASTERS DESIGN — Develop a communication standard for organisational presentations, including accessible templates, review, data visualisation and records management.",
+    "DOCTORAL RESEARCH PREPARATION — Propose a research design testing how presentation choices affect comprehension, with defined measures and participant protections."
+  ],
+  [
+    "CERTIFICATE PRACTICE — Draft a professional Outlook email, identify recipients carefully and attach a non-sensitive practice file.",
+    "DIPLOMA PRACTICE — Organise a Teams meeting with agenda, roles, shared files and follow-up actions; check permissions before sharing.",
+    "DEGREE ANALYSIS — Assess collaboration workflows for privacy, accessibility, records, identity assurance and continuity across email and Teams.",
+    "MASTERS DESIGN — Design collaboration governance covering external sharing, retention, meeting controls, incident escalation and lifecycle access reviews.",
+    "DOCTORAL RESEARCH PREPARATION — Prepare an ethical study of digital collaboration practices, including consent, data minimisation, confidentiality and reproducibility."
+  ],
+  [
+    "CERTIFICATE PRACTICE — Complete a small integrated task: create a document, calculate a total in a workbook, prepare a slide and save files in a named folder.",
+    "DIPLOMA PRACTICE — Deliver an office work package using Word, Excel, PowerPoint, Outlook and OneDrive; include a checklist, version history and permission test.",
+    "DEGREE ANALYSIS — Evaluate an end-to-end office workflow for reliability, accessibility, data quality, security and measurable user outcomes.",
+    "MASTERS DESIGN — Produce an implementation blueprint for Microsoft 365 adoption with licensing assumptions, identity, governance, migration, training, support and risk controls.",
+    "DOCTORAL RESEARCH PREPARATION — Develop a thesis-style proposal on productivity or inclusion in office-software workflows, distinguishing hypotheses from evidence and specifying methods and ethics."
+  ]
+];
+
 export function getSubjectStageExtension(subjectId: string, unitIndex: number, stageIndex: number): string | undefined {
-  if (subjectId !== "digital-foundations") return undefined;
-  return DIGITAL_FOUNDATIONS_STAGE_EXTENSIONS[unitIndex]?.[stageIndex];
+  if (subjectId === "digital-foundations") return DIGITAL_FOUNDATIONS_STAGE_EXTENSIONS[unitIndex]?.[stageIndex];
+  if (subjectId === "computer-office-skills") return COMPUTER_OFFICE_STAGE_EXTENSIONS[unitIndex]?.[stageIndex];
+  return undefined;
 }
 
 export function getSubjectCurriculum(subjectId: string): SubjectUnit[] | undefined {
