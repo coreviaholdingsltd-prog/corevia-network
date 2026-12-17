@@ -657,9 +657,9 @@ export default function AcademyPage() {
                     <div>
                       <h3 className="text-base font-bold text-white sm:text-lg">{shelf.title}</h3>
                       <p className="mt-1 text-xs text-slate-400">{shelf.description}</p>
-                      {shelf.id === "computer-digital" && <p className="mt-1 text-[11px] font-semibold text-cyan-200">One KSh 1,500 entry package · all 31 topics · five progressive stages. Paid enrolment remains closed pending academic approval.</p>}
+                      {shelf.id === "computer-digital" && <p className="mt-1 text-[11px] font-semibold text-cyan-200">One KSh 1,500 entry package · 31 topic areas · five progressive stages. OneDrive & SharePoint is integrated under Computer Basics & Microsoft 365. Paid enrolment remains closed pending academic approval.</p>}
                     </div>
-                    <span className="shrink-0 rounded-full bg-cyan-300/10 px-3 py-1 text-[10px] font-semibold text-cyan-200">{shelf.courses.length} topics</span>
+                    <span className="shrink-0 rounded-full bg-cyan-300/10 px-3 py-1 text-[10px] font-semibold text-cyan-200">{shelf.id === "computer-digital" ? "31 topic areas" : `${shelf.courses.length} topics`}</span>
                   </div>
                   <div className="divide-y divide-white/10">
                     {shelf.courses.map(({ topic, stages }) => {
