@@ -253,7 +253,7 @@ function buildQuestions(subject: AcademyCourse, stage: ProgrammeStage, stageInde
     ]
   ];
 
-  const cybersecurityStageQuestions: AcademyCourse["questions"][][] = [
+  const cybersecurityStageQuestions: AcademyCourse["questions"][] = [
     [
       {id:"cy-c1",prompt:"A message asks you to share a one-time login code. What is the safest response?",options:["Send it if the sender knows your name.","Never share the code; verify the request through the official service.","Post it in a support group.","Reply and ask for a discount."],answerIndex:1,explanation:"One-time codes are authentication secrets and should never be disclosed to another person."},
       {id:"cy-c2",prompt:"Why should a phone receive security updates?",options:["They guarantee no attack can succeed.","They increase screen brightness.","They can fix known vulnerabilities and improve protection.","They remove the need for backups."],answerIndex:2,explanation:"Updates often correct known weaknesses; they are one layer of protection."},
@@ -280,7 +280,7 @@ function buildQuestions(subject: AcademyCourse, stage: ProgrammeStage, stageInde
       {id:"cy-p3",prompt:"Two security studies reach different conclusions. What should a doctoral researcher examine?",options:["Differences in population, threat model, measures, context and method before drawing conclusions.","Discard one study automatically.","Choose the result that agrees with a hypothesis.","Claim universal certainty."],answerIndex:0,explanation:"Methodological and contextual differences can explain conflicting findings."}
     ]
   ];
-  const webDevelopmentStageQuestions: AcademyCourse["questions"][][] = [
+  const webDevelopmentStageQuestions: AcademyCourse["questions"][] = [
     [
       {id:"web-c1",prompt:"Which HTML element is most appropriate for the main heading of a page?",options:["A semantic heading such as h1.","A random span with large text.","A screenshot of text.","An empty div."],answerIndex:0,explanation:"Semantic headings communicate document structure to browsers and assistive technology."},
       {id:"web-c2",prompt:"What does CSS primarily control?",options:["Database passwords.","Page presentation, layout and visual styling.","The server's private keys.","The domain registration."],answerIndex:1,explanation:"CSS describes how HTML content is presented."},
@@ -307,7 +307,7 @@ function buildQuestions(subject: AcademyCourse, stage: ProgrammeStage, stageInde
       {id:"web-p3",prompt:"Two experiments report different performance results for the same technique. What should be compared?",options:["Hardware, network, workload, measurement method and participant context.","Only the paper titles.","Which author is more famous.","The colour of the charts."],answerIndex:0,explanation:"Experimental context and measurement methods affect whether results are comparable."}
     ]
   ];
-  const financialLiteracyStageQuestions: AcademyCourse["questions"][][] = [
+  const financialLiteracyStageQuestions: AcademyCourse["questions"][] = [
     [
       {id:"fin-c1",prompt:"A person receives irregular weekly income. What is a sensible first budgeting step?",options:["Spend the highest week every week.","Estimate income conservatively and list essential costs and due dates.","Ignore small expenses.","Borrow to match a target budget."],answerIndex:1,explanation:"A conservative plan protects essentials when income changes."},
       {id:"fin-c2",prompt:"Why should a receipt be kept after a purchase?",options:["It replaces a bank statement in every case.","It guarantees a refund.","It provides evidence to check the amount, date and purpose of a transaction.","It is a savings account."],answerIndex:2,explanation:"Receipts support record keeping and reconciliation."},
