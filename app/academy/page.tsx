@@ -367,7 +367,7 @@ export default function AcademyPage() {
 
       if (/business|entrepreneur|financial|accounting|e-commerce|ecommerce|project management|procurement|supply chain/.test(searchable)) {
         group = { id: "business-enterprise", title: "Business & Enterprise", description: "Build business, money-management, enterprise and operational skills in one learning collection." };
-      } else if (/computer|digital|ict|office|spreadsheet|data analysis|cyber|online safety|internet|web development|programming|artificial intelligence|\\bai\\b|social media|digital marketing/.test(searchable)) {
+      } else if (/computer|digital|ict|office|spreadsheet|data analysis|cyber|online safety|internet|web development|programming|artificial intelligence|\bai\b|social media|digital marketing/.test(searchable)) {
         group = { id: "computer-digital", title: "Computer & Digital Skills", description: "Learn computer basics, office tools, spreadsheets, internet safety, AI, programming and digital work through one collection." };
       } else if (/leadership|communication|freelanc|career|professional|workplace/.test(searchable)) {
         group = { id: "career-professional", title: "Career & Professional Skills", description: "Develop communication, leadership and practical career skills." };
@@ -395,7 +395,7 @@ export default function AcademyPage() {
     if (/business|entrepreneur|financial|accounting|e-commerce|ecommerce|project management|procurement|supply chain/.test(searchable)) {
       return { id: "business-enterprise", title: "Business & Enterprise", description: "Business, finance, enterprise and operational skills." };
     }
-    if (/computer|digital|ict|office|spreadsheet|data analysis|cyber|online safety|internet|web development|programming|artificial intelligence|\\bai\\b|social media|digital marketing|graphic design|canva|pdf|cloud storage|microsoft 365|google workspace|libreoffice/.test(searchable)) {
+    if (/computer|digital|ict|office|spreadsheet|data analysis|cyber|online safety|internet|web development|programming|artificial intelligence|\bai\b|social media|digital marketing|graphic design|canva|pdf|cloud storage|microsoft 365|google workspace|libreoffice/.test(searchable)) {
       return { id: "computer-digital", title: "Computer & Digital Skills", description: "One connected learning programme, with computer, software and digital-work short courses organised as topics." };
     }
     if (/leadership|communication|freelanc|career|professional|workplace/.test(searchable)) {
