@@ -103,17 +103,23 @@ for (const course of courses) {
 }
 
 const stages = findConstArray(pathwaysPath, "STAGES").length;
-const units = findConstArray(pathwaysPath, "UNIT_TITLES").length;
+const pathwaySource = source(pathwaysPath);
+const stageUnitDeclaration = pathwaySource.statements.filter(ts.isVariableStatement).flatMap((statement) => [...statement.declarationList.declarations]).find((declaration) => declaration.name.getText(pathwaySource) === "STAGE_UNIT_TITLES");
+const stageUnitValue = stageUnitDeclaration ? literal(stageUnitDeclaration.initializer) : undefined;
+const stageUnitCounts = stageUnitValue && typeof stageUnitValue === "object"
+  ? Object.entries(stageUnitValue).map(([stage, titles]) => ({ stage, count: Array.isArray(titles) ? titles.length : 0, unique: Array.isArray(titles) && new Set(titles.map((title) => String(title).toLowerCase())).size === titles.length }))
+  : [];
+const units = stageUnitCounts.length === stages && stageUnitCounts.every((entry) => entry.count === 6 && entry.unique) ? 6 : 0;
 const templates = findConstArray(pathwaysPath, "ASSESSMENT_TEMPLATES").length;
 if (stages !== 5) errors.push(`Expected five programme stages; found ${stages}.`);
-if (units !== 6) errors.push(`Expected six generated units per stage; found ${units}.`);
+if (units !== 6) errors.push("Each of the five programme stages must define six unique stage-specific unit titles.");
 if (templates !== 0) errors.push(`Shared generic assessment templates must not be used; found ${templates}.`);
 
 const pathwayText = read(pathwaysPath);
 const schemaText = read(schemaPath);
 const sharedTemplateAssessment = /ASSESSMENT_TEMPLATES/.test(pathwayText);
 const subjectAuthoredAssessment = /subject\.questions/.test(pathwayText);
-const sharedStageUnitTitles = /const UNIT_TITLES\s*=\s*\[/.test(pathwayText);
+const sharedStageUnitTitles = /const UNIT_TITLES\\s*=\\s*\\[/.test(pathwayText) || !stageUnitValue || stageUnitCounts.length !== stages || stageUnitCounts.some((entry) => entry.count !== 6 || !entry.unique);
 const inheritedStageAssessmentBank = /const sourceQuestions\s*=\s*Array\.isArray\(subject\.questions\)/.test(pathwayText);
 const stageSpecificAssessmentAuthoring = /stageQuestions|stageSpecificQuestions|programmeQuestions|digitalFoundationsStageQuestions|computerOfficeStageQuestions/.test(pathwayText);
 const persistedProjectWorkflow = /model\s+AcademyProjectSubmission\s*\{/.test(schemaText) && /model\s+AcademyProjectReview\s*\{/.test(schemaText);
