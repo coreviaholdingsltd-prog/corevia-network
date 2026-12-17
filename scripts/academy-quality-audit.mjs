@@ -118,6 +118,9 @@ if (templates !== 0) errors.push(`Shared generic assessment templates must not b
 const pathwayText = read(pathwaysPath);
 const schemaText = read(schemaPath);
 const sharedTemplateAssessment = /ASSESSMENT_TEMPLATES/.test(pathwayText);
+const genericAssessmentGeneration = /function\s+buildFocusedStageBank\s*\(/.test(pathwayText) ||
+  /const\s+choices\s*=\s*\[answer,/.test(pathwayText) ||
+  /const\s+labels\s*=\s*\[["']Certificate foundation["']/.test(pathwayText);
 const subjectAuthoredAssessment = /subject\.questions/.test(pathwayText);
 const sharedStageUnitTitles = /const UNIT_TITLES\s*=\s*\[/.test(pathwayText) || !stageUnitValue || stageUnitCounts.length !== stages || stageUnitCounts.some((entry) => entry.count !== 6 || !entry.unique);
 const inheritedStageAssessmentBank = /const sourceQuestions\s*=\s*Array\.isArray\(subject\.questions\)/.test(pathwayText);
@@ -142,6 +145,7 @@ if (!/attempts:\s*\{\s*orderBy:\s*\{\s*createdAt:\s*"desc"\s*\},\s*take:\s*1\s*\
 if (!reviewerSignoffApi.includes("criteriaKeys") || !reviewerSignoffApi.includes("verifiedSources < 3")) errors.push("Academic sign-off is missing mandatory criteria or verified-source threshold.");
 if (assessmentApi.includes("tx.academyCompletion.create")) errors.push("Knowledge assessment must not independently issue a new course completion record.");
 if (sharedTemplateAssessment) blockers.push("Generated programme assessments still use a shared generic template bank; remove it and use subject-authored assessment items.");
+if (genericAssessmentGeneration) blockers.push("Generated programme assessments contain a generic question-generation helper or repeated answer-choice template; replace these with independently authored, subject-specific questions, plausible distractors and explanations.");
 if (!subjectAuthoredAssessment) blockers.push("Generated programme assessments are not sourced from each subject-authored question bank.");
 if (sharedStageUnitTitles) blockers.push("All programme stages are generated from one shared six-unit title scaffold; subject-linked notes do not prove six independently developed stage-specific units.");
 if (stageQuestionBankSubjectIds.length < courses.length) blockers.push(`Only ${stageQuestionBankSubjectIds.length}/${courses.length} subjects have explicitly mapped stage-specific assessment banks; the remaining subjects fall back to the base question bank with level framing. Author and validate five genuinely stage-specific question sets, worked solutions and marking guidance for every subject.`);
@@ -155,7 +159,7 @@ const report = {
   generatedAt: new Date().toISOString(),
   repository: "coreviaholdingsltd-prog/corevia-network",
   auditType: "source-structure-and-academic-readiness",
-  counts: { publishedBaseSubjects: courses.length, programmeStages: stages, subjectStageCombinations: courses.length * stages, generatedUnitsPerStage: units, genericAssessmentTemplates: templates, sharedStageUnitTitleScaffold: sharedStageUnitTitles, inheritedStageAssessmentBank, stageSpecificAssessmentAuthoring, subjectsWithStageSpecificAssessmentBanks: stageQuestionBankSubjectIds.length, stageSpecificAssessmentSubjectIds: stageQuestionBankSubjectIds, sourceLessons: totalLessons, sourceQuestions: totalQuestions, sourceWords: totalWords, subjectsWithSourceMarkers: coursesWithTraceableSources },
+  counts: { publishedBaseSubjects: courses.length, programmeStages: stages, subjectStageCombinations: courses.length * stages, generatedUnitsPerStage: units, genericAssessmentTemplates: templates, genericAssessmentGenerationDetected: genericAssessmentGeneration, sharedStageUnitTitleScaffold: sharedStageUnitTitles, inheritedStageAssessmentBank, stageSpecificAssessmentAuthoring, subjectsWithStageSpecificAssessmentBanks: stageQuestionBankSubjectIds.length, stageSpecificAssessmentSubjectIds: stageQuestionBankSubjectIds, sourceLessons: totalLessons, sourceQuestions: totalQuestions, sourceWords: totalWords, subjectsWithSourceMarkers: coursesWithTraceableSources },
   structuralStatus: errors.length ? "FAILED" : "PASSED",
   academicApprovalStatus: "BLOCKED",
   errors,
@@ -178,6 +182,7 @@ const markdown = [
   `- Source words: **${totalWords.toLocaleString("en-US")}**`,
   `- Shared stage unit-title scaffold detected: **${sharedStageUnitTitles ? "Yes — requires stage-specific development" : "No"}**`,
   `- Stage assessments inherit base question bank: **${inheritedStageAssessmentBank ? "Yes — requires level-specific assessment authoring" : "No"}**`,
+  `- Generic question-generation pattern detected: **${genericAssessmentGeneration ? "Yes — release blocker" : "No"}**`,
   `- Subjects with explicitly mapped stage-specific assessment banks: **${stageQuestionBankSubjectIds.length}/${courses.length}**`,
   `- Subjects with source markers: **${coursesWithTraceableSources}/${courses.length}**`,
   `- Structural checks: **${report.structuralStatus}**`,
