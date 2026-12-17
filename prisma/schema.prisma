@@ -375,8 +375,9 @@ model AcademyEnrollment {
 model AcademyProgrammeEnrollment {
   id          String                           @id @default(cuid())
   userId      String
-  programmeId String
-  status      AcademyProgrammeEnrollmentStatus @default(PENDING_PAYMENT)
+  programmeId     String
+  mappingVersion  Int                              @default(1)
+  status           AcademyProgrammeEnrollmentStatus @default(PENDING_PAYMENT)
   amountPaid  Decimal                          @default(0) @db.Decimal(14, 2)
   enrolledAt  DateTime                         @default(now())
   activatedAt DateTime?
