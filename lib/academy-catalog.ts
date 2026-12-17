@@ -12732,7 +12732,9 @@ ACADEMY_COURSES.push({
 // Keep the original 30 short courses available and add five separately priced
 // progression stages for every subject. Each stage is a distinct enrolment,
 // assessment and completion record.
-ACADEMY_COURSES.push(...buildAcademyPathwayCourses([...ACADEMY_COURSES]));
+ACADEMY_COURSES.push(...buildAcademyPathwayCourses(
+  [...ACADEMY_COURSES].filter((course) => course.id !== "corevia-common-foundations"),
+));
 
 export function findAcademyCourse(courseId: string) {
   return ACADEMY_COURSES.find((course) => course.id === courseId && course.published) ?? null;
