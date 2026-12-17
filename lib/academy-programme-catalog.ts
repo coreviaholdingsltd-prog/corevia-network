@@ -8,6 +8,7 @@ export const COMPUTER_DIGITAL_PROGRAMME = {
   id: "computer-digital",
   title: "Computer & Digital Skills",
   entryPriceKsh: 1500,
+  mappingVersion: 1,
   stages: [
     "Certificate",
     "Diploma",
