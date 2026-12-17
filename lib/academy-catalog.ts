@@ -3055,6 +3055,8 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
           "GUIDED PRACTICE — Make a fictional product listing with size, condition, total price and delivery estimate, then simulate an out-of-stock order and draft a fair customer message.",
           "CHECK YOURSELF — Explain the main idea without looking, name two useful terms and describe one check that could catch a mistake. Match the order with verified payment and available stock, confirm the address securely, and keep necessary dispatch records.",
           "COMMON MISTAKES — misleading photographs; hidden fees or delivery delays; trusting payment screenshots; ignoring a dispute. If you make one of these mistakes, write the correction beside it and try a similar task again."
+        ,
+          "OFFICIAL READING — Communications Authority of Kenya, E-commerce Development: https://ca.go.ke/e-commerce-development (Kenya’s e-commerce context and public-sector role); Kenya National E-Commerce Strategy: https://www.industrialization.go.ke/sites/default/files/2023-12/E-Commerce%20Strategy%2061123%20%281%29%20Nov2023.pdf (policy, trust, ICT, logistics and payments); Kenya Trade Information Portal: https://infotradekenya.go.ke/ (official trade procedures and market-access information). Check current laws, fees and procedures with the responsible authorities before trading."
         ]},
       { id: "orders-and-delivery", title: "Manage orders and delivery", minutes: 10, content: [
           "Keep a clear record of order number, product, quantity, customer contact details, payment status, and fulfilment status. Limit access to personal data and retain it only as needed.",
@@ -3242,6 +3244,8 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
           "GUIDED PRACTICE — Write a briefing containing goal, owner, deadline and success measure. Ask a reader to repeat the next action without looking at the text.",
           "CHECK YOURSELF — Explain the main idea without looking, name two useful terms and describe one check that could catch a mistake. Ask the listener to restate the action, record the owner and date, and check whether the commitment was realistic.",
           "COMMON MISTAKES — giving vague instructions; assuming silence means agreement; attacking personality in feedback; changing decisions without explaining why. If you make one of these mistakes, write the correction beside it and try a similar task again."
+        ,
+          "OFFICIAL READING — The Open University, Work Skills: https://www.open.edu/openlearn/work-skills (free learning resources including leadership and workplace communication); Effective Communication in the Workplace: https://www.open.edu/openlearn/mod/oucontent/view.php?id=98509&section=_unit7.1.1 (communication, listening and adapting to workplace contexts). Use the activities to practise clear, respectful communication and feedback; adapt examples to local workplace policies."
         ]},
       { id: "teamwork-conflict", title: "Work through disagreement", minutes: 10, content: [
           "Focus on the issue and observable facts rather than personal attacks. Ask each person to explain their concern and identify the shared outcome.",
@@ -3429,6 +3433,8 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
           "GUIDED PRACTICE — Draft a one-page proposal with service, sample, deliverables, timeline, payment terms, client responsibilities and a safe contact route.",
           "CHECK YOURSELF — Explain the main idea without looking, name two useful terms and describe one check that could catch a mistake. Confirm scope in writing, keep deliverable versions and payment records, and make every portfolio claim truthful.",
           "COMMON MISTAKES — paying to unlock a supposed job; accepting vague scope; claiming another person’s work as your own; following suspicious account or payment instructions. If you make one of these mistakes, write the correction beside it and try a similar task again."
+        ,
+          "OFFICIAL READING — International Labour Organization, Embracing Digital in Kenya (15 November 2024): https://www.ilo.org/publications/embracing-digital-kenya (practical guidance for freelancers, digital entrepreneurs and micro/small businesses, including digital tools, cybersecurity and data protection); ILO Handbook for Career Development: https://www.ilo.org/sites/default/files/2024-07/Handbook%202024_02.pdf (career planning and core employability skills). Verify platform terms, client identity, payment arrangements and local tax obligations before accepting work."
         ]},
       { id: "portfolio-and-proposals", title: "Build a portfolio and proposal", minutes: 10, content: [
           "A portfolio can include original practice projects, volunteer work, or authorised examples. Clearly label practice work and never claim another person's work as your own.",
@@ -4365,7 +4371,9 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
         "GUIDED PRACTICE — Create a three-day plan with one measurable goal each day, a short recall quiz, a correction note and a scheduled review.",
         "CHECK YOURSELF — Explain the main idea without looking, name two useful terms and describe one check that could catch a mistake. Answer a fresh question without notes after a delay and compare it with clear success criteria.",
         "COMMON MISTAKES — counting time as proof of learning; highlighting without testing recall; avoiding every difficult question; repeating an error without noting why. If you make one of these mistakes, write the correction beside it and try a similar task again."
-      ]
+      ,
+          "OFFICIAL READING — The Open University, Active Learning: Strategic Study Techniques: https://help.open.ac.uk/strategic-study-techniques/active-learning (retrieval, connecting ideas and active note-making); University of Melbourne, Study Skills: https://students.unimelb.edu.au/academic-skills/study-skills (learning strategies, time management, exam preparation and motivation). These are learning-support resources, not a substitute for the course’s own assessment requirements."
+        ]
   },
   {
     "id": "study-2",
