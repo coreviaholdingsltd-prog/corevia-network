@@ -4,6 +4,7 @@ import { getAcademyUser } from "@/lib/academy-auth";
 import { ACADEMY_COURSES } from "@/lib/academy-catalog";
 import { buildAcademyPathwayCourses } from "@/lib/academy-pathways";
 import { getAcademyCourseForLearning, isAcademyCurriculumBackedCourse, isAcademyPilotCourse, isRetiredDuplicateAcademyCourse } from "@/lib/academy-catalog-policy";
+import { isComputerDigitalProgrammeCourse } from "@/lib/academy-programme-catalog";
 
 export async function GET() {
   try {
@@ -17,6 +18,16 @@ export async function GET() {
         attempts: { orderBy: { createdAt: "desc" }, take: 1 },
         completion: true,
       },
+    });
+
+    const activeComputerDigitalProgramme = await prisma.academyProgrammeEnrollment.findFirst({
+      where: { userId: user.id, programmeId: "computer-digital", status: "ACTIVE" },
+      select: { id: true },
+    }).catch((error: unknown) => {
+      // During staged deployment, an unapplied additive migration never
+      // grants access and must not take down the existing learner catalogue.
+      if (error && typeof error === "object" && "code" in error && error.code === "P2021") return null;
+      throw error;
     });
 
     const baseCourses = ACADEMY_COURSES
@@ -75,7 +86,13 @@ export async function GET() {
         (academicApproved || pilotEnrollmentOpen) &&
         (!paidShortCourse || pilotEnrollmentOpen) &&
         curriculumBacked;
-      const unlocked = !!enrollment && (enrollment.status === "ACTIVE" || enrollment.status === "COMPLETED");
+      const parentPackageAccess = !!activeComputerDigitalProgramme
+        && isComputerDigitalProgrammeCourse(course.id, course.pathwayId)
+        && (!course.prerequisiteCourseId || enrollments.some((item) =>
+          item.courseId === course.prerequisiteCourseId && item.status === "COMPLETED"
+        ));
+      const unlocked = (!!enrollment && (enrollment.status === "ACTIVE" || enrollment.status === "COMPLETED"))
+        || parentPackageAccess;
       const completedIds = new Set(enrollment?.lessonProgress.map((item) => item.lessonId) ?? []);
       const completedLessons = course.lessons.filter((lesson) => completedIds.has(lesson.id)).length;
       const latest = enrollment?.attempts[0];
@@ -94,7 +111,7 @@ export async function GET() {
         verifiedReferencesCount: verifiedReferenceCount,
         requiredVerifiedReferences: 3,
         enrolled: unlocked,
-        enrollmentStatus: enrollment?.status ?? null,
+        enrollmentStatus: enrollment?.status ?? (parentPackageAccess ? "ACTIVE" : null),
         isProgrammeStage: course.isProgrammeStage ?? false,
         pathwayId: course.pathwayId ?? null,
         programmeLevel: course.programmeLevel ?? null,
