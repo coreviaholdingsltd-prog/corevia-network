@@ -119,7 +119,7 @@ const pathwayText = read(pathwaysPath);
 const schemaText = read(schemaPath);
 const sharedTemplateAssessment = /ASSESSMENT_TEMPLATES/.test(pathwayText);
 const subjectAuthoredAssessment = /subject\.questions/.test(pathwayText);
-const sharedStageUnitTitles = /const UNIT_TITLES\\s*=\\s*\\[/.test(pathwayText) || !stageUnitValue || stageUnitCounts.length !== stages || stageUnitCounts.some((entry) => entry.count !== 6 || !entry.unique);
+const sharedStageUnitTitles = /const UNIT_TITLES\s*=\s*\[/.test(pathwayText) || !stageUnitValue || stageUnitCounts.length !== stages || stageUnitCounts.some((entry) => entry.count !== 6 || !entry.unique);
 const inheritedStageAssessmentBank = /const sourceQuestions\s*=\s*Array\.isArray\(subject\.questions\)/.test(pathwayText);
 const stageSpecificAssessmentAuthoring = /stageQuestions|stageSpecificQuestions|programmeQuestions|digitalFoundationsStageQuestions|computerOfficeStageQuestions/.test(pathwayText);
 const persistedProjectWorkflow = /model\s+AcademyProjectSubmission\s*\{/.test(schemaText) && /model\s+AcademyProjectReview\s*\{/.test(schemaText);
