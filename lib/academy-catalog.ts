@@ -9759,6 +9759,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
           "title": "Voltage, current, resistance and units",
           "minutes": 18,
           "content": [
+          "OFFICIAL FURTHER READING — MIT OpenCourseWare — Circuits and Electronics: https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/ Consult the provider's current documentation, confirm version and publication context, and use instructor guidance for practical work. Accessed 17 December 2026.",
             "LEARNING GOAL — Use correct units for volts, amperes and ohms and describe the relationship among voltage, current and resistance in a simple resistive model.",
             "WHY THIS MATTERS — Electronics helps explain how computer systems represent and move electrical signals. Voltage is potential difference, current is charge flow and resistance opposes current. Components work together in circuits, but theoretical diagrams do not replace safe lab practice. Learner activities in this course use diagrams, simulations and approved low-voltage training equipment only.",
             "KEY TERMS — voltage — potential difference between points; current — rate of electrical charge flow; resistance — opposition to current; resistor — component designed to provide resistance; signal — changing quantity carrying information. Pause after each term. Explain it in your own words, then connect it to the example in this lesson.",
@@ -9952,6 +9953,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
           "title": "Network basics and topologies",
           "minutes": 18,
           "content": [
+          "OFFICIAL FURTHER READING — Cisco Networking Academy — Networking courses and learning resources: https://www.netacad.com/courses/networking Consult the provider's current documentation, confirm version and publication context, and use instructor guidance for practical work. Accessed 17 December 2026.",
             "LEARNING GOAL — Distinguish end devices, switches, access points, routers and network links; compare simple star and mesh layouts.",
             "WHY THIS MATTERS — Computer networks connect devices so they can exchange data. A local network links devices nearby; IP addresses identify network interfaces, routers move traffic between networks, DNS helps find services by name and DHCP can assign network settings automatically. Practical troubleshooting tests one layer at a time and respects network ownership and security.",
             "KEY TERMS — LAN — local area network; IP address — logical address used for network communication; DNS — maps names to network destinations; DHCP — service that can assign IP settings; router — forwards traffic between networks. Pause after each term. Explain it in your own words, then connect it to the example in this lesson.",
@@ -10145,6 +10147,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
           "title": "Embedded systems and microcontroller boards",
           "minutes": 18,
           "content": [
+          "OFFICIAL FURTHER READING — Arm Education — Embedded systems learning resources: https://www.arm.com/resources/education Consult the provider's current documentation, confirm version and publication context, and use instructor guidance for practical work. Accessed 17 December 2026.",
             "LEARNING GOAL — Distinguish an embedded controller from a general-purpose computer and recognise processor, memory, pins and peripherals on a conceptual diagram.",
             "WHY THIS MATTERS — An embedded system combines computing and electronics to perform a specific function inside a larger product. A microcontroller commonly integrates a processor, memory and input/output interfaces. Firmware reads sensors, makes decisions and controls outputs. Begin with simulations and instructor-approved low-voltage kits; do not improvise mains-powered or high-energy projects.",
             "KEY TERMS — microcontroller — compact computer for control tasks; firmware — software stored for a device's operation; sensor — component measuring a physical condition; actuator — device that produces a physical action; GPIO — general-purpose digital input/output pin. Pause after each term. Explain it in your own words, then connect it to the example in this lesson.",
@@ -10338,6 +10341,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
           "title": "Python setup, print and variables",
           "minutes": 18,
           "content": [
+          "OFFICIAL FURTHER READING — Python Software Foundation — Python tutorial and documentation: https://docs.python.org/3/tutorial/ Consult the provider's current documentation, confirm version and publication context, and use instructor guidance for practical work. Accessed 17 December 2026.",
             "LEARNING GOAL — Run a small program, display text and store values in meaningful variables; understand that variable names refer to values used by expressions.",
             "WHY THIS MATTERS — Python is a general-purpose programming language used for automation, data processing, learning and prototyping. A program expresses steps that a computer follows. Clear names, small functions, input validation and tests make code easier to understand and correct. Beginners should start with small programs and read errors rather than blindly copying fixes.",
             "KEY TERMS — variable — named reference to a value; data type — kind of value such as number or string; condition — a decision based on a Boolean expression; loop — repeats a block of code; function — reusable named unit of work. Pause after each term. Explain it in your own words, then connect it to the example in this lesson.",
@@ -10531,6 +10535,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
           "title": "Terminal, shell and paths",
           "minutes": 18,
           "content": [
+          "OFFICIAL FURTHER READING — The Linux Foundation — Introduction to Linux: https://training.linuxfoundation.org/training/introduction-to-linux/ Consult the provider's current documentation, confirm version and publication context, and use instructor guidance for practical work. Accessed 17 December 2026.",
             "LEARNING GOAL — Recognise terminal and shell roles and use absolute and relative paths to orient yourself before making changes.",
             "WHY THIS MATTERS — The command line allows users to request file, process and system operations through text commands. Linux is commonly used on servers and development systems. Commands should be understood before running them, particularly when they delete files, change permissions or affect remote systems. Practise in a personal lab or virtual machine, not on systems you do not own or administer.",
             "KEY TERMS — shell — program interpreting commands; working directory — current filesystem location; path — location of a file or directory; permission — rights to read, write or execute; process — running program. Pause after each term. Explain it in your own words, then connect it to the example in this lesson.",
@@ -10724,6 +10729,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
           "title": "Threat models and technician responsibilities",
           "minutes": 18,
           "content": [
+          "OFFICIAL FURTHER READING — CISA — Secure Our World and cybersecurity guidance: https://www.cisa.gov/secure-our-world Consult the provider's current documentation, confirm version and publication context, and use instructor guidance for practical work. Accessed 17 December 2026.",
             "LEARNING GOAL — Identify what must be protected, likely threats, impact and the boundaries of authorised work.",
             "WHY THIS MATTERS — Computer technicians protect devices and accounts by reducing unnecessary access, keeping supported software updated, monitoring indicators and preserving evidence during incidents. Security work must be authorised, documented and proportionate. Do not experiment on third-party systems or use real private data in exercises.",
             "KEY TERMS — hardening — reducing unnecessary attack surface; least privilege — granting only the access required; MFA — multi-factor authentication; indicator — an observable sign that may warrant investigation; incident response — organised handling of a suspected compromise. Pause after each term. Explain it in your own words, then connect it to the example in this lesson.",
@@ -10917,6 +10923,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
           "title": "Requirements and constraints",
           "minutes": 18,
           "content": [
+          "OFFICIAL FURTHER READING — NIST — Engineering and systems assurance resources: https://www.nist.gov/ Consult the provider's current documentation, confirm version and publication context, and use instructor guidance for practical work. Accessed 17 December 2026.",
             "LEARNING GOAL — Separate essential functions from preferences and state measurable performance, size, cost, power and safety constraints.",
             "WHY THIS MATTERS — Computer engineering joins hardware and software to make systems that meet measurable requirements. A good design records its constraints, interfaces, assumptions and risks. Testing compares observed behaviour with acceptance criteria, while a change log explains what was modified and why. Prototypes and simulations help reveal errors before a system is used in the real world.",
             "KEY TERMS — requirement — a condition the design must satisfy; interface — defined connection between components; prototype — early model for learning or testing; acceptance criterion — measurable condition for success; revision log — record of changes and reasons. Pause after each term. Explain it in your own words, then connect it to the example in this lesson.",
@@ -11303,6 +11310,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
           "title": "Power BI workflow and data sources",
           "minutes": 18,
           "content": [
+          "OFFICIAL FURTHER READING — Microsoft Learn — Power BI learning paths: https://learn.microsoft.com/en-us/training/powerplatform/power-bi/ Consult the provider's current documentation, confirm version and publication context, and use instructor guidance for practical work. Accessed 17 December 2026.",
             "LEARNING GOAL — Understand the roles of data import, transformation, modelling, report design and refresh; confirm permission to use each source.",
             "WHY THIS MATTERS — Power BI supports data preparation, modelling, calculation and interactive reporting. A useful dashboard starts with a real question and reliable source data. Relationships, measures, filters and chart choices affect what users see, so totals and definitions must be checked before a report guides decisions.",
             "KEY TERMS — data model — tables and relationships describing information; measure — calculation evaluated in a report context; filter context — the subset of data used for a visual or measure; dashboard — organised view of key indicators; refresh — updating report data from a source. Pause after each term. Explain it in your own words, then connect it to the example in this lesson.",
@@ -11689,6 +11697,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
           "title": "OneDrive, SharePoint and storage locations",
           "minutes": 18,
           "content": [
+          "OFFICIAL FURTHER READING — Microsoft Learn — OneDrive and SharePoint documentation: https://learn.microsoft.com/en-us/sharepoint/ Consult the provider's current documentation, confirm version and publication context, and use instructor guidance for practical work. Accessed 17 December 2026.",
             "LEARNING GOAL — Distinguish personal work storage from an organisation's shared document library and choose the location based on ownership and continuity.",
             "WHY THIS MATTERS — Cloud storage allows authorised people to reach files from different devices, while team sites can organise shared documents and information. Sync is convenient but is not by itself a complete backup strategy. Clear folder structure, restrained sharing, version history and account protection help prevent data loss and accidental disclosure.",
             "KEY TERMS — sync — keeping a local copy aligned with cloud content; shared library — common storage for a team; permission — allowed actions on a resource; version history — earlier saved versions of a file; retention — how long records are kept under policy. Pause after each term. Explain it in your own words, then connect it to the example in this lesson.",
@@ -11882,6 +11891,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
           "title": "Create a PDF from a source document",
           "minutes": 18,
           "content": [
+          "OFFICIAL FURTHER READING — Adobe Acrobat Learn — PDF tools and document workflows: https://helpx.adobe.com/acrobat/tutorials.html Consult the provider's current documentation, confirm version and publication context, and use instructor guidance for practical work. Accessed 17 December 2026.",
             "LEARNING GOAL — Choose export settings appropriate for reading, printing or archiving, and distinguish a text PDF from a scanned image-only document.",
             "WHY THIS MATTERS — PDF is widely used to distribute documents with a stable layout. A good workflow begins with a correct source document, exports to suitable settings and inspects the result. PDFs may contain hidden metadata, comments or sensitive information, and a password or signature workflow should be used according to the organisation's approved process.",
             "KEY TERMS — PDF — portable document format; OCR — technology that recognises text in scanned images; metadata — information about a file beyond visible text; digital signature — electronic evidence connected to a signer or document; redaction — permanent removal of sensitive content from a document. Pause after each term. Explain it in your own words, then connect it to the example in this lesson.",
