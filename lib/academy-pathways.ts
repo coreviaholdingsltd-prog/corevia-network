@@ -1,5 +1,5 @@
 import type { AcademyCourse } from "@/lib/academy-catalog";
-import { getSubjectCurriculum } from "@/lib/academy-subject-content";
+import { getSubjectCurriculum, getSubjectStageExtension } from "@/lib/academy-subject-content";
 
 type ProgrammeStage = {
   label: "Certificate" | "Diploma" | "Degree" | "Masters" | "PhD";
@@ -97,6 +97,7 @@ function buildLessons(subject: AcademyCourse, stage: ProgrammeStage, stageIndex:
     const content = [
       "LEARNING OUTCOME — At " + stage.learnerLabel + " level, " + stage.verb + " " + topic + " in " + subject.title + ". You must demonstrate " + stage.depth + ".",
       "SUBJECT FOUNDATION — " + subject.description + " This unit builds directly on the subject's existing lesson material: " + relatedSource,
+      ...(getSubjectStageExtension(subject.id, index, stageIndex) ? ["STAGE-SPECIFIC SUBJECT APPLICATION — " + getSubjectStageExtension(subject.id, index, stageIndex)] : []),
       ...(tailoredUnit ? [
         "DETAILED SUBJECT STUDY — " + tailoredUnit.study,
         "SUBJECT WORKED EXAMPLE — " + tailoredUnit.workedExample,
