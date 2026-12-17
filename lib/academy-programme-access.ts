@@ -1,13 +1,13 @@
 import { prisma } from "@/lib/prisma";
 import { ACADEMY_COURSES, findAcademyCourse } from "@/lib/academy-catalog";
 import { buildAcademyPathwayCourses } from "@/lib/academy-pathways";
-import { getAcademyCourseForLearning } from "@/lib/academy-catalog-policy";
+import { getAcademyCourseForLearning, isRetiredDuplicateAcademyCourse } from "@/lib/academy-catalog-policy";
 import { isComputerDigitalProgrammeCourse } from "@/lib/academy-programme-catalog";
 
 const PROGRAMME_ID = "computer-digital";
 
 const publishedSubjects = ACADEMY_COURSES
-  .filter((course) => course.published && !course.isProgrammeStage)
+  .filter((course) => course.published && !course.isProgrammeStage && !isRetiredDuplicateAcademyCourse(course.id))
   .map((course) => getAcademyCourseForLearning(course.id) ?? course);
 
 const programmeStageById = new Map(
