@@ -571,7 +571,13 @@ const DIGITAL_MARKETING_STAGE_QUESTIONS: AcademyCourse["questions"][] = [
     ]
   ];
 
-  const assessmentQuestions = subject.id === "project-management-fundamentals"\n    ? PROJECT_MANAGEMENT_STAGE_QUESTIONS[stageIndex] ?? sourceQuestions\n    : subject.id === "data-analysis-spreadsheet-skills"\n      ? DATA_ANALYSIS_STAGE_QUESTIONS[stageIndex] ?? sourceQuestions\n      : subject.id === "procurement-supply-chain-fundamentals"\n        ? PROCUREMENT_STAGE_QUESTIONS[stageIndex] ?? sourceQuestions\n        : subject.id === "entrepreneurship-business-planning"
+  const assessmentQuestions = subject.id === "project-management-fundamentals"
+    ? PROJECT_MANAGEMENT_STAGE_QUESTIONS[stageIndex] ?? sourceQuestions
+    : subject.id === "data-analysis-spreadsheet-skills"
+      ? DATA_ANALYSIS_STAGE_QUESTIONS[stageIndex] ?? sourceQuestions
+      : subject.id === "procurement-supply-chain-fundamentals"
+        ? PROCUREMENT_STAGE_QUESTIONS[stageIndex] ?? sourceQuestions
+        : subject.id === "entrepreneurship-business-planning"
     ? ENTREPRENEURSHIP_STAGE_QUESTIONS[stageIndex] ?? sourceQuestions
     : subject.id === "ecommerce-online-selling"
       ? ECOMMERCE_STAGE_QUESTIONS[stageIndex] ?? sourceQuestions
