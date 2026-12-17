@@ -107,7 +107,7 @@ export default function AcademyPage() {
     : "";
 
   const [courses, setCourses] = useState<Course[]>([]);
-  const [catalogFilter, setCatalogFilter] = useState<"programmes" | "short" | "all">("programmes");
+  const [catalogFilter] = useState<"programmes" | "short" | "all">("programmes");
   const [searchQuery, setSearchQuery] = useState("");
   const [memberName, setMemberName] = useState("Corevia member");
   const [loading, setLoading] = useState(true);
@@ -591,18 +591,6 @@ export default function AcademyPage() {
                 <input type="search" value={searchQuery} onChange={(event) => setSearchQuery(event.target.value)} placeholder="Search collections or topics" aria-label="Search collections or topics" className="w-full bg-transparent text-sm text-white outline-none placeholder:text-slate-500" />
                 {searchQuery && <button type="button" onClick={() => setSearchQuery("")} className="text-xs text-cyan-300">Clear</button>}
               </label>
-              <div className="mt-3 flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Course catalogue filter">
-                {([
-                  ["programmes", "Programmes"],
-                  ["short", "Short courses"],
-                  ["all", "All courses"],
-                ] as const).map(([value, label]) => (
-                  <button key={value} type="button" aria-pressed={catalogFilter === value} onClick={() => setCatalogFilter(value)}
-                    className={catalogFilter === value ? "shrink-0 rounded-full bg-cyan-400 px-4 py-2 text-xs font-bold text-slate-950" : "shrink-0 rounded-full border border-white/20 px-4 py-2 text-xs font-semibold text-slate-200 hover:bg-white/10"}>
-                    {label}
-                  </button>
-                ))}
-              </div>
               {catalogFilter !== "short" && <p className="mt-3 text-[11px] text-slate-500">Certificate → Diploma → Degree → Masters → Doctoral Research Preparation. Each stage unlocks in sequence.</p>}
             </div>
 
