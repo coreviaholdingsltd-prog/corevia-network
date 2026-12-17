@@ -401,7 +401,7 @@ export default function AcademyPage() {
     if (/leadership|communication|freelanc|career|professional|workplace/.test(searchable)) {
       return { id: "career-professional", title: "Career & Professional Skills", description: "Communication, leadership and practical career skills." };
     }
-    if (/literacy|numeracy|mathematics|english|study skills|science|social studies|citizenship/.test(searchable)) {
+    if (/literacy|numeracy|mathematics|english|study skills|research methods|critical thinking|common foundations|foundational|science|social studies|citizenship/.test(searchable)) {
       return { id: "foundational-learning", title: "Foundational Learning", description: "Reading, numeracy, communication and general learning skills." };
     }
     if (/agriculture|farming|agribusiness/.test(searchable)) {
