@@ -401,6 +401,90 @@ const DIGITAL_MARKETING_STAGE_QUESTIONS: AcademyCourse["questions"][] = [
 
 
   const stageQuestion = (id: string, prompt: string, options: string[], answerIndex: number, explanation: string): AcademyCourse["questions"][number] => ({ id, prompt, options, answerIndex, explanation });
+  const PRIMARY_SCIENCE_STAGE_QUESTIONS: AcademyCourse["questions"][] = [
+    [
+      stageQuestion("sci-c1", "Which action is safest when observing a small insect?", ["Observe it without touching and return it to its habitat.","Put it in your mouth.","Pull off its legs.","Spray it with chemicals."], 0, "Observe living things gently and avoid harming them."),
+      stageQuestion("sci-c2", "Which action is safest when observing a small insect?", ["Observe it without touching and return it to its habitat.","Put it in your mouth.","Pull off its legs.","Spray it with chemicals."], 0, "Observe living things gently and avoid harming them."),
+      stageQuestion("sci-c3", "Which action is safest when observing a small insect?", ["Observe it without touching and return it to its habitat.","Put it in your mouth.","Pull off its legs.","Spray it with chemicals."], 0, "Observe living things gently and avoid harming them.")
+    ],
+    [
+      stageQuestion("sci-d1", "A learner plants two identical seedlings but gives one less water. What should stay the same for a fair comparison?", ["The amount of sunlight, soil and pot size.","The amount of water.","The plant being measured.","The question being tested."], 0, "A fair test changes one factor and keeps other relevant conditions consistent."),
+      stageQuestion("sci-d2", "A learner plants two identical seedlings but gives one less water. What should stay the same for a fair comparison?", ["The amount of sunlight, soil and pot size.","The amount of water.","The plant being measured.","The question being tested."], 0, "A fair test changes one factor and keeps other relevant conditions consistent."),
+      stageQuestion("sci-d3", "A learner plants two identical seedlings but gives one less water. What should stay the same for a fair comparison?", ["The amount of sunlight, soil and pot size.","The amount of water.","The plant being measured.","The question being tested."], 0, "A fair test changes one factor and keeps other relevant conditions consistent.")
+    ],
+    [
+      stageQuestion("sci-g1", "Why does a shadow change length during the day?", ["The Sun appears in different positions in the sky.","The object changes its mass.","The ground becomes transparent.","Light stops travelling."], 0, "The changing angle of sunlight changes the shadow."),
+      stageQuestion("sci-g2", "Why does a shadow change length during the day?", ["The Sun appears in different positions in the sky.","The object changes its mass.","The ground becomes transparent.","Light stops travelling."], 0, "The changing angle of sunlight changes the shadow."),
+      stageQuestion("sci-g3", "Why does a shadow change length during the day?", ["The Sun appears in different positions in the sky.","The object changes its mass.","The ground becomes transparent.","Light stops travelling."], 0, "The changing angle of sunlight changes the shadow.")
+    ],
+    [
+      stageQuestion("sci-m1", "A stream near farms becomes cloudy after heavy rain. Which investigation is most useful?", ["Compare water clarity upstream and downstream and record rainfall and land use.","Assume the water is safe because it flows.","Taste the water to identify pollutants.","Report a cause without collecting evidence."], 0, "Systematic observations help investigate possible runoff without unsafe contact."),
+      stageQuestion("sci-m2", "A stream near farms becomes cloudy after heavy rain. Which investigation is most useful?", ["Compare water clarity upstream and downstream and record rainfall and land use.","Assume the water is safe because it flows.","Taste the water to identify pollutants.","Report a cause without collecting evidence."], 0, "Systematic observations help investigate possible runoff without unsafe contact."),
+      stageQuestion("sci-m3", "A stream near farms becomes cloudy after heavy rain. Which investigation is most useful?", ["Compare water clarity upstream and downstream and record rainfall and land use.","Assume the water is safe because it flows.","Taste the water to identify pollutants.","Report a cause without collecting evidence."], 0, "Systematic observations help investigate possible runoff without unsafe contact.")
+    ],
+    [
+      stageQuestion("sci-p1", "A class claims a local tree species is declining. What evidence best supports the claim?", ["Repeated counts using the same method and locations over time.","One photograph of a single tree.","A rumour from one person.","A count from a different habitat each year."], 0, "Comparable repeated observations are stronger evidence of a population trend."),
+      stageQuestion("sci-p2", "A class claims a local tree species is declining. What evidence best supports the claim?", ["Repeated counts using the same method and locations over time.","One photograph of a single tree.","A rumour from one person.","A count from a different habitat each year."], 0, "Comparable repeated observations are stronger evidence of a population trend."),
+      stageQuestion("sci-p3", "A class claims a local tree species is declining. What evidence best supports the claim?", ["Repeated counts using the same method and locations over time.","One photograph of a single tree.","A rumour from one person.","A count from a different habitat each year."], 0, "Comparable repeated observations are stronger evidence of a population trend.")
+    ]
+  ];
+
+  const SOCIAL_STUDIES_STAGE_QUESTIONS: AcademyCourse["questions"][] = [
+    [
+      stageQuestion("soc-c1", "Which action helps a community make a fair shared decision?", ["Listen to different views and agree on a clear process.","Let one person decide without discussion.","Ignore people affected by the decision.","Spread unverified claims."], 0, "Inclusive discussion and transparent procedures support fair decisions."),
+      stageQuestion("soc-c2", "Which action helps a community make a fair shared decision?", ["Listen to different views and agree on a clear process.","Let one person decide without discussion.","Ignore people affected by the decision.","Spread unverified claims."], 0, "Inclusive discussion and transparent procedures support fair decisions."),
+      stageQuestion("soc-c3", "Which action helps a community make a fair shared decision?", ["Listen to different views and agree on a clear process.","Let one person decide without discussion.","Ignore people affected by the decision.","Spread unverified claims."], 0, "Inclusive discussion and transparent procedures support fair decisions.")
+    ],
+    [
+      stageQuestion("soc-d1", "A map scale says 1 cm represents 2 km. What does 3 cm represent?", ["6 km.","2 km.","3 km.","5 km."], 0, "Multiply the map distance by the scale: 3 × 2 km = 6 km."),
+      stageQuestion("soc-d2", "A map scale says 1 cm represents 2 km. What does 3 cm represent?", ["6 km.","2 km.","3 km.","5 km."], 0, "Multiply the map distance by the scale: 3 × 2 km = 6 km."),
+      stageQuestion("soc-d3", "A map scale says 1 cm represents 2 km. What does 3 cm represent?", ["6 km.","2 km.","3 km.","5 km."], 0, "Multiply the map distance by the scale: 3 × 2 km = 6 km.")
+    ],
+    [
+      stageQuestion("soc-g1", "A learner compares two communities' access to water. What should be considered?", ["Distance, reliability, cost, quality and differences within each community.","Only the number of rivers on a map.","Only one household's experience.","Assume access is identical everywhere."], 0, "Access involves several measurable dimensions and can vary within communities."),
+      stageQuestion("soc-g2", "A learner compares two communities' access to water. What should be considered?", ["Distance, reliability, cost, quality and differences within each community.","Only the number of rivers on a map.","Only one household's experience.","Assume access is identical everywhere."], 0, "Access involves several measurable dimensions and can vary within communities."),
+      stageQuestion("soc-g3", "A learner compares two communities' access to water. What should be considered?", ["Distance, reliability, cost, quality and differences within each community.","Only the number of rivers on a map.","Only one household's experience.","Assume access is identical everywhere."], 0, "Access involves several measurable dimensions and can vary within communities.")
+    ],
+    [
+      stageQuestion("soc-m1", "A local history account conflicts with an official record. What is the best approach?", ["Compare provenance, dates, purpose and independent sources, while noting uncertainty.","Automatically accept the newest account.","Delete the account that differs.","Choose whichever story is more dramatic."], 0, "Source criticism considers origin, context and corroboration."),
+      stageQuestion("soc-m2", "A local history account conflicts with an official record. What is the best approach?", ["Compare provenance, dates, purpose and independent sources, while noting uncertainty.","Automatically accept the newest account.","Delete the account that differs.","Choose whichever story is more dramatic."], 0, "Source criticism considers origin, context and corroboration."),
+      stageQuestion("soc-m3", "A local history account conflicts with an official record. What is the best approach?", ["Compare provenance, dates, purpose and independent sources, while noting uncertainty.","Automatically accept the newest account.","Delete the account that differs.","Choose whichever story is more dramatic."], 0, "Source criticism considers origin, context and corroboration.")
+    ],
+    [
+      stageQuestion("soc-p1", "A community project may displace some residents. What should responsible planning include?", ["Consult affected groups, assess impacts and consider fair mitigation before decisions.","Announce the plan after construction begins.","Count only benefits to project owners.","Avoid documenting objections."], 0, "Participation and impact assessment help protect affected people and improve decisions."),
+      stageQuestion("soc-p2", "A community project may displace some residents. What should responsible planning include?", ["Consult affected groups, assess impacts and consider fair mitigation before decisions.","Announce the plan after construction begins.","Count only benefits to project owners.","Avoid documenting objections."], 0, "Participation and impact assessment help protect affected people and improve decisions."),
+      stageQuestion("soc-p3", "A community project may displace some residents. What should responsible planning include?", ["Consult affected groups, assess impacts and consider fair mitigation before decisions.","Announce the plan after construction begins.","Count only benefits to project owners.","Avoid documenting objections."], 0, "Participation and impact assessment help protect affected people and improve decisions.")
+    ]
+  ];
+
+  const AGRICULTURE_STAGE_QUESTIONS: AcademyCourse["questions"][] = [
+    [
+      stageQuestion("agr-c1", "What is a good first step before planting a crop?", ["Check the crop's needs, season and local soil and water conditions.","Plant any seed in any season.","Apply the strongest chemical available.","Ignore the field condition."], 0, "Crop choice should fit local growing conditions and resources."),
+      stageQuestion("agr-c2", "What is a good first step before planting a crop?", ["Check the crop's needs, season and local soil and water conditions.","Plant any seed in any season.","Apply the strongest chemical available.","Ignore the field condition."], 0, "Crop choice should fit local growing conditions and resources."),
+      stageQuestion("agr-c3", "What is a good first step before planting a crop?", ["Check the crop's needs, season and local soil and water conditions.","Plant any seed in any season.","Apply the strongest chemical available.","Ignore the field condition."], 0, "Crop choice should fit local growing conditions and resources.")
+    ],
+    [
+      stageQuestion("agr-d1", "Why should a farmer use compost that is properly matured?", ["It can improve soil organic matter while reducing risks from unfinished material.","It guarantees no pests will occur.","It replaces every crop nutrient in all soils.","It makes watering unnecessary."], 0, "Mature compost can support soil structure; nutrient needs still require assessment."),
+      stageQuestion("agr-d2", "Why should a farmer use compost that is properly matured?", ["It can improve soil organic matter while reducing risks from unfinished material.","It guarantees no pests will occur.","It replaces every crop nutrient in all soils.","It makes watering unnecessary."], 0, "Mature compost can support soil structure; nutrient needs still require assessment."),
+      stageQuestion("agr-d3", "Why should a farmer use compost that is properly matured?", ["It can improve soil organic matter while reducing risks from unfinished material.","It guarantees no pests will occur.","It replaces every crop nutrient in all soils.","It makes watering unnecessary."], 0, "Mature compost can support soil structure; nutrient needs still require assessment.")
+    ],
+    [
+      stageQuestion("agr-g1", "A farmer wants to compare two seed varieties. What is the fairest small trial?", ["Use comparable plots, similar management and record germination and yield.","Give one variety better soil and more water.","Change several factors and record only the best result.","Select the variety based on seed packet colour."], 0, "Comparable conditions make varietal comparisons more informative."),
+      stageQuestion("agr-g2", "A farmer wants to compare two seed varieties. What is the fairest small trial?", ["Use comparable plots, similar management and record germination and yield.","Give one variety better soil and more water.","Change several factors and record only the best result.","Select the variety based on seed packet colour."], 0, "Comparable conditions make varietal comparisons more informative."),
+      stageQuestion("agr-g3", "A farmer wants to compare two seed varieties. What is the fairest small trial?", ["Use comparable plots, similar management and record germination and yield.","Give one variety better soil and more water.","Change several factors and record only the best result.","Select the variety based on seed packet colour."], 0, "Comparable conditions make varietal comparisons more informative.")
+    ],
+    [
+      stageQuestion("agr-m1", "A crop shows yellowing leaves in patches. What should be done before applying fertiliser?", ["Inspect symptoms, soil moisture, pests and soil-test information where available.","Apply several fertilisers at once.","Assume every yellow leaf means nitrogen deficiency.","Spray pesticide without identifying a pest."], 0, "Diagnosis should precede treatment; several factors can cause yellowing."),
+      stageQuestion("agr-m2", "A crop shows yellowing leaves in patches. What should be done before applying fertiliser?", ["Inspect symptoms, soil moisture, pests and soil-test information where available.","Apply several fertilisers at once.","Assume every yellow leaf means nitrogen deficiency.","Spray pesticide without identifying a pest."], 0, "Diagnosis should precede treatment; several factors can cause yellowing."),
+      stageQuestion("agr-m3", "A crop shows yellowing leaves in patches. What should be done before applying fertiliser?", ["Inspect symptoms, soil moisture, pests and soil-test information where available.","Apply several fertilisers at once.","Assume every yellow leaf means nitrogen deficiency.","Spray pesticide without identifying a pest."], 0, "Diagnosis should precede treatment; several factors can cause yellowing.")
+    ],
+    [
+      stageQuestion("agr-p1", "A farm enterprise reports profit but struggles to pay suppliers on time. What should be reviewed?", ["Cash-flow timing, receivables, inventory and payment obligations.","Only the annual sales total.","The colour of the farm logo.","Ignore cash records because profit is positive."], 0, "Profit and cash availability differ; cash-flow planning tracks timing."),
+      stageQuestion("agr-p2", "A farm enterprise reports profit but struggles to pay suppliers on time. What should be reviewed?", ["Cash-flow timing, receivables, inventory and payment obligations.","Only the annual sales total.","The colour of the farm logo.","Ignore cash records because profit is positive."], 0, "Profit and cash availability differ; cash-flow planning tracks timing."),
+      stageQuestion("agr-p3", "A farm enterprise reports profit but struggles to pay suppliers on time. What should be reviewed?", ["Cash-flow timing, receivables, inventory and payment obligations.","Only the annual sales total.","The colour of the farm logo.","Ignore cash records because profit is positive."], 0, "Profit and cash availability differ; cash-flow planning tracks timing.")
+    ]
+  ];
+
 
   const ENTREPRENEURSHIP_STAGE_QUESTIONS: AcademyCourse["questions"][] = [
     [
@@ -685,7 +769,13 @@ stageQuestion("study-p3","How should researchers report mixed intervention resul
 ]
 ];
 
-const assessmentQuestions = subject.id === "study-skills-learning-confidence"
+const assessmentQuestions = subject.id === "primary-science-environment"
+    ? PRIMARY_SCIENCE_STAGE_QUESTIONS[stageIndex] ?? sourceQuestions
+    : subject.id === "primary-social-studies-citizenship"
+      ? SOCIAL_STUDIES_STAGE_QUESTIONS[stageIndex] ?? sourceQuestions
+      : subject.id === "agriculture-agribusiness"
+        ? AGRICULTURE_STAGE_QUESTIONS[stageIndex] ?? sourceQuestions
+        : subject.id === "study-skills-learning-confidence"
     ? STUDY_SKILLS_STAGE_QUESTIONS[stageIndex] ?? sourceQuestions
     : subject.id === "freelancing-digital-careers"
     ? FREELANCING_STAGE_QUESTIONS[stageIndex] ?? sourceQuestions
