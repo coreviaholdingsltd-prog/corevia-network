@@ -122,7 +122,7 @@ const subjectAuthoredAssessment = /subject\.questions/.test(pathwayText);
 const sharedStageUnitTitles = /const UNIT_TITLES\s*=\s*\[/.test(pathwayText) || !stageUnitValue || stageUnitCounts.length !== stages || stageUnitCounts.some((entry) => entry.count !== 6 || !entry.unique);
 const inheritedStageAssessmentBank = /const sourceQuestions\s*=\s*Array\.isArray\(subject\.questions\)/.test(pathwayText);
 const stageQuestionBankSubjectIds = [...new Set(
-  [...pathwayText.matchAll(/subject\.id\s*===\s*["']([^"']+)["']\s*\?\s*[A-Za-z0-9_]+StageQuestions/g)].map((match) => match[1]),
+  [...pathwayText.matchAll(/subject\.id\s*===\s*["']([^"']+)["']\s*\?\s*([A-Za-z0-9_]*(?:StageQuestions|_STAGE_QUESTIONS))/g)].map((match) => match[1]),
 )];
 const stageSpecificAssessmentAuthoring = stageQuestionBankSubjectIds.length > 0;
 const persistedProjectWorkflow = /model\s+AcademyProjectSubmission\s*\{/.test(schemaText) && /model\s+AcademyProjectReview\s*\{/.test(schemaText);
