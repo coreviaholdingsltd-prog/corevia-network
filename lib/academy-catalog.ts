@@ -12664,6 +12664,71 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
       ]
     }
 ];
+// Shared foundation course: common learning skills are taught once as six
+// ordered units. Subject-specific course topics below remain unchanged.
+ACADEMY_COURSES.push({
+  id: "corevia-common-foundations",
+  title: "Core Skills & Common Foundations",
+  category: "Foundational Learning",
+  description: "A single, progressive foundation course covering the transferable skills used across Corevia Academy subjects. Complete the six units in order before moving into specialist subject learning. Existing subject titles and unique topics remain separate and unchanged.",
+  level: "Foundation",
+  priceKsh: 300,
+  published: true,
+  lessons: [
+    { id: "common-foundations-unit-1", title: "Unit 1 — Learning readiness and study habits", minutes: 25, content: [
+      "OUTCOME — Set a clear learning goal, identify what you already know and organise a realistic study plan.",
+      "STUDY — Break a broad goal into small tasks. Identify the resources, time and support needed. Keep a simple progress record and revisit difficult ideas instead of memorising words without understanding.",
+      "WORKED EXAMPLE — To learn a new business or digital skill, define one task you should be able to complete, list the steps, practise with a small example and record what still needs attention.",
+      "PRACTICE — Write one measurable learning goal, divide it into three steps and set a completion check for each step.",
+      "MOVE-ON CHECK — Explain your goal, show your plan and identify one way you will know the task is complete."
+    ]},
+    { id: "common-foundations-unit-2", title: "Unit 2 — Communication and information literacy", minutes: 30, content: [
+      "OUTCOME — Communicate clearly and judge whether information is relevant and trustworthy.",
+      "STUDY — Identify the audience and purpose before writing or speaking. Use clear structure, accurate language and respectful tone. For research, check the author or organisation, date, evidence, purpose and corroboration. Distinguish fact, opinion and assumption.",
+      "WORKED EXAMPLE — Compare two sources making the same claim. Record who published each, when it was published and what evidence supports the claim before using it in a report.",
+      "PRACTICE — Write a short professional message and a source-check note for one factual claim. Include the source, date and reason it is suitable.",
+      "MOVE-ON CHECK — Your message is understandable to its intended audience and your factual claim can be traced to a credible source."
+    ]},
+    { id: "common-foundations-unit-3", title: "Unit 3 — Digital tools, files and data handling", minutes: 35, content: [
+      "OUTCOME — Use everyday digital tools responsibly to create, organise, store and retrieve information.",
+      "STUDY — Choose a suitable tool for the task. Use meaningful file names, predictable folders and appropriate formats. Check calculations and data before relying on them. Protect accounts, use unique passwords and never share PINs or one-time codes.",
+      "WORKED EXAMPLE — Create a simple record in a spreadsheet, label each column, calculate a total with a formula, save the file in a named folder and reopen it to verify the result.",
+      "PRACTICE — Create a small, fictional record, check one result independently, save it and describe the steps another learner would follow to find it.",
+      "MOVE-ON CHECK — Demonstrate the workflow and explain one privacy or security control you used."
+    ]},
+    { id: "common-foundations-unit-4", title: "Unit 4 — Numeracy, reasoning and problem solving", minutes: 35, content: [
+      "OUTCOME — Interpret basic quantities, compare options and explain a reasoned solution.",
+      "STUDY — Identify the question, list known information and units, select a suitable calculation or comparison and check whether the result is plausible. Show working and state assumptions. Do not confuse revenue, profit and cash or treat correlation as proof of cause.",
+      "WORKED EXAMPLE — If an item costs KES 300 and sells for KES 450, the difference before other costs is KES 150. State the units and explain which costs are not included.",
+      "PRACTICE — Solve a short percentage, total or comparison problem using fictional figures. Show each step and verify the answer using a second method where possible.",
+      "MOVE-ON CHECK — Explain the method, include units and identify one assumption or limitation."
+    ]},
+    { id: "common-foundations-unit-5", title: "Unit 5 — Ethics, safety and responsible practice", minutes: 35, content: [
+      "OUTCOME — Recognise responsibilities that apply across study and work, including honesty, privacy, safety and respect for others.",
+      "STUDY — Protect personal and confidential information, obtain permission before sharing another person's material, cite borrowed ideas and follow applicable rules. Keep evidence accurate. Never fabricate records, references, results or qualifications. Ask an authorised person when a decision exceeds your role.",
+      "WORKED EXAMPLE — Before sharing a customer case study, remove unnecessary identifying details, confirm permission and check that the description is accurate and fair.",
+      "PRACTICE — Review a fictional work scenario, identify two risks and write proportionate actions that protect people and preserve an accurate record.",
+      "MOVE-ON CHECK — Justify your decisions and identify when the issue should be escalated."
+    ]},
+    { id: "common-foundations-unit-6", title: "Unit 6 — Integrated application and progression review", minutes: 45, content: [
+      "OUTCOME — Combine the common foundation skills in a complete, clearly documented task and identify the next specialist learning step.",
+      "STUDY — Define a practical problem, check the information available, choose an appropriate method, communicate the result and review quality, ethics and limitations.",
+      "CAPSTONE — Prepare a short portfolio using a fictional or non-sensitive example. Include a goal, source or evidence note, organised digital file or record, visible reasoning, a clear explanation and a reflection on responsible practice.",
+      "QUALITY REVIEW — Check accuracy, completeness, readability, source traceability, file organisation and privacy. Label simulated information clearly; do not present it as real-world evidence.",
+      "PROGRESSION — After completing this shared foundation, select a specialist course. Its original subject-specific lessons, topics, assessments and progression remain distinct.",
+      "COMPLETION CHECK — Submit the portfolio and explain what you learned, what evidence supports your work and which specialist skill you intend to develop next."
+    ]}
+  ],
+  questions: [
+    { id: "common-foundations-q1", prompt: "What makes a learning goal useful?", options: ["It describes a clear outcome and how progress will be checked", "It is as broad as possible", "It avoids deadlines and evidence", "It copies another learner's goal"], answerIndex: 0, explanation: "A clear outcome and check make progress observable and help organise the work." },
+    { id: "common-foundations-q2", prompt: "Which is the strongest way to check an important factual claim?", options: ["Trust the first search result", "Compare credible sources and inspect their evidence and dates", "Choose the most attractive webpage", "Repeat the claim without checking"], answerIndex: 1, explanation: "Source quality, evidence, date and corroboration help establish whether a claim is dependable." },
+    { id: "common-foundations-q3", prompt: "After saving an important file, what should you do?", options: ["Assume it saved correctly", "Delete the original immediately", "Reopen it and confirm the name, location and contents", "Share it publicly"], answerIndex: 2, explanation: "Reopening the file verifies that the intended work was saved in the expected location." },
+    { id: "common-foundations-q4", prompt: "A calculation gives an unexpected result. What is the best response?", options: ["Change the answer until it looks right", "Hide the working", "Check the inputs, units, method and assumptions", "Assume the calculator is always wrong"], answerIndex: 2, explanation: "Checking inputs, units, method and assumptions helps identify errors without concealing them." },
+    { id: "common-foundations-q5", prompt: "What should you do before sharing a customer's identifiable information?", options: ["Post it in a public group", "Check permission, purpose and applicable privacy requirements; minimise the data shared", "Send it to anyone who asks", "Remove the source record"], answerIndex: 1, explanation: "Responsible information handling requires a valid purpose, appropriate permission or legal basis and data minimisation." },
+    { id: "common-foundations-q6", prompt: "What should the final foundation portfolio demonstrate?", options: ["Only that the learner watched the lessons", "A copied answer without explanation", "A real or clearly labelled simulated task with evidence, reasoning, communication and responsible practice", "A claim of professional accreditation"], answerIndex: 2, explanation: "The portfolio should show applied learning and honest evidence; completing this course does not itself confer professional accreditation." }
+  ]
+});
+
 // Keep the original 30 short courses available and add five separately priced
 // progression stages for every subject. Each stage is a distinct enrolment,
 // assessment and completion record.
