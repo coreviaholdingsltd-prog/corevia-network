@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getAcademyUser } from "@/lib/academy-auth";
-import { getAcademyCourseForLearning } from "@/lib/academy-catalog-policy";
+import { getComputerDigitalLearningEnrollment, getComputerDigitalProgrammeCourse } from "@/lib/academy-programme-access";
 
 export async function POST(request: Request) {
   try {
@@ -10,13 +10,11 @@ export async function POST(request: Request) {
     const body = await request.json();
     const courseId = String(body.courseId ?? "");
     const lessonId = String(body.lessonId ?? "");
-    const course = getAcademyCourseForLearning(courseId);
+    const course = getComputerDigitalProgrammeCourse(courseId);
     if (!course || !course.lessons.some((lesson) => lesson.id === lessonId)) {
       return NextResponse.json({ error: "Course or lesson not found." }, { status: 404 });
     }
-    const enrollment = await prisma.academyEnrollment.findUnique({
-      where: { userId_courseId: { userId: user.id, courseId } },
-    });
+    const enrollment = await getComputerDigitalLearningEnrollment(user.id, courseId);
     if (!enrollment || (enrollment.status !== "ACTIVE" && enrollment.status !== "COMPLETED")) {
       return NextResponse.json({ error: "Enroll in this course before marking lessons complete." }, { status: 403 });
     }
