@@ -59,6 +59,62 @@ export const FIRST_SIX_SUBJECT_CURRICULA: Record<string, SubjectUnit[]> = {
   ]
 };
 
+
+type ProgrammeStageExtension = [string, string, string, string, string];
+
+// Stage extensions are deliberately authored for this subject and unit. They
+// supplement the common subject foundation with progressively distinct work;
+// they do not imply external accreditation or academic sign-off.
+const DIGITAL_FOUNDATIONS_STAGE_EXTENSIONS: ProgrammeStageExtension[] = [
+  [
+    "CERTIFICATE PRACTICE — Follow a supplied device-readiness checklist on a training device. Identify the operating system, available storage, update status and one accessibility setting. Record each check in plain language and ask for help before changing an unfamiliar security setting.",
+    "DIPLOMA PRACTICE — Compare three device configurations against a documented user brief. Build a weighted decision matrix, verify compatibility and support-life claims from manufacturer documentation, then explain the trade-offs and total-cost assumptions.",
+    "DEGREE ANALYSIS — Evaluate how device architecture, operating-system support, accessibility, energy use and lifecycle costs affect a defined organisational deployment. State evaluation criteria, compare evidence and justify a procurement recommendation with limitations.",
+    "MASTERS DESIGN — Design a device and endpoint-management strategy for a mixed-device organisation. Analyse identity, patching, configuration, accessibility, asset lifecycle, support capacity and threat exposure; define measurable service and risk indicators.",
+    "DOCTORAL RESEARCH PREPARATION — Formulate a researchable question about device access, usability, lifecycle or digital inclusion. Critically map relevant literature, identify a defensible gap, propose an ethical comparative method and specify reproducibility and limitations."
+  ],
+  [
+    "CERTIFICATE PRACTICE — Create a clearly named project folder, save three sample files in suitable subfolders and reopen one file to confirm its location. Explain why synchronisation alone is not a tested backup.",
+    "DIPLOMA PRACTICE — Design a shared team folder structure with naming, versioning and permission rules. Test retrieval and recovery using synthetic files; document a mistaken deletion scenario and the restoration steps.",
+    "DEGREE ANALYSIS — Compare local, removable and cloud storage for a defined workflow using availability, confidentiality, integrity, recovery objectives, cost and jurisdiction as criteria. Defend a storage and backup design.",
+    "MASTERS DESIGN — Develop an information-management architecture covering classification, retention, least-privilege access, version control, backup isolation, restoration testing and incident response. Define governance ownership and measurable recovery objectives.",
+    "DOCTORAL RESEARCH PREPARATION — Develop a research protocol for evaluating file-management or backup practices. Define observable outcomes, sampling, privacy safeguards, reproducible procedures and threats to validity; distinguish empirical findings from proposed hypotheses."
+  ],
+  [
+    "CERTIFICATE PRACTICE — Research one everyday question using an official source and a second independent source. Record the author or organisation, date, URL and one reason the information is trustworthy.",
+    "DIPLOMA PRACTICE — Produce a source-evaluation log for a practical decision. Compare at least three sources for authority, currency, evidence, purpose and corroboration; explain why one source is unsuitable.",
+    "DEGREE ANALYSIS — Conduct a structured evidence review on a focused digital topic. Define inclusion criteria, distinguish primary from secondary sources, compare conflicting claims and identify gaps before drawing a conclusion.",
+    "MASTERS DESIGN — Design and execute a transparent literature-search strategy. Document databases or repositories searched, search strings, inclusion/exclusion criteria, evidence quality and synthesis method; discuss bias and reproducibility.",
+    "DOCTORAL RESEARCH PREPARATION — Build a critical literature map around a precise research question. Identify competing schools of thought, methodological weaknesses and an original research gap; propose a defensible method for testing the gap without overstating novelty."
+  ],
+  [
+    "CERTIFICATE PRACTICE — Write a clear professional email with a useful subject, greeting, concise request and appropriate closing. Check readability and remove unnecessary personal information before sharing.",
+    "DIPLOMA PRACTICE — Prepare an accessible meeting pack containing an agenda, action log and shared document. Set appropriate permissions and test access with a non-sensitive training account.",
+    "DEGREE ANALYSIS — Evaluate a digital communication workflow for audience, accessibility, privacy, recordkeeping and effectiveness. Use explicit criteria and evidence to recommend improvements.",
+    "MASTERS DESIGN — Design an inclusive communication and collaboration standard for a distributed team. Specify accessible formats, records management, permission governance, escalation routes and outcome measures.",
+    "DOCTORAL RESEARCH PREPARATION — Propose an ethical study of digital communication accessibility or collaboration. Define constructs, consent, data minimisation, participant protections, analysis approach and limits on generalisation."
+  ],
+  [
+    "CERTIFICATE PRACTICE — Identify warning signs in a sample phishing message. Do not open its links or attachments; explain how to verify the request through a separately obtained official contact channel.",
+    "DIPLOMA PRACTICE — Complete a safe security review of a demonstration account. Document authentication, recovery options, application permissions and incident-reporting steps without collecting passwords or recovery codes.",
+    "DEGREE ANALYSIS — Assess a fictional digital-service threat scenario. Identify assets, threat actors, attack paths and likely impacts; prioritise proportionate controls and explain residual risk.",
+    "MASTERS DESIGN — Develop an organisational security and privacy improvement plan using risk ownership, identity controls, staff awareness, incident response, supplier review and assurance metrics. Map controls to a recognised framework only after consulting its official current documentation.",
+    "DOCTORAL RESEARCH PREPARATION — Formulate an ethically acceptable research question about user security behaviour or privacy controls. Review relevant evidence, avoid collecting credentials or exploitable details, and design consent, minimisation and responsible disclosure safeguards."
+  ],
+  [
+    "CERTIFICATE PRACTICE — Complete a small information task from planning through saving, source checking and safe sharing. Submit the final file, folder map and a short reflection on one check that prevented an error.",
+    "DIPLOMA PRACTICE — Deliver an end-to-end digital work package for a fictional community organisation. Include requirements, source log, accessible artefact, file structure, permission test, backup evidence and a documented quality review.",
+    "DEGREE ANALYSIS — Evaluate a complete digital workflow against user needs, reliability, accessibility, privacy, security and cost. Compare alternative designs and defend recommendations using traceable evidence.",
+    "MASTERS DESIGN — Produce an implementation-ready digital operations blueprint with governance, architecture, risk register, adoption plan, service indicators, evaluation method and contingency arrangements. Critically assess trade-offs and organisational impact.",
+    "DOCTORAL RESEARCH PREPARATION — Prepare a thesis-style research proposal arising from the integrated workflow. Include a literature-grounded problem statement, research questions, conceptual framing, method, ethics, analysis plan, expected contribution and explicit limitations; do not claim results before collecting evidence."
+  ]
+];
+
+export function getSubjectStageExtension(subjectId: string, unitIndex: number, stageIndex: number): string | undefined {
+  if (subjectId !== "digital-foundations") return undefined;
+  return DIGITAL_FOUNDATIONS_STAGE_EXTENSIONS[unitIndex]?.[stageIndex];
+}
+
 export function getSubjectCurriculum(subjectId: string): SubjectUnit[] | undefined {
   return FIRST_SIX_SUBJECT_CURRICULA[subjectId];
 }
