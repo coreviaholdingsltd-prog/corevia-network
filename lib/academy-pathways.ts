@@ -131,11 +131,11 @@ function buildLessons(subject: AcademyCourse, stage: ProgrammeStage, stageIndex:
 
     const content = subject.id === "business-essentials" && tailoredUnit
       ? [
-          "LEARNING OUTCOME — " + stage.verb + " " + tailoredUnit.title + " at " + stage.learnerLabel + " level. " + tailoredUnit.outcome + " Demonstrate the level of independence and reasoning expected at this stage.",
+          "LEARNING OUTCOME — " + stage.verb + " " + tailoredUnit.title + " at " + stage.learnerLabel + " level. " + tailoredUnit.outcome,
           "SUBJECT STUDY — " + tailoredUnit.study,
           "WORKED BUSINESS EXAMPLE — " + tailoredUnit.workedExample,
-          "PRACTICAL TASK — " + tailoredUnit.practical + " Apply the method to a real or clearly labelled fictional business, and distinguish observed facts from assumptions.",
-          "EVIDENCE TO SUBMIT — " + tailoredUnit.evidence + " Record your method, sources, limitations and decision so another person can understand and review your work."
+          "PRACTICAL TASK — " + tailoredUnit.practical,
+          "EVIDENCE TO SUBMIT — " + tailoredUnit.evidence
         ]
       : [
           "LEARNING OUTCOME — At " + stage.learnerLabel + " level, " + stage.verb + " " + topic + " in " + subject.title + ". You must demonstrate " + stage.depth + ".",
