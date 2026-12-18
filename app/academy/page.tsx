@@ -241,7 +241,10 @@ export default function AcademyPage() {
         cache: "no-store",
       });
       const result = await response.json();
-      if (!response.ok) throw new Error(result.error || "Package payment verification failed.");
+      if (!response.ok) {
+        if (result.paymentStatus === "FAILED") setPendingProgrammePaymentReference("");
+        throw new Error(result.error || "Package payment verification failed.");
+      }
       setNotice(result.message || "Package payment confirmed. Your programme access is ready.");
       setError("");
       setPendingProgrammePaymentReference("");
