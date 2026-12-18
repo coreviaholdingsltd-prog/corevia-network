@@ -88,11 +88,32 @@ export async function getComputerDigitalLearningEnrollment(
 
   try {
     return await prisma.$transaction(async (tx) => {
+      const currentParent = await tx.academyProgrammeEnrollment.findUnique({
+        where: { id: programme.id },
+        select: { status: true, mappingVersion: true },
+      });
+      if (
+        currentParent?.status !== "ACTIVE" ||
+        currentParent.mappingVersion !== COMPUTER_DIGITAL_PROGRAMME.mappingVersion
+      ) return null;
+
       const concurrent = await tx.academyEnrollment.findUnique({
         where: { userId_courseId: { userId, courseId } },
+        include: {
+          programmeAccessGrant: {
+            include: {
+              programmeEnrollment: { select: { status: true, mappingVersion: true } },
+            },
+          },
+        },
       });
       if (concurrent) {
-        return concurrent.status === "ACTIVE" || concurrent.status === "COMPLETED"
+        if (concurrent.status === "COMPLETED") return concurrent;
+        if (concurrent.status !== "ACTIVE") return null;
+        if (!concurrent.programmeAccessGrant) return concurrent;
+        const concurrentParent = concurrent.programmeAccessGrant.programmeEnrollment;
+        return concurrentParent.status === "ACTIVE" &&
+          concurrentParent.mappingVersion === COMPUTER_DIGITAL_PROGRAMME.mappingVersion
           ? concurrent
           : null;
       }
