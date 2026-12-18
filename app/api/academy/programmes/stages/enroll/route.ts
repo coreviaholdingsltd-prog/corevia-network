@@ -39,7 +39,7 @@ export async function POST(request: Request) {
       .map((course) => getAcademyCourseForLearning(course.id) ?? course);
     const stageCourses = buildAcademyPathwayCourses(subjects)
       .filter((course) => course.programmeLevel === (stage === "PhD" ? "Doctoral Research Preparation" : stage));
-    if (stageCourses.length !== COMPUTER_DIGITAL_TOPIC_IDS.length) {
+    if (stageCourses.length !== subjects.length) {
       return NextResponse.json({ error: "The approved programme topic mapping is incomplete. No payment has been initiated." }, { status: 409 });
     }
 
