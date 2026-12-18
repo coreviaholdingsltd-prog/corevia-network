@@ -735,15 +735,15 @@ export default function AcademyPage() {
                     <div>
                       <h3 className="text-base font-bold text-white sm:text-lg">{shelf.title}</h3>
                       <p className="mt-1 text-xs text-slate-400">{shelf.description}</p>
-                      {shelf.id === "computer-digital" && <p className="mt-1 text-[11px] font-semibold text-cyan-200">One KSh 1,500 entry package · 31 topic areas · five progressive stages. OneDrive & SharePoint is integrated under Computer Basics & Microsoft 365. Paid enrolment remains closed pending academic approval.</p>}
+                      {shelf.id === "computer-digital" && <p className="mt-1 text-[11px] font-semibold text-cyan-200">Certificate package: KSh 1,500 covers all 31 topic areas at Certificate stage. Diploma KSh 3,500 · Degree KSh 7,500 · Masters KSh 12,500 · Doctoral Research Preparation KSh 20,000. Each stage is separately paid and unlocks only that stage. OneDrive & SharePoint is integrated under Computer Basics & Microsoft 365.</p>}
                     </div>
                     <span className="shrink-0 rounded-full bg-cyan-300/10 px-3 py-1 text-[10px] font-semibold text-cyan-200">{shelf.id === "computer-digital" ? "31 topic areas" : `${shelf.courses.length} topics`}</span>
                   </div>
                   {shelf.id === "computer-digital" && (
                     <div className="mb-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-cyan-300/20 bg-cyan-300/5 p-3">
                       <div>
-                        <p className="text-xs font-bold text-cyan-100">One package · KSh 1,500</p>
-                        <p className="mt-1 text-[10px] text-slate-400">Single parent enrolment covers all 31 topic areas and five progressive stages.</p>
+                        <p className="text-xs font-bold text-cyan-100">Certificate stage package · KSh 1,500</p>
+                        <p className="mt-1 text-[10px] text-slate-400">One Certificate-stage package covers all 31 topic areas. Each higher stage has its own fee and access entitlement.</p>
                       </div>
                       <button
                         type="button"
@@ -751,7 +751,7 @@ export default function AcademyPage() {
                         onClick={() => void enrollComputerDigitalPackage()}
                         className="rounded-lg bg-cyan-300 px-3 py-2 text-[11px] font-bold text-slate-950 disabled:cursor-not-allowed disabled:opacity-50"
                       >
-                        {working === "computer-digital" ? "Please wait…" : COMPUTER_DIGITAL_PROGRAMME.checkoutEnabled ? "Enrol · KSh 1,500" : "Enrolment pending review"}
+                        {working === "computer-digital" ? "Please wait…" : COMPUTER_DIGITAL_PROGRAMME.checkoutEnabled ? "Certificate stage · KSh 1,500" : "Stage enrolment pending review"}
                       </button>
                     </div>
                   )}
