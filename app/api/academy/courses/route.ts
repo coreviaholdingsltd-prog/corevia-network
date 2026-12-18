@@ -4,7 +4,7 @@ import { getAcademyUser } from "@/lib/academy-auth";
 import { ACADEMY_COURSES } from "@/lib/academy-catalog";
 import { buildAcademyPathwayCourses } from "@/lib/academy-pathways";
 import { getAcademyCourseForLearning, isAcademyCurriculumBackedCourse, isAcademyPilotCourse, isRetiredDuplicateAcademyCourse } from "@/lib/academy-catalog-policy";
-import { COMPUTER_DIGITAL_PROGRAMME, isComputerDigitalProgrammeCourse } from "@/lib/academy-programme-catalog";
+import { COMPUTER_DIGITAL_PROGRAMME } from "@/lib/academy-programme-catalog";
 
 export async function GET() {
   try {
@@ -23,16 +23,8 @@ export async function GET() {
       },
     });
 
-    const activeComputerDigitalProgramme = await prisma.academyProgrammeEnrollment.findFirst({
-      where: { userId: user.id, programmeId: "computer-digital", status: "ACTIVE" },
-      select: { id: true, mappingVersion: true },
-    }).catch((error: unknown) => {
-      // During staged deployment, an unapplied additive migration never
-      // grants access and must not take down the existing learner catalogue.
-      if (error && typeof error === "object" && "code" in error && error.code === "P2021") return null;
-      throw error;
-    });
-
+    // Legacy parent-package records are not stage-specific payment proof.
+    // Preserve existing child enrolments, but do not use a parent payment to unlock every stage.
     const baseCourses = ACADEMY_COURSES
       .filter((course) => course.published && !course.isProgrammeStage && !isRetiredDuplicateAcademyCourse(course.id))
       .map((course) => getAcademyCourseForLearning(course.id) ?? course);
@@ -89,12 +81,6 @@ export async function GET() {
         (academicApproved || pilotEnrollmentOpen) &&
         (!paidShortCourse || pilotEnrollmentOpen) &&
         curriculumBacked;
-      const parentPackageAccess = !!activeComputerDigitalProgramme
-        && activeComputerDigitalProgramme.mappingVersion === COMPUTER_DIGITAL_PROGRAMME.mappingVersion
-        && isComputerDigitalProgrammeCourse(course.id, course.pathwayId)
-        && (!course.prerequisiteCourseId || enrollments.some((item) =>
-          item.courseId === course.prerequisiteCourseId && item.status === "COMPLETED"
-        ));
       const validExistingAccess = !!enrollment && (
         enrollment.status === "COMPLETED" ||
         (enrollment.status === "ACTIVE" && (
@@ -103,7 +89,7 @@ export async function GET() {
             enrollment.programmeAccessGrant.programmeEnrollment.mappingVersion === COMPUTER_DIGITAL_PROGRAMME.mappingVersion)
         ))
       );
-      const unlocked = validExistingAccess || parentPackageAccess;
+      const unlocked = validExistingAccess;
       const completedIds = new Set(enrollment?.lessonProgress.map((item) => item.lessonId) ?? []);
       const completedLessons = course.lessons.filter((lesson) => completedIds.has(lesson.id)).length;
       const latest = enrollment?.attempts[0];
@@ -122,7 +108,7 @@ export async function GET() {
         verifiedReferencesCount: verifiedReferenceCount,
         requiredVerifiedReferences: 3,
         enrolled: unlocked,
-        enrollmentStatus: validExistingAccess ? enrollment?.status ?? null : (parentPackageAccess ? "ACTIVE" : null),
+        enrollmentStatus: validExistingAccess ? enrollment?.status ?? null : null,
         isProgrammeStage: course.isProgrammeStage ?? false,
         pathwayId: course.pathwayId ?? null,
         programmeLevel: course.programmeLevel ?? null,
