@@ -4,7 +4,6 @@ import { getAcademyUser } from "@/lib/academy-auth";
 import { ACADEMY_COURSES } from "@/lib/academy-catalog";
 import { buildAcademyPathwayCourses } from "@/lib/academy-pathways";
 import { getAcademyCourseForLearning, isAcademyCurriculumBackedCourse, isAcademyPilotCourse, isRetiredDuplicateAcademyCourse } from "@/lib/academy-catalog-policy";
-import { COMPUTER_DIGITAL_PROGRAMME } from "@/lib/academy-programme-catalog";
 
 export async function GET() {
   try {
