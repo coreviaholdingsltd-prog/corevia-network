@@ -34,6 +34,7 @@ const stored = {
   stageEnrollmentId: "stage-enrol-1",
   amount: 3500,
   stageEnrollment: {
+    userId: "member-1",
     programmeId: "computer-digital",
     stage: "Diploma",
     mappingVersion: 2,
@@ -66,5 +67,6 @@ test("rejects wrong amount, stage, purpose, member, reference, currency or provi
   assert.throws(() => validateAcademyProgrammeStagePayment({ ...payment, reference: "wrong" }, stored), /reference/);
   assert.throws(() => validateAcademyProgrammeStagePayment({ ...payment, currency: "USD" }, stored), /KES/);
   assert.throws(() => validateAcademyProgrammeStagePayment(payment, { ...stored, provider: "OTHER" }), /provider/);
+  assert.throws(() => validateAcademyProgrammeStagePayment(payment, { ...stored, stageEnrollment: { ...stored.stageEnrollment, userId: "member-2" } }), /owner/);
   assert.throws(() => validateAcademyProgrammeStagePayment(payment, { ...stored, amount: 1500 }), /Saved programme stage fee/);
 });
