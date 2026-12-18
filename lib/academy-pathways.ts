@@ -129,34 +129,46 @@ function buildLessons(subject: AcademyCourse, stage: ProgrammeStage, stageIndex:
       "Prepare a research portfolio containing a gap statement, critical literature synthesis, methodology, analysis plan, ethics considerations and defensible original contribution.",
     ][stageIndex];
 
-    const content = [
-      "LEARNING OUTCOME — At " + stage.learnerLabel + " level, " + stage.verb + " " + topic + " in " + subject.title + ". You must demonstrate " + stage.depth + ".",
-      ...(subject.id === "business-essentials" ? [] : ["SUBJECT FOUNDATION — " + subject.description + " This unit builds directly on the subject's existing lesson material: " + relatedSource]),
-      ...(getSubjectStageExtension(subject.id, index, stageIndex) ? ["STAGE-SPECIFIC SUBJECT APPLICATION — " + getSubjectStageExtension(subject.id, index, stageIndex)] : []),
-      ...(tailoredUnit ? [
-        "DETAILED SUBJECT STUDY — " + tailoredUnit.study,
-        "SUBJECT WORKED EXAMPLE — " + tailoredUnit.workedExample,
-        "SUBJECT PRACTICAL TASK — " + tailoredUnit.practical,
-        "SUBJECT EVIDENCE STANDARD — " + tailoredUnit.evidence,
-        "MEASURABLE SUBJECT OUTCOME — " + tailoredUnit.outcome,
-      ] : []),
-      "CORE STUDY MATERIAL — Revisit and master this course topic: " + topic + ". Explain its central terms, principles, assumptions and relationship to the wider discipline. Use the original course material as the starting point, then extend it with authoritative books, standards, peer-reviewed research or professional guidance appropriate to this level.",
-      ...(subject.id === "business-essentials" ? [] : ["CONCEPTUAL DEVELOPMENT — Connect the topic to this related course material: " + supportingSource + ". Identify where the ideas reinforce one another, where they differ and what conditions affect their application. Do not treat a definition as sufficient evidence of understanding."]),
-      ...(subject.id === "business-essentials" ? [] : ["SUBJECT KNOWLEDGE READING — Study these additional items from the original " + subject.title + " course: " + additionalSource.join(" | ") + ". For each item, write a clear explanation in your own words, define unfamiliar terms, give a relevant example and explain how it connects to this unit. If an item is unfamiliar, pause and research it before moving on."]),
-      "FOUNDATION CHECK — Before attempting advanced work, explain the key terms in this unit without copying the notes. Identify what prior knowledge the task assumes. If you cannot explain the basics, revisit the relevant earlier lesson and complete a short practice example first.",
-      "METHOD AND REASONING — " + task + " State the problem or research question, define scope and constraints, select a justified approach, preserve working evidence and explain why the method is suitable.",
-      "WORKED SUBJECT APPLICATION — Construct a realistic " + subject.title + " case involving " + topic + ". Identify the relevant facts, distinguish facts from assumptions, explain the governing principles, compare possible responses and state what evidence would confirm whether the chosen response worked.",
-      "MODEL RESPONSE AND SELF-CHECK — Write a complete response to the worked case: (1) define the problem, (2) explain the relevant subject concepts, (3) show each reasoning or practical step, (4) justify the decision with evidence, and (5) evaluate the result and its limitations. Compare your response with the unit outcome and revise any unsupported or unclear reasoning.",
-      "PRACTICAL ASSIGNMENT — " + practical + " Your submission must include the objective, process, output, supporting evidence, quality checks and a reflection on what should be improved.",
-      "ACADEMIC AND PROFESSIONAL STANDARDS — Apply relevant disciplinary standards, ethical duties, safety requirements, privacy protections and intellectual-property rules. Cite sources consistently. Never invent data, references, experiments or claims of originality.",
-      "EVIDENCE AND READING — Start with the original lesson material, then consult current authoritative sources appropriate to the subject and level. At Certificate level, prioritise reliable introductory texts and official guidance; at Diploma and Degree levels, add technical manuals, scholarly texts and research; at Masters and doctoral research-preparation levels, critically engage with specialist peer-reviewed literature and primary sources. Record author, title, publication date and the exact claim supported.",
-      "QUALITY REVIEW — Check accuracy, completeness, internal consistency, relevance, reproducibility and alignment with the stated learning outcome. Identify uncertainty, limitations and possible sources of bias. Explain what additional evidence would change your conclusion.",
-      "REFLECTION AND TRANSFER — Summarise the principle learned, justify one important decision, identify a plausible failure mode and explain how the knowledge transfers to a new " + subject.title + " situation.",
-      "PROJECT EXPECTATION — " + stage.project + " Submit your objective, methodology, completed work, findings, reflection and supporting evidence through the Corevia Academy practical assessment workspace. An authorised reviewer records a rubric score and written decision. Clearly label any simulated data and never present it as real-world observation.",
-      "PRACTICAL ASSESSMENT RUBRIC — Your submitted project is reviewed by an authorised academic reviewer against five equally weighted dimensions: subject knowledge and accuracy (20); application and method (20); evidence and source quality (20); ethics and safety (20); communication and reflection (20). The pass threshold is 75/100. Reviewer feedback may require revision. A knowledge-test pass alone does not complete the course.",
-      "ACADEMIC INTEGRITY — Submit original work, cite every borrowed idea or source, disclose permitted assistance and retain notes or working files that demonstrate how the work was produced. Fabricated references, copied submissions, invented research data and plagiarism invalidate the affected work."
-    ];
-    return {
+    const content = subject.id === "business-essentials" && tailoredUnit
+      ? [
+          "LEARNING OUTCOME — " + stage.verb + " " + tailoredUnit.title + " at " + stage.learnerLabel + " level. " + tailoredUnit.outcome,
+          "SUBJECT STUDY — " + tailoredUnit.study,
+          "BUSINESS CONTEXT — Apply this unit to a real or clearly labelled fictional small business. Identify the customer, the business activity, the records or decisions involved, and the evidence needed before acting.",
+          "SUBJECT WORKED EXAMPLE — " + tailoredUnit.workedExample,
+          "GUIDED PRACTICE — " + tailoredUnit.practical,
+          "EVIDENCE TO SUBMIT — " + tailoredUnit.evidence,
+          "STAGE EXPECTATION — " + stage.focus + ". Expected outcome: " + stage.outcome + ". Research approach: " + stage.research + ".",
+          "PRACTICAL PROJECT — " + stage.project + ". Submit the objective, method, completed work, supporting evidence, limitations and reflection through the Academy assessment workspace. Clearly label simulated information.",
+          "ASSESSMENT STANDARD — The authorised reviewer assesses subject accuracy, application, evidence quality, ethical practice and communication. The pass threshold is 75/100. A knowledge-test pass alone does not complete the course; required academic approval and verified references remain mandatory.",
+          "ACADEMIC INTEGRITY — Submit original work, cite borrowed ideas and sources, disclose permitted assistance, and never invent customer interviews, sales, financial records, references or research findings."
+        ]
+      : [
+          "LEARNING OUTCOME — At " + stage.learnerLabel + " level, " + stage.verb + " " + topic + " in " + subject.title + ". You must demonstrate " + stage.depth + ".",
+          ...(subject.id === "business-essentials" ? [] : ["SUBJECT FOUNDATION — " + subject.description + " This unit builds directly on the subject's existing lesson material: " + relatedSource]),
+          ...(getSubjectStageExtension(subject.id, index, stageIndex) ? ["STAGE-SPECIFIC SUBJECT APPLICATION — " + getSubjectStageExtension(subject.id, index, stageIndex)] : []),
+          ...(tailoredUnit ? [
+            "DETAILED SUBJECT STUDY — " + tailoredUnit.study,
+            "SUBJECT WORKED EXAMPLE — " + tailoredUnit.workedExample,
+            "SUBJECT PRACTICAL TASK — " + tailoredUnit.practical,
+            "SUBJECT EVIDENCE STANDARD — " + tailoredUnit.evidence,
+            "MEASURABLE SUBJECT OUTCOME — " + tailoredUnit.outcome,
+          ] : []),
+          "CORE STUDY MATERIAL — Revisit and master this course topic: " + topic + ". Explain its central terms, principles, assumptions and relationship to the wider discipline. Use the original course material as the starting point, then extend it with authoritative books, standards, peer-reviewed research or professional guidance appropriate to this level.",
+          ...(subject.id === "business-essentials" ? [] : ["CONCEPTUAL DEVELOPMENT — Connect the topic to this related course material: " + supportingSource + ". Identify where the ideas reinforce one another, where they differ and what conditions affect their application. Do not treat a definition as sufficient evidence of understanding."]),
+          ...(subject.id === "business-essentials" ? [] : ["SUBJECT KNOWLEDGE READING — Study these additional items from the original " + subject.title + " course: " + additionalSource.join(" | ") + ". For each item, write a clear explanation in your own words, define unfamiliar terms, give a relevant example and explain how it connects to this unit. If an item is unfamiliar, pause and research it before moving on."]),
+          "FOUNDATION CHECK — Before attempting advanced work, explain the key terms in this unit without copying the notes. Identify what prior knowledge the task assumes. If you cannot explain the basics, revisit the relevant earlier lesson and complete a short practice example first.",
+          "METHOD AND REASONING — " + task + " State the problem or research question, define scope and constraints, select a justified approach, preserve working evidence and explain why the method is suitable.",
+          "WORKED SUBJECT APPLICATION — Construct a realistic " + subject.title + " case involving " + topic + ". Identify the relevant facts, distinguish facts from assumptions, explain the governing principles, compare possible responses and state what evidence would confirm whether the chosen response worked.",
+          "MODEL RESPONSE AND SELF-CHECK — Write a complete response to the worked case: (1) define the problem, (2) explain the relevant subject concepts, (3) show each reasoning or practical step, (4) justify the decision with evidence, and (5) evaluate the result and its limitations. Compare your response with the unit outcome and revise any unsupported or unclear reasoning.",
+          "PRACTICAL ASSIGNMENT — " + practical + " Your submission must include the objective, process, output, supporting evidence, quality checks and a reflection on what should be improved.",
+          "ACADEMIC AND PROFESSIONAL STANDARDS — Apply relevant disciplinary standards, ethical duties, safety requirements, privacy protections and intellectual-property rules. Cite sources consistently. Never invent data, references, experiments or claims of originality.",
+          "EVIDENCE AND READING — Start with the original lesson material, then consult current authoritative sources appropriate to the subject and level. At Certificate level, prioritise reliable introductory texts and official guidance; at Diploma and Degree levels, add technical manuals, scholarly texts and research; at Masters and doctoral research-preparation levels, critically engage with specialist peer-reviewed literature and primary sources. Record author, title, publication date and the exact claim supported.",
+          "QUALITY REVIEW — Check accuracy, completeness, internal consistency, relevance, reproducibility and alignment with the stated learning outcome. Identify uncertainty, limitations and possible sources of bias. Explain what additional evidence would change your conclusion.",
+          "REFLECTION AND TRANSFER — Summarise the principle learned, justify one important decision, identify a plausible failure mode and explain how the knowledge transfers to a new " + subject.title + " situation.",
+          "PROJECT EXPECTATION — " + stage.project + " Submit your objective, methodology, completed work, findings, reflection and supporting evidence through the Corevia Academy practical assessment workspace. An authorised reviewer records a rubric score and written decision. Clearly label any simulated data and never present it as real-world observation.",
+          "PRACTICAL ASSESSMENT RUBRIC — Your submitted project is reviewed by an authorised academic reviewer against five equally weighted dimensions: subject knowledge and accuracy (20); application and method (20); evidence and source quality (20); ethics and safety (20); communication and reflection (20). The pass threshold is 75/100. Reviewer feedback may require revision. A knowledge-test pass alone does not complete the course.",
+          "ACADEMIC INTEGRITY — Submit original work, cite every borrowed idea or source, disclose permitted assistance and retain notes or working files that demonstrate how the work was produced. Fabricated references, copied submissions, invented research data and plagiarism invalidate the affected work."
+        ];    return {
       id: subject.id + "-" + stage.label.toLowerCase() + "-unit-" + (index + 1),
       title: (tailoredUnit?.title || unit + ": " + topic) + " — " + stage.learnerLabel,
       minutes: [30, 45, 60, 75, 90][stageIndex],
