@@ -53,11 +53,11 @@ export async function POST(request: Request) {
       update: {},
     });
 
-    const candidateReference = \`CV-ACADEMY-PROGRAMME-\${Date.now()}-\${crypto.randomBytes(4).toString("hex").toUpperCase()}\`;
+    const candidateReference = `CV-ACADEMY-PROGRAMME-${Date.now()}-${crypto.randomBytes(4).toString("hex").toUpperCase()}`;
     const reservation = await prisma.$transaction(async (tx) => {
-      await tx.$queryRaw<Array<{ id: string }>>\`
-        SELECT "id" FROM "AcademyProgrammeEnrollment" WHERE "id" = \${programmeEnrollment.id} FOR UPDATE
-      \`;
+      await tx.$queryRaw<Array<{ id: string }>>`
+        SELECT "id" FROM "AcademyProgrammeEnrollment" WHERE "id" = ${programmeEnrollment.id} FOR UPDATE
+      `;
       const pending = await tx.academyProgrammePayment.findFirst({
         where: { programmeEnrollmentId: programmeEnrollment.id, provider: "PAYSTACK", status: "PENDING" },
         orderBy: { createdAt: "desc" },
@@ -89,13 +89,13 @@ export async function POST(request: Request) {
     try {
       response = await fetch("https://api.paystack.co/transaction/initialize", {
         method: "POST",
-        headers: { Authorization: \`Bearer \${secretKey}\`, "Content-Type": "application/json" },
+        headers: { Authorization: `Bearer ${secretKey}`, "Content-Type": "application/json" },
         body: JSON.stringify({
           email: user.email,
           amount: Math.round(COMPUTER_DIGITAL_PROGRAMME.entryPriceKsh * 100),
           currency: "KES",
           reference,
-          callback_url: \`\${siteUrl}/academy?programmePayment=\${encodeURIComponent(reference)}\`,
+          callback_url: `${siteUrl}/academy?programmePayment=${encodeURIComponent(reference)}`,
           metadata: {
             purpose: "COREVIA_ACADEMY_PROGRAMME",
             userId: user.id,
