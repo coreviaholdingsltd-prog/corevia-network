@@ -376,6 +376,8 @@ model AcademyEnrollment {
   completion     AcademyCompletion?
   payments       AcademyPayment[]
   projectSubmissions AcademyProjectSubmission[]
+  stageProgrammeEnrollmentId String?
+  stageProgrammeEnrollment AcademyProgrammeStageEnrollment? @relation(fields: [stageProgrammeEnrollmentId], references: [id], onDelete: SetNull)
   programmeAccessGrant  AcademyProgrammeAccessGrant?
 
   @@unique([userId, courseId])
@@ -412,6 +414,7 @@ model AcademyProgrammeStageEnrollment {
   activatedAt    DateTime?
   user           User                             @relation(fields: [userId], references: [id], onDelete: Cascade)
   payments       AcademyProgrammeStagePayment[]
+  childEnrollments AcademyEnrollment[]
 
   @@unique([userId, programmeId, stage])
   @@index([userId, status])
