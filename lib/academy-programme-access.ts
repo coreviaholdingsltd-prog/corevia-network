@@ -2,10 +2,9 @@ import { prisma } from "@/lib/prisma";
 import { ACADEMY_COURSES, findAcademyCourse } from "@/lib/academy-catalog";
 import { buildAcademyPathwayCourses } from "@/lib/academy-pathways";
 import { getAcademyCourseForLearning, isRetiredDuplicateAcademyCourse } from "@/lib/academy-catalog-policy";
-import { COMPUTER_DIGITAL_PROGRAMME, COMPUTER_DIGITAL_TOPIC_IDS, isComputerDigitalProgrammeCourse } from "@/lib/academy-programme-catalog";
+import { COMPUTER_DIGITAL_PROGRAMME } from "@/lib/academy-programme-catalog";
 
-const PROGRAMME_ID = "computer-digital";
-const computerDigitalTopicSet = new Set<string>(COMPUTER_DIGITAL_TOPIC_IDS);
+const computerDigitalTopicSet = new Set<string>([]);
 
 const publishedSubjects = ACADEMY_COURSES
   .filter((course) => course.published && !course.isProgrammeStage && computerDigitalTopicSet.has(course.id) && !isRetiredDuplicateAcademyCourse(course.id))
@@ -61,15 +60,8 @@ export async function getComputerDigitalLearningEnrollment(
     return null;
   }
 
-  const programme = await prisma.academyProgrammeEnrollment.findFirst({
-    where: { userId, programmeId: PROGRAMME_ID, status: "ACTIVE" },
-  }).catch((error: unknown) => {
-    // A not-yet-applied additive migration must fail closed, not interrupt
-    // access for existing individually enrolled learners.
-    if (error && typeof error === "object" && "code" in error && error.code === "P2021") return null;
-    throw error;
-  });
-  if (!programme || programme.mappingVersion !== COMPUTER_DIGITAL_PROGRAMME.mappingVersion) return null;
+  // Stage-scoped entitlement implementation is required before new programme access can be granted.
+  return null;
 
   // Keep the five stages sequential. A parent package does not bypass the
   // subject's prerequisite completion requirements.
