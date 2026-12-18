@@ -18,40 +18,30 @@ jobs:
     timeout-minutes: 15
     environment: production-migrations
     env:
-      # Store this as an environment secret; never use Vercel build-time envs here.
       PRISMA_DATABASE_URL: ${{ secrets.PRISMA_DATABASE_URL }}
     steps:
       - name: Check out main
         uses: actions/checkout@v4
         with:
           ref: main
-
       - name: Set up Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: npm
-
       - name: Validate protected direct Neon connection
         run: |
           node --input-type=module -e '
             const value = process.env.PRISMA_DATABASE_URL;
             if (!value) throw new Error("Configure PRISMA_DATABASE_URL in the protected production-migrations environment.");
             const url = new URL(value);
-            if (url.protocol !== "postgresql:" && url.protocol !== "postgres:") {
-              throw new Error("Production migration URL must use PostgreSQL.");
-            }
-            if (!url.hostname.endsWith(".neon.tech")) {
-              throw new Error("Refusing migration: expected the approved Neon database host.");
-            }
+            if (url.protocol !== "postgresql:" && url.protocol !== "postgres:") throw new Error("Production migration URL must use PostgreSQL.");
+            if (!url.hostname.endsWith(".neon.tech")) throw new Error("Refusing migration: expected the approved Neon database host.");
             console.log("Production database host validated; credentials are not displayed.");
           '
-
       - name: Install locked dependencies
         run: npm ci --no-audit --no-fund
-
       - name: Validate Prisma schema
         run: npx prisma validate
-
       - name: Apply pending Production migrations
         run: npx prisma migrate deploy
