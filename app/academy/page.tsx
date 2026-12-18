@@ -820,7 +820,7 @@ export default function AcademyPage() {
                         <div className="min-w-0 flex-1">
                           <h4 className="line-clamp-1 text-sm font-semibold text-white">{course.title}</h4>
                           <p className="mt-0.5 line-clamp-1 text-[11px] text-slate-400">{course.description}</p>
-                          <p className="mt-1 text-[10px] text-amber-200">{money(course.priceKsh)} <span className="text-slate-500">· {course.lessonsCount} lessons</span></p>
+                          <p className="mt-1 text-[10px] text-amber-200">{isComputerDigitalProgrammeCourse(course.id, course.pathwayId) ? "Included in one KSh 1,500 package" : money(course.priceKsh)} <span className="text-slate-500">· {course.lessonsCount} lessons</span></p>
                         </div>
                         <button type="button" disabled={working === course.id || authRequired} onClick={() => router.push(`/academy/study/${encodeURIComponent(course.id)}`)}
                           className="shrink-0 rounded-lg bg-cyan-300 px-3 py-2 text-[11px] font-bold text-slate-950 hover:bg-cyan-200 disabled:opacity-60">
@@ -948,7 +948,7 @@ export default function AcademyPage() {
                       <li key={number} className={stage?.completion ? "rounded-xl border border-emerald-300/30 bg-emerald-300/10 p-3" : isCurrent ? "rounded-xl border border-cyan-300/40 bg-cyan-300/10 p-3 ring-1 ring-cyan-300/20" : "rounded-xl border border-white/10 bg-slate-900/70 p-3"}>
                         <span className="block text-[10px] font-black tracking-widest text-cyan-300">STAGE {number}</span>
                         <span className="mt-1 block text-xs font-bold text-white">{label}</span>
-                        <span className="mt-1 block text-xs text-slate-400">{money(Number(fee))}</span>
+                        <span className="mt-1 block text-xs text-slate-400">{selectedIsComputerDigital ? "Included in KSh 1,500 package" : money(Number(fee))}</span>
                         <span className="mt-2 block text-[10px] text-slate-400">{stage?.completion ? "Completed" : isCurrent ? (stage?.enrolled ? `${stage.progressPercent}% · Current` : "Next to begin") : stage?.locked ? "Locked" : stage ? "Upcoming" : "Coming soon"}</span>
                       </li>
                     );
