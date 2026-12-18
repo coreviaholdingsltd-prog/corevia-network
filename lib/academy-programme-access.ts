@@ -109,3 +109,55 @@ export async function getComputerDigitalLearningEnrollment(
     },
   });
 }
+
+
+/**
+ * Materialise only child learning records covered by a verified stage
+ * entitlement. Later stages are withheld until each subject's prior stage
+ * has a recorded completion. Existing child IDs and progress are untouched.
+ */
+export async function syncComputerDigitalStageLearningEnrollments(userId: string) {
+  const stageEnrollments = await prisma.academyProgrammeStageEnrollment.findMany({
+    where: {
+      userId,
+      programmeId: COMPUTER_DIGITAL_PROGRAMME.id,
+      status: { in: ["ACTIVE", "COMPLETED"] },
+      mappingVersion: 2,
+    },
+  });
+
+  let createdOrUpdated = 0;
+  for (const stageEnrollment of stageEnrollments) {
+    const stageCourses = [...programmeStageById.values()].filter((course) => {
+      const mapping = resolveComputerDigitalStage(course.id, course.pathwayId);
+      return mapping?.stage === stageEnrollment.stage;
+    });
+
+    for (const course of stageCourses) {
+      if (course.prerequisiteCourseId) {
+        const prerequisite = await prisma.academyEnrollment.findUnique({
+          where: { userId_courseId: { userId, courseId: course.prerequisiteCourseId } },
+          include: { completion: true },
+        });
+        if (prerequisite?.status !== "COMPLETED" || !prerequisite.completion) continue;
+      }
+
+      await prisma.academyEnrollment.upsert({
+        where: { userId_courseId: { userId, courseId: course.id } },
+        create: {
+          userId,
+          courseId: course.id,
+          status: "ACTIVE",
+          amountPaid: 0,
+          stageProgrammeEnrollmentId: stageEnrollment.id,
+        },
+        update: {
+          status: "ACTIVE",
+          stageProgrammeEnrollmentId: stageEnrollment.id,
+        },
+      });
+      createdOrUpdated += 1;
+    }
+  }
+  return { createdOrUpdated };
+}
