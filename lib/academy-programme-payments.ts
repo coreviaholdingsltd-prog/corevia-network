@@ -87,7 +87,7 @@ export async function processAcademyProgrammePayment(
       alreadyProcessed: current.status === "COMPLETED",
       programmeId: current.programmeEnrollment.programmeId,
       programmeEnrollmentId: current.programmeEnrollmentId,
-      status: "ACTIVE" as const,
+      enrollmentStatus: "ACTIVE" as const,
     };
   });
 }
