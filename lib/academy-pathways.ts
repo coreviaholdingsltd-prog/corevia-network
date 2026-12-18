@@ -131,16 +131,11 @@ function buildLessons(subject: AcademyCourse, stage: ProgrammeStage, stageIndex:
 
     const content = subject.id === "business-essentials" && tailoredUnit
       ? [
-          "LEARNING OUTCOME — " + stage.verb + " " + tailoredUnit.title + " at " + stage.learnerLabel + " level. " + tailoredUnit.outcome,
+          "LEARNING OUTCOME — " + stage.verb + " " + tailoredUnit.title + " at " + stage.learnerLabel + " level. " + tailoredUnit.outcome + " Demonstrate the level of independence and reasoning expected at this stage.",
           "SUBJECT STUDY — " + tailoredUnit.study,
-          "BUSINESS CONTEXT — Apply this unit to a real or clearly labelled fictional small business. Identify the customer, the business activity, the records or decisions involved, and the evidence needed before acting.",
-          "SUBJECT WORKED EXAMPLE — " + tailoredUnit.workedExample,
-          "GUIDED PRACTICE — " + tailoredUnit.practical,
-          "EVIDENCE TO SUBMIT — " + tailoredUnit.evidence,
-          "STAGE EXPECTATION — " + stage.focus + ". Expected outcome: " + stage.outcome + ". Research approach: " + stage.research + ".",
-          "PRACTICAL PROJECT — " + stage.project + ". Submit the objective, method, completed work, supporting evidence, limitations and reflection through the Academy assessment workspace. Clearly label simulated information.",
-          "ASSESSMENT STANDARD — The authorised reviewer assesses subject accuracy, application, evidence quality, ethical practice and communication. The pass threshold is 75/100. A knowledge-test pass alone does not complete the course; required academic approval and verified references remain mandatory.",
-          "ACADEMIC INTEGRITY — Submit original work, cite borrowed ideas and sources, disclose permitted assistance, and never invent customer interviews, sales, financial records, references or research findings."
+          "WORKED BUSINESS EXAMPLE — " + tailoredUnit.workedExample,
+          "PRACTICAL TASK — " + tailoredUnit.practical + " Apply the method to a real or clearly labelled fictional business, and distinguish observed facts from assumptions.",
+          "EVIDENCE TO SUBMIT — " + tailoredUnit.evidence + " Record your method, sources, limitations and decision so another person can understand and review your work."
         ]
       : [
           "LEARNING OUTCOME — At " + stage.learnerLabel + " level, " + stage.verb + " " + topic + " in " + subject.title + ". You must demonstrate " + stage.depth + ".",
