@@ -10,7 +10,7 @@ const stored = {
   amount: 1500,
   programmeEnrollment: {
     programmeId: "computer-digital",
-    mappingVersion: 1,
+    mappingVersion: 3,
   },
 };
 const payment = {
@@ -23,11 +23,11 @@ const payment = {
     userId: stored.userId,
     programmeId: stored.programmeEnrollment.programmeId,
     programmeEnrollmentId: stored.programmeEnrollmentId,
-    mappingVersion: 1,
+    mappingVersion: 3,
   },
 };
 
-test("accepts a matching successful KES Computer & Digital package payment", () => {
+test("accepts the single KSh 1,500 all-stage package payment", () => {
   assert.equal(validateAcademyProgrammePayment(payment, stored, stored.userId), true);
 });
 
