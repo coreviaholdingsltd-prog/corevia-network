@@ -1550,7 +1550,7 @@ const assessmentQuestions = subject.id === "computer-engineering-design-testing"
 }
 
 export function buildAcademyPathwayCourses(subjects: AcademyCourse[]): AcademyCourse[] {
-  return subjects.filter((subject) => subject.published).flatMap((subject) =>
+  return subjects.filter((subject) => subject.published && subject.id !== "corevia-common-foundations").flatMap((subject) =>
     STAGES.map((stage, stageIndex) => {
       const id = subject.id + "-" + stage.label.toLowerCase();
       const prerequisiteCourseId = stageIndex === 0
