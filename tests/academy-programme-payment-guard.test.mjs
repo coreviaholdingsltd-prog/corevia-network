@@ -9,7 +9,7 @@ const stored = {
   programmeEnrollmentId: "programme-enrol-1",
   amount: 1500,
   programmeEnrollment: {
-    programmeId: "computer-digital",
+    programmeId: "computer-digital-five-stage-v3",
     mappingVersion: 3,
   },
 };
@@ -43,6 +43,10 @@ test("rejects another member, wrong purpose, programme or parent enrolment", () 
   assert.throws(() => validateAcademyProgrammePayment({ ...payment, metadata: { ...payment.metadata, programmeId: "other" } }, stored), /metadata/);
   assert.throws(() => validateAcademyProgrammePayment({ ...payment, metadata: { ...payment.metadata, programmeEnrollmentId: "other" } }, stored), /metadata/);
   assert.throws(() => validateAcademyProgrammePayment({ ...payment, metadata: { ...payment.metadata, mappingVersion: 2 } }, stored), /metadata/);
+});
+
+test("rejects any saved amount other than the single KSh 1,500 package", () => {
+  assert.throws(() => validateAcademyProgrammePayment(payment, { ...stored, amount: 3500 }), /KSh 1,500/);
 });
 
 test("rejects mismatched references and providers", () => {
