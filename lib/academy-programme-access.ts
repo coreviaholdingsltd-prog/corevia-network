@@ -75,7 +75,7 @@ export async function getComputerDigitalLearningEnrollment(
       userId_programmeId_stage: {
         userId,
         programmeId: COMPUTER_DIGITAL_PROGRAMME.id,
-        stage: stageMapping.stage,
+        stage: stageMapping.stage as "Certificate" | "Diploma" | "Degree" | "Masters" | "PhD",
       },
     },
   });
