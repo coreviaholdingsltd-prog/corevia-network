@@ -84,6 +84,8 @@ model User {
   academyPayments         AcademyPayment[]
   academyProgrammeEnrollments AcademyProgrammeEnrollment[]
   academyProgrammePayments AcademyProgrammePayment[]
+  academyProgrammeStageEnrollments AcademyProgrammeStageEnrollment[]
+  academyProgrammeStagePayments AcademyProgrammeStagePayment[]
   postedGigs              Gig[]
   gigApplications         GigApplication[]
   memberProfile           MemberProfile?
@@ -352,6 +354,14 @@ enum AcademyProgrammeEnrollmentStatus {
   CANCELLED
 }
 
+enum AcademyProgrammeStage {
+  Certificate
+  Diploma
+  Degree
+  Masters
+  PhD
+}
+
 model AcademyEnrollment {
   id             String                    @id @default(cuid())
   userId         String
@@ -366,6 +376,8 @@ model AcademyEnrollment {
   completion     AcademyCompletion?
   payments       AcademyPayment[]
   projectSubmissions AcademyProjectSubmission[]
+  stageProgrammeEnrollmentId String?
+  stageProgrammeEnrollment AcademyProgrammeStageEnrollment? @relation(fields: [stageProgrammeEnrollmentId], references: [id], onDelete: SetNull)
   programmeAccessGrant  AcademyProgrammeAccessGrant?
 
   @@unique([userId, courseId])
@@ -388,6 +400,42 @@ model AcademyProgrammeEnrollment {
 
   @@unique([userId, programmeId])
   @@index([userId, status])
+}
+
+model AcademyProgrammeStageEnrollment {
+  id             String                           @id @default(cuid())
+  userId         String
+  programmeId    String
+  stage          AcademyProgrammeStage
+  mappingVersion Int                              @default(1)
+  status         AcademyProgrammeEnrollmentStatus @default(PENDING_PAYMENT)
+  amountPaid     Decimal                          @default(0) @db.Decimal(14, 2)
+  enrolledAt     DateTime                         @default(now())
+  activatedAt    DateTime?
+  user           User                             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  payments       AcademyProgrammeStagePayment[]
+  childEnrollments AcademyEnrollment[]
+
+  @@unique([userId, programmeId, stage])
+  @@index([userId, status])
+  @@index([programmeId, stage, status])
+}
+
+model AcademyProgrammeStagePayment {
+  id              String            @id @default(cuid())
+  userId          String
+  stageEnrollmentId String
+  amount          Decimal           @db.Decimal(14, 2)
+  provider        String
+  providerReference String          @unique
+  status          TransactionStatus @default(PENDING)
+  verifiedAt      DateTime?
+  createdAt       DateTime          @default(now())
+  user            User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  stageEnrollment AcademyProgrammeStageEnrollment @relation(fields: [stageEnrollmentId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([stageEnrollmentId, status])
 }
 
 model AcademyProgrammeAccessGrant {

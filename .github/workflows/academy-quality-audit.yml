@@ -56,6 +56,8 @@ jobs:
         run: npx prisma migrate deploy
       - name: Lint Academy implementation
         run: npm run lint:academy
+      - name: Run payment and Academy stage regression tests
+        run: npm run test:payments
       - name: Run source-structure audit
         run: npm run academy:audit
       - name: Build application
