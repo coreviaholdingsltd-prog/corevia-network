@@ -41,14 +41,16 @@ export async function POST(request: Request) {
     if (!secretKey) return NextResponse.json({ error: "Academy package payments are not configured." }, { status: 503 });
 
     const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || new URL(request.url).origin).replace(/\/$/, "");
-    const programmeEnrollment = existing ?? await prisma.academyProgrammeEnrollment.create({
-      data: {
+    const programmeEnrollment = existing ?? await prisma.academyProgrammeEnrollment.upsert({
+      where: { userId_programmeId: { userId: user.id, programmeId: COMPUTER_DIGITAL_PROGRAMME.id } },
+      create: {
         userId: user.id,
         programmeId: COMPUTER_DIGITAL_PROGRAMME.id,
         mappingVersion: COMPUTER_DIGITAL_PROGRAMME.mappingVersion,
         status: "PENDING_PAYMENT",
         amountPaid: 0,
       },
+      update: {},
     });
 
     const candidateReference = \`CV-ACADEMY-PROGRAMME-\${Date.now()}-\${crypto.randomBytes(4).toString("hex").toUpperCase()}\`;
