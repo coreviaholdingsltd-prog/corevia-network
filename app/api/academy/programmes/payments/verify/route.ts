@@ -40,6 +40,24 @@ export async function POST(request: Request) {
     }
     if (data.data.reference !== reference) return NextResponse.json({ error: "Paystack reference did not match." }, { status: 400 });
 
+    const providerStatus = String(data.data.status ?? "").toLowerCase();
+    if (providerStatus === "failed" || providerStatus === "abandoned") {
+      await prisma.academyProgrammePayment.updateMany({
+        where: { id: saved.id, status: "PENDING" },
+        data: { status: "FAILED" },
+      });
+      return NextResponse.json({
+        error: "This package payment was not completed. You may start a fresh attempt; no package access was activated.",
+        paymentStatus: "FAILED",
+      }, { status: 409 });
+    }
+    if (providerStatus !== "success") {
+      return NextResponse.json({
+        error: "The package payment is still processing. Do not pay again; retry verification shortly.",
+        paymentStatus: "PENDING",
+      }, { status: 409 });
+    }
+
     const result = await processAcademyProgrammePayment({
       reference: String(data.data.reference),
       amount: Number(data.data.amount),
