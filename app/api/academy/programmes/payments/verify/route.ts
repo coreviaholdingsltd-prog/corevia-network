@@ -72,7 +72,7 @@ export async function POST(request: Request) {
       alreadyProcessed: result.alreadyProcessed,
       programmeId: result.programmeId,
       programmeEnrollmentId: result.programmeEnrollmentId,
-      enrolmentStatus: result.status,
+      enrolmentStatus: result.enrollmentStatus,
       message: "Computer & Digital Skills package payment confirmed.",
     });
   } catch (error) {
