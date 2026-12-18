@@ -6,6 +6,7 @@ import { buildAcademyPathwayCourses } from "@/lib/academy-pathways";
 import { getAcademyCourseForLearning, isAcademyCurriculumBackedCourse, isAcademyPilotCourse, isRetiredDuplicateAcademyCourse } from "@/lib/academy-catalog-policy";
 import { syncComputerDigitalStageLearningEnrollments } from "@/lib/academy-programme-access";
 import { COMPUTER_DIGITAL_PROGRAMME } from "@/lib/academy-programme-catalog";
+import { getSubjectCurriculum } from "@/lib/academy-subject-content";
 
 export async function GET() {
   try {
@@ -129,7 +130,24 @@ export async function GET() {
         questionsCount: course.questions.length,
         completedLessons,
         progressPercent: enrollment?.completion ? 100 : Math.round((completedLessons / course.lessons.length) * 100),
-        lessons: (unlocked || curriculumBacked) ? course.lessons.map((lesson) => ({ ...lesson, completed: unlocked && completedIds.has(lesson.id) })) : [],
+        lessons: (unlocked || curriculumBacked) ? course.lessons.map((lesson, lessonIndex) => {
+          const businessUnit = course.id === "business-essentials" && !course.isProgrammeStage
+            ? getSubjectCurriculum("business-essentials")?.[lessonIndex]
+            : undefined;
+          return {
+            ...lesson,
+            ...(businessUnit ? {
+              content: [
+                "LEARNING OUTCOME — " + businessUnit.outcome,
+                "SUBJECT STUDY — " + businessUnit.study,
+                "WORKED EXAMPLE — " + businessUnit.workedExample,
+                "PRACTICAL TASK — " + businessUnit.practical,
+                "EVIDENCE TO SUBMIT — " + businessUnit.evidence,
+              ],
+            } : {}),
+            completed: unlocked && completedIds.has(lesson.id),
+          };
+        }) : [],
         questions: unlocked ? course.questions.map(({ id, prompt, options }) => ({ id, prompt, options })) : [],
         latestAttempt: latest ? { score: latest.score, totalQuestions: latest.totalQuestions, passed: latest.passed, createdAt: latest.createdAt } : null,
         completion: enrollment?.completion ? { certificateCode: enrollment.completion.certificateCode, issuedAt: enrollment.completion.issuedAt } : null,
