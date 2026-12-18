@@ -7,9 +7,16 @@
 export const COMPUTER_DIGITAL_PROGRAMME = {
   id: "computer-digital",
   title: "Computer & Digital Skills",
-  entryPriceKsh: 1500,
-  mappingVersion: 1,
-  checkoutEnabled: false, // Keep paid enrolment closed until qualified academic approval.
+  entryPriceKsh: 1500, // Certificate-stage entry fee only; not an all-stage package price.
+  mappingVersion: 2,
+  checkoutEnabled: false, // Keep paid enrolment closed pending academic approval and end-to-end tests.
+  stageFeesKsh: {
+    Certificate: 1500,
+    Diploma: 3500,
+    Degree: 7500,
+    Masters: 12500,
+    PhD: 20000,
+  },
   stages: [
     "Certificate",
     "Diploma",
