@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { isComputerDigitalProgrammeCourse } from "@/lib/academy-programme-catalog";
+import { COMPUTER_DIGITAL_PROGRAMME, isComputerDigitalProgrammeCourse } from "@/lib/academy-programme-catalog";
 
 type Lesson = {
   id: string;
@@ -127,6 +127,7 @@ export default function AcademyPage() {
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [pendingPaymentReference, setPendingPaymentReference] = useState("");
+  const [pendingProgrammePaymentReference, setPendingProgrammePaymentReference] = useState("");
   const [verifyingPayment, setVerifyingPayment] = useState(false);
   const [working, setWorking] = useState("");
   const [expandedCourse, setExpandedCourse] = useState(routeCourseId);
@@ -227,17 +228,81 @@ export default function AcademyPage() {
     }
   }, [loadCourses]);
 
+  const verifyAcademyProgrammePayment = useCallback(async (reference: string) => {
+    setPendingProgrammePaymentReference(reference);
+    setVerifyingPayment(true);
+    setNotice("Confirming your Computer & Digital Skills package payment...");
+    setError("");
+    try {
+      const response = await fetch("/api/academy/programmes/payments/verify", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ reference }),
+        cache: "no-store",
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Package payment verification failed.");
+      setNotice(result.message || "Package payment confirmed. Your programme access is ready.");
+      setError("");
+      setPendingProgrammePaymentReference("");
+      window.history.replaceState({}, "", "/academy");
+      await loadCourses();
+    } catch (issue) {
+      setError(issue instanceof Error
+        ? `${issue.message} Keep this reference and retry verification. Do not pay again until its status is confirmed.`
+        : "Unable to confirm package payment. Retry verification before paying again.");
+      setNotice("");
+      setPendingProgrammePaymentReference(reference);
+    } finally {
+      setVerifyingPayment(false);
+    }
+  }, [loadCourses]);
+
   useEffect(() => {
-    const reference = new URLSearchParams(window.location.search).get("payment");
+    const params = new URLSearchParams(window.location.search);
+    const programmeReference = params.get("programmePayment");
+    const courseReference = params.get("payment");
     const task = window.setTimeout(() => {
-      if (reference) {
-        void verifyAcademyPayment(reference);
+      if (programmeReference) {
+        void verifyAcademyProgrammePayment(programmeReference);
+      } else if (courseReference) {
+        void verifyAcademyPayment(courseReference);
       } else {
         void loadCourses();
       }
     }, 0);
     return () => window.clearTimeout(task);
-  }, [loadCourses, verifyAcademyPayment]);
+  }, [loadCourses, verifyAcademyPayment, verifyAcademyProgrammePayment]);
+
+  async function enrollComputerDigitalPackage() {
+    setWorking("computer-digital");
+    setError("");
+    setNotice("");
+    try {
+      const response = await fetch("/api/academy/programmes/enroll", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ programmeId: COMPUTER_DIGITAL_PROGRAMME.id }),
+      });
+      const result = await response.json();
+      if (!response.ok) {
+        if (typeof result.reference === "string" && result.reference.trim()) {
+          setPendingProgrammePaymentReference(result.reference);
+        }
+        throw new Error(result.error || "Package enrolment is not available.");
+      }
+      if (result.authorizationUrl) {
+        window.location.assign(result.authorizationUrl);
+        return;
+      }
+      setNotice(result.message || "Computer & Digital Skills package enrolment is active.");
+      await loadCourses();
+    } catch (issue) {
+      setError(issue instanceof Error ? issue.message : "Unable to start package enrolment.");
+    } finally {
+      setWorking("");
+    }
+  }
 
   async function enroll(course: Course) {
     setWorking(course.id);
@@ -578,6 +643,16 @@ export default function AcademyPage() {
           </div>
         )}
 
+        {pendingProgrammePaymentReference && (
+          <div className="mb-5 rounded-xl border border-amber-300/30 bg-amber-300/10 p-4">
+            <p className="text-amber-100">Package payment reference: <span className="font-mono">{pendingProgrammePaymentReference}</span></p>
+            <button type="button" onClick={() => void verifyAcademyProgrammePayment(pendingProgrammePaymentReference)} disabled={verifyingPayment}
+              className="mt-3 rounded-lg bg-amber-200 px-4 py-2 font-bold text-slate-950 disabled:opacity-60">
+              {verifyingPayment ? "Checking payment…" : "Retry package payment verification"}
+            </button>
+          </div>
+        )}
+
         {pendingPaymentReference && (
           <div className="mb-5 rounded-xl border border-amber-300/30 bg-amber-300/10 p-4">
             <p className="text-amber-100">
@@ -661,6 +736,22 @@ export default function AcademyPage() {
                     </div>
                     <span className="shrink-0 rounded-full bg-cyan-300/10 px-3 py-1 text-[10px] font-semibold text-cyan-200">{shelf.id === "computer-digital" ? "31 topic areas" : `${shelf.courses.length} topics`}</span>
                   </div>
+                  {shelf.id === "computer-digital" && (
+                    <div className="mb-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-cyan-300/20 bg-cyan-300/5 p-3">
+                      <div>
+                        <p className="text-xs font-bold text-cyan-100">One package · KSh 1,500</p>
+                        <p className="mt-1 text-[10px] text-slate-400">Single parent enrolment covers all 31 topic areas and five progressive stages.</p>
+                      </div>
+                      <button
+                        type="button"
+                        disabled={!COMPUTER_DIGITAL_PROGRAMME.checkoutEnabled || working === "computer-digital" || authRequired}
+                        onClick={() => void enrollComputerDigitalPackage()}
+                        className="rounded-lg bg-cyan-300 px-3 py-2 text-[11px] font-bold text-slate-950 disabled:cursor-not-allowed disabled:opacity-50"
+                      >
+                        {working === "computer-digital" ? "Please wait…" : COMPUTER_DIGITAL_PROGRAMME.checkoutEnabled ? "Enrol · KSh 1,500" : "Enrolment pending review"}
+                      </button>
+                    </div>
+                  )}
                   <div className="divide-y divide-white/10">
                     {shelf.courses.map(({ topic, stages }) => {
                       const activeStage = stages.find((stage) => !stage.completion) ?? stages[stages.length - 1];
