@@ -4,11 +4,16 @@ import { getAcademyUser } from "@/lib/academy-auth";
 import { ACADEMY_COURSES } from "@/lib/academy-catalog";
 import { buildAcademyPathwayCourses } from "@/lib/academy-pathways";
 import { getAcademyCourseForLearning, isAcademyCurriculumBackedCourse, isAcademyPilotCourse, isRetiredDuplicateAcademyCourse } from "@/lib/academy-catalog-policy";
+import { syncComputerDigitalStageLearningEnrollments } from "@/lib/academy-programme-access";
+import { COMPUTER_DIGITAL_PROGRAMME } from "@/lib/academy-programme-catalog";
+import { getSubjectCurriculum } from "@/lib/academy-subject-content";
 
 export async function GET() {
   try {
     const user = await getAcademyUser();
     if (!user) return NextResponse.json({ error: "Please sign in to access Corevia Academy." }, { status: 401 });
+
+    await syncComputerDigitalStageLearningEnrollments(user.id);
 
     const enrollments = await prisma.academyEnrollment.findMany({
       where: { userId: user.id },
@@ -16,9 +21,15 @@ export async function GET() {
         lessonProgress: true,
         attempts: { orderBy: { createdAt: "desc" }, take: 1 },
         completion: true,
+        programmeAccessGrant: {
+          include: { programmeEnrollment: { select: { status: true, mappingVersion: true } } },
+        },
+        stageProgrammeEnrollment: { select: { status: true, mappingVersion: true } },
       },
     });
 
+    // Legacy parent-package records are not stage-specific payment proof.
+    // Preserve existing child enrolments, but do not use a parent payment to unlock every stage.
     const baseCourses = ACADEMY_COURSES
       .filter((course) => course.published && !course.isProgrammeStage && !isRetiredDuplicateAcademyCourse(course.id))
       .map((course) => getAcademyCourseForLearning(course.id) ?? course);
@@ -75,7 +86,18 @@ export async function GET() {
         (academicApproved || pilotEnrollmentOpen) &&
         (!paidShortCourse || pilotEnrollmentOpen) &&
         curriculumBacked;
-      const unlocked = !!enrollment && (enrollment.status === "ACTIVE" || enrollment.status === "COMPLETED");
+      const validExistingAccess = !!enrollment && (
+        enrollment.status === "COMPLETED" ||
+        (enrollment.status === "ACTIVE" && (
+          (enrollment.stageProgrammeEnrollment
+            ? ["ACTIVE", "COMPLETED"].includes(enrollment.stageProgrammeEnrollment.status) &&
+              enrollment.stageProgrammeEnrollment.mappingVersion === 2
+            : !enrollment.programmeAccessGrant ||
+              (enrollment.programmeAccessGrant.programmeEnrollment.status === "ACTIVE" &&
+                enrollment.programmeAccessGrant.programmeEnrollment.mappingVersion === COMPUTER_DIGITAL_PROGRAMME.mappingVersion))
+        ))
+      );
+      const unlocked = validExistingAccess;
       const completedIds = new Set(enrollment?.lessonProgress.map((item) => item.lessonId) ?? []);
       const completedLessons = course.lessons.filter((lesson) => completedIds.has(lesson.id)).length;
       const latest = enrollment?.attempts[0];
@@ -94,7 +116,7 @@ export async function GET() {
         verifiedReferencesCount: verifiedReferenceCount,
         requiredVerifiedReferences: 3,
         enrolled: unlocked,
-        enrollmentStatus: enrollment?.status ?? null,
+        enrollmentStatus: validExistingAccess ? enrollment?.status ?? null : null,
         isProgrammeStage: course.isProgrammeStage ?? false,
         pathwayId: course.pathwayId ?? null,
         programmeLevel: course.programmeLevel ?? null,
@@ -108,7 +130,24 @@ export async function GET() {
         questionsCount: course.questions.length,
         completedLessons,
         progressPercent: enrollment?.completion ? 100 : Math.round((completedLessons / course.lessons.length) * 100),
-        lessons: unlocked ? course.lessons.map((lesson) => ({ ...lesson, completed: completedIds.has(lesson.id) })) : [],
+        lessons: (unlocked || curriculumBacked) ? course.lessons.map((lesson, lessonIndex) => {
+          const businessUnit = course.id === "business-essentials" && !course.isProgrammeStage
+            ? getSubjectCurriculum("business-essentials")?.[lessonIndex]
+            : undefined;
+          return {
+            ...lesson,
+            ...(businessUnit ? {
+              content: [
+                "LEARNING OUTCOME — " + businessUnit.outcome,
+                "SUBJECT STUDY — " + businessUnit.study,
+                "WORKED EXAMPLE — " + businessUnit.workedExample,
+                "PRACTICAL TASK — " + businessUnit.practical,
+                "EVIDENCE TO SUBMIT — " + businessUnit.evidence,
+              ],
+            } : {}),
+            completed: unlocked && completedIds.has(lesson.id),
+          };
+        }) : [],
         questions: unlocked ? course.questions.map(({ id, prompt, options }) => ({ id, prompt, options })) : [],
         latestAttempt: latest ? { score: latest.score, totalQuestions: latest.totalQuestions, passed: latest.passed, createdAt: latest.createdAt } : null,
         completion: enrollment?.completion ? { certificateCode: enrollment.completion.certificateCode, issuedAt: enrollment.completion.issuedAt } : null,

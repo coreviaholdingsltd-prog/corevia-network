@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - "lib/academy-*.ts"
+      - "lib/academy-*.mjs"
+      - "tests/academy-*.mjs"
       - "app/academy/**"
       - "app/api/academy/**"
       - "prisma/**"
@@ -15,6 +17,7 @@ on:
       - main
       - "feat/academy-*"
       - "audit/academy-*"
+      - "academy/computer-digital-stage-curriculum-20261216"
 
 permissions:
   contents: read
@@ -56,6 +59,8 @@ jobs:
         run: npx prisma migrate deploy
       - name: Lint Academy implementation
         run: npm run lint:academy
+      - name: Run payment and Academy stage regression tests
+        run: npm run test:payments
       - name: Run source-structure audit
         run: npm run academy:audit
       - name: Build application

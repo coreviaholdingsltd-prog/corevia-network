@@ -38,7 +38,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
     {
     id: "digital-foundations",
     title: "Digital Foundations",
-    category: "Digital & ICT Skills",
+    category: "Computer & Digital Skills",
     description: "Build safe, practical confidence using computers, the internet, and everyday digital tools.",
     level: "Foundation",
     priceKsh: 300,
@@ -48,6 +48,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
           "A digital device accepts input, processes information, stores data, and produces output. A smartphone, laptop, tablet, and desktop computer can all help you communicate, learn, create documents, and manage work.",
           "Keep devices updated, use a screen lock, install apps from trusted stores, and back up important files. Avoid using unknown USB drives or installing software from suspicious pop-ups.",
           "Practice: identify one device you use, three tasks it helps you complete, and one action you can take to protect the information stored on it.",
+          "OFFICIAL READING — Kenya Ministry of Information, Communications and the Digital Economy, Digital Skills: https://www.ict.go.ke/digital-skills. UK Government, The Essential Digital Skills Framework: https://www.gov.uk/government/publications/the-essential-digital-skills-framework/the-essential-digital-skills-framework. Australian Government, Digital Literacy Skills Framework: https://www.dewr.gov.au/foundation-skills/digital-literacy-skills-framework-dlsf. Use these frameworks as comparative guidance, check their publication context and do not treat one country’s framework as Kenyan accreditation.",
           "LEARNING TARGETS — In “Understanding digital devices”, learn the central idea in Digital Foundations, explain the key terms and connect them to a familiar example. Work through one section at a time; understanding the steps matters more than memorising a paragraph.",
           "CORE IDEA — A digital device accepts input, processes information, stores data and produces output. The physical parts are hardware; the instructions and applications are software. Understanding this cycle helps you choose a device, organise files and avoid common online mistakes.",
           "KEY WORDS — input — information supplied to a system; processing — work the device performs on information; output — the result shown or produced; storage — keeping information for later use; browser — an application used to open websites. Read one term, cover the definition and explain it in your own words. Add a drawing or everyday example beside any term that is hard to remember.",
@@ -226,7 +227,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
     {
     id: "business-essentials",
     title: "Business Essentials",
-    category: "Business & Entrepreneurship",
+    category: "Business & Enterprise",
     description: "Learn to identify a customer problem, estimate costs, set a basic price, and track cash flow.",
     level: "Beginner",
     priceKsh: 500,
@@ -236,6 +237,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
           "A business creates value by helping a specific group solve a problem or meet a need. Start by identifying the customer, the difficulty they face, how they currently solve it, and why your offer may be useful.",
           "Speak with potential customers before investing heavily. Ask open questions and listen for patterns. Interest is helpful feedback, but actual purchases provide stronger evidence of demand.",
           "Practice: write a one-sentence customer problem statement: 'For [customer], who needs [need], we offer [solution] that helps them [benefit].'",
+          "OFFICIAL READING — Kenya’s State Department for MSME Development: https://msme.go.ke/ (government MSME agencies and support programmes); Doing Business Kenya, Plan Your Business: https://www.doingbusinesskenya.go.ke/plan-your-business/ (training, capacity building and support agencies). Check each programme’s current eligibility and availability directly with the responsible agency.",
           "LEARNING TARGETS — In “Start with a real customer need”, learn the central idea in Business Essentials, explain the key terms and connect them to a familiar example. Work through one section at a time; understanding the steps matters more than memorising a paragraph.",
           "CORE IDEA — A business creates value by solving a customer problem and delivering a product or service reliably. Sales revenue is not the same as profit, and profit is not the same as cash available today. Good decisions connect customer demand, price, direct costs, overheads and cash timing.",
           "KEY WORDS — customer need — a problem worth solving; revenue — money earned from sales; direct cost — cost linked to providing a unit; overhead — business cost not tied to one unit; gross margin — selling price minus direct cost. Read one term, cover the definition and explain it in your own words. Add a drawing or everyday example beside any term that is hard to remember.",
@@ -413,7 +415,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
     {
     id: "ai-literacy-basics",
     title: "AI Literacy Basics",
-    category: "AI & Programming",
+    category: "Computer & Digital Skills",
     description: "Understand generative AI, write clearer prompts, and check outputs responsibly.",
     level: "Beginner",
     priceKsh: 500,
@@ -423,6 +425,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
           "Artificial intelligence refers to computer systems that perform tasks such as recognising patterns, making predictions, or generating text and images. Generative AI produces new content based on patterns learned during training and the context supplied to it.",
           "An AI system can produce fluent but incorrect answers. It may omit context, rely on outdated information, or make up sources. Treat generated content as a draft or aid, not automatic proof.",
           "Practice: name one task where AI could help you save time and one important fact you would independently verify.",
+          "OFFICIAL READING — UNESCO, AI Competency Framework for Students: https://www.unesco.org/en/articles/ai-competency-framework-students (human-centred mindset, AI ethics, techniques and system design); UNESCO guidance on AI competency frameworks: https://www.unesco.org/en/articles/what-you-need-know-about-unescos-new-ai-competency-frameworks-students-and-teachers. Apply the principles critically; this is learning guidance, not a certification.",
           "LEARNING TARGETS — In “What AI can and cannot do”, learn the central idea in AI Literacy Basics, explain the key terms and connect them to a familiar example. Work through one section at a time; understanding the steps matters more than memorising a paragraph.",
           "CORE IDEA — AI systems learn patterns from data and generate predictions or content. A fluent answer may still contain false facts, made-up references or outdated details. AI is most useful when the task is clear and the person checks the output against reliable evidence.",
           "KEY WORDS — model — a system trained to produce outputs; prompt — instructions and context given to a model; hallucination — output presented as fact without reliable support; training data — examples used in model development; verification — checking a claim independently. Read one term, cover the definition and explain it in your own words. Add a drawing or everyday example beside any term that is hard to remember.",
@@ -601,7 +604,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
     {
     id: "digital-marketing-social-media",
     title: "Digital Marketing & Social Media",
-    category: "Digital Marketing & Office Tools",
+    category: "Computer & Digital Skills",
     description: "Plan useful content, understand audiences, and measure the performance of digital campaigns.",
     level: "Intermediate",
     priceKsh: 750,
@@ -611,6 +614,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
           "Digital marketing uses online channels to reach and serve customers. Begin with a clear goal such as enquiries, store visits, sign-ups, or sales rather than posting without a purpose.",
           "Describe your audience by their needs, questions, location, and preferred channels. Use customer feedback and lawful, privacy-respecting insights instead of assumptions.",
           "Practice: choose one product, describe its likely audience, and write one measurable campaign goal.",
+          "OFFICIAL READING — Google Skillshop, Fundamentals of Digital Marketing: https://skillshop.exceedlms.com/student/collection/1830706 (self-paced learning on digital marketing topics); Google Ads training on Skillshop: https://support.google.com/google-ads/answer/7539883. Platform features and course availability may change; verify current modules on Skillshop.",
           "LEARNING TARGETS — In “Set goals and understand your audience”, learn the central idea in Digital Marketing & Social Media, explain the key terms and connect them to a familiar example. Work through one section at a time; understanding the steps matters more than memorising a paragraph.",
           "CORE IDEA — Marketing matches an offer to an audience with a real need. A campaign works best when it has one objective, one clear message, a suitable channel and a measure connected to that objective. Views and likes are signals, not automatic proof of sales.",
           "KEY WORDS — audience — people a message is intended to reach; value proposition — the benefit offered; call to action — what the viewer is invited to do; conversion — a desired action completed; reach — distinct people who saw a message. Read one term, cover the definition and explain it in your own words. Add a drawing or everyday example beside any term that is hard to remember.",
@@ -788,7 +792,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
     {
     id: "computer-office-skills",
     title: "Computer Basics & Microsoft 365",
-    category: "Digital & Office Skills",
+    category: "Computer & Digital Skills",
     description: "A complete beginner-to-practical computer course covering computer essentials and Microsoft 365: Word, Excel, PowerPoint, Outlook, Access, Teams, Project, Visio, Forms and OneDrive.",
     level: "Foundation",
     priceKsh: 300,
@@ -798,6 +802,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
           "Use clear file names that describe the content and, when useful, include a date or version. Store related documents in folders and avoid confusing names such as final-final-new.",
           "Keep a backup of important work and check sharing permissions before sending a link. Use common file formats requested by the recipient.",
           "Practice: design a folder structure for invoices, customer records, reports, and presentations.",
+          "OFFICIAL READING — Microsoft Support, Accessibility tools for Microsoft 365: https://support.microsoft.com/en-us/accessibility/office-accessibility/accessibility-tools-for-microsoft-365. Microsoft Support, Check accessibility while you work in Office apps: https://support.microsoft.com/en-us/accessibility/office-accessibility/check-accessibility-while-you-work-in-office-apps. Microsoft Support, Make your content accessible in the Microsoft 365 apps: https://support.microsoft.com/en-us/accessibility/office-accessibility/make-your-content-accessible-in-the-microsoft-365-apps. Consult the guidance for the app/version in use and visually review outputs as well.",
           "LEARNING TARGETS — In “Manage files and folders”, learn the central idea in Computer Applications & Office Skills, explain the key terms and connect them to a familiar example. Work through one section at a time; understanding the steps matters more than memorising a paragraph.",
           "CORE IDEA — Office tools help people create documents, communicate information and calculate totals. Choose a word processor for structured text, presentation software for a visual explanation and a spreadsheet for tables and calculations. Consistent formatting, clear names and checking in the exported format reduce mistakes.",
           "KEY WORDS — document style — reusable heading or text formatting; worksheet — grid used to organise data; formula — expression that calculates a result; file format — structure used to save a file; accessibility — making content usable by different people. Read one term, cover the definition and explain it in your own words. Add a drawing or everyday example beside any term that is hard to remember.",
@@ -2280,7 +2285,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
     {
     id: "cybersecurity-online-safety",
     title: "Cybersecurity & Online Safety",
-    category: "Digital & ICT Skills",
+    category: "Computer & Digital Skills",
     description: "Recognise common online threats and protect accounts, devices, and personal information.",
     level: "Foundation",
     priceKsh: 300,
@@ -2290,6 +2295,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
           "Phishing attempts may arrive through email, text messages, calls, social media, or fake websites. Watch for unexpected requests, pressure, unusual sender details, and links that do not match the claimed organisation.",
           "Malware can steal information, spy on activity, or disrupt devices. Keep software updated and install applications only from trusted sources.",
           "Practice: identify warning signs in a fictional message asking you to urgently confirm a payment.",
+          "OFFICIAL READING — National Institute of Standards and Technology (NIST), Cybersecurity Framework 2.0: https://www.nist.gov/cyberframework. NIST SP 1300, Small Business Quick-Start Guide: https://csrc.nist.gov/pubs/sp/1300/final. Use these as risk-management guidance and adapt controls to the organisation's context and applicable Kenyan requirements.",
           "LEARNING TARGETS — In “Recognise common online threats”, learn the central idea in Cybersecurity & Online Safety, explain the key terms and connect them to a familiar example. Work through one section at a time; understanding the steps matters more than memorising a paragraph.",
           "CORE IDEA — Online safety combines technical controls and careful choices. Attackers often use urgency, familiar logos and requests for private codes to exploit trust. Unique passwords, multi-factor authentication, updates, backups and fast reporting create layers of protection; no single control guarantees safety.",
           "KEY WORDS — phishing — deceptive message trying to obtain data or action; multi-factor authentication — a second proof of identity; malware — software intended to cause harm or unauthorised access; backup — separate copy used for recovery; least privilege — allowing only the access needed. Read one term, cover the definition and explain it in your own words. Add a drawing or everyday example beside any term that is hard to remember.",
@@ -2467,7 +2473,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
     {
     id: "web-development-programming",
     title: "Web Development & Programming",
-    category: "AI & Programming",
+    category: "Computer & Digital Skills",
     description: "Learn how websites are structured, styled, and made interactive, with a beginner-friendly project workflow.",
     level: "Advanced",
     priceKsh: 1000,
@@ -2477,6 +2483,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
           "HTML describes page structure and meaning, CSS controls presentation, and JavaScript adds behaviour. A browser interprets these resources to display a website.",
           "A website may also rely on a server, database, and APIs. Never place private keys or secret credentials in code sent to the browser.",
           "Practice: sketch a simple page with a heading, paragraph, navigation, and contact section.",
+          "OFFICIAL READING — MDN Web Docs, Learn Web Development: https://developer.mozilla.org/en-US/docs/Learn_web_development. MDN Curriculum: https://developer.mozilla.org/en-US/curriculum/. These resources cover semantic HTML, CSS, JavaScript, accessibility, version control and modern front-end practice; use current documentation for the tools and versions in your project.",
           "LEARNING TARGETS — In “Understand how websites work”, learn the central idea in Web Development & Programming, explain the key terms and connect them to a familiar example. Work through one section at a time; understanding the steps matters more than memorising a paragraph.",
           "CORE IDEA — A web page combines structure, appearance and behaviour. HTML describes content and meaning, CSS controls presentation, and JavaScript adds interaction. Development improves through small changes, clear tests and attention to accessibility rather than only making a page look attractive.",
           "KEY WORDS — HTML — semantic structure and content; CSS — styling and layout rules; JavaScript — programming language for behaviour; responsive layout — adapts to screen size; debugging — finding and correcting a defect. Read one term, cover the definition and explain it in your own words. Add a drawing or everyday example beside any term that is hard to remember.",
@@ -2654,7 +2661,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
     {
     id: "financial-literacy-record-keeping",
     title: "Financial Literacy & Record Keeping",
-    category: "Business & Entrepreneurship",
+    category: "Business & Enterprise",
     description: "Understand budgeting, basic financial records, saving, and responsible money decisions.",
     level: "Beginner",
     priceKsh: 500,
@@ -2664,6 +2671,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
           "A budget estimates money coming in and money going out over a defined period. Separate essential expenses, flexible spending, savings goals, and irregular costs.",
           "Use realistic figures and review the budget against actual spending. If income varies, plan around conservative estimates and protect essential obligations first.",
           "Practice: create a monthly budget with income, essential expenses, flexible expenses, and a savings target.",
+          "OFFICIAL READING — Central Bank of Kenya, Kenya National Financial Inclusion Strategy 2025–2028: https://www.centralbank.go.ke/wp-content/uploads/2025/12/Kenya-National-Financial-Inclusion-Strategy-2025-2028.pdf. Kenya Bankers Association, Financial Literacy and Education (Chora Plan): https://www.kba.co.ke/financial-literacy-and-education/. Use these for general education; verify current product terms, fees and regulatory information directly with the relevant provider or regulator.",
           "LEARNING TARGETS — In “Prepare a practical budget”, learn the central idea in Financial Literacy & Record Keeping, explain the key terms and connect them to a familiar example. Work through one section at a time; understanding the steps matters more than memorising a paragraph.",
           "CORE IDEA — A budget is a plan; financial records show actual events. Compare expected and actual income and spending to find differences early. Understand fees, obligations and risk before committing funds, and protect PINs, passwords and one-time codes.",
           "KEY WORDS — budget — planned income and spending; cash balance — cash available at a point in time; expense — cost incurred or paid; reconciliation — comparison with an independent record; emergency savings — money reserved for unexpected needs. Read one term, cover the definition and explain it in your own words. Add a drawing or everyday example beside any term that is hard to remember.",
@@ -2841,7 +2849,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
     {
     id: "entrepreneurship-business-planning",
     title: "Entrepreneurship & Business Planning",
-    category: "Business & Entrepreneurship",
+    category: "Business & Enterprise",
     description: "Turn a business idea into a simple plan with customer research, operations, costs, and milestones.",
     level: "Intermediate",
     priceKsh: 750,
@@ -2851,6 +2859,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
           "A business idea should address a real customer need. Identify who experiences the problem, how they solve it today, and what could make your offer useful or different.",
           "Interview potential customers and test a small version of the offer before investing heavily. Positive comments are useful, but actual behaviour and purchases provide stronger evidence.",
           "Practice: write three questions you could ask potential customers without leading them toward a preferred answer.",
+          "OFFICIAL READING — Kenya’s State Department for MSME Development: https://msme.go.ke/; Doing Business Kenya, Plan Your Business: https://www.doingbusinesskenya.go.ke/plan-your-business/. These government resources identify enterprise training, capacity-building and support agencies; confirm current services directly before relying on them.",
           "LEARNING TARGETS — In “Test a business idea”, learn the central idea in Entrepreneurship & Business Planning, explain the key terms and connect them to a familiar example. Work through one section at a time; understanding the steps matters more than memorising a paragraph.",
           "CORE IDEA — Entrepreneurship tests whether a real customer problem can be solved with an offer that can be delivered sustainably. Treat an idea as a hypothesis and gather evidence before spending heavily. A simple plan links the customer, value, price, operations, cash and risks.",
           "KEY WORDS — value proposition — why an offer helps a customer; validation — testing an assumption with evidence; revenue model — how the business earns; break-even — point where revenue equals costs; milestone — measurable progress checkpoint. Read one term, cover the definition and explain it in your own words. Add a drawing or everyday example beside any term that is hard to remember.",
@@ -3028,7 +3037,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
     {
     id: "ecommerce-online-selling",
     title: "E-commerce & Online Selling",
-    category: "Business & Entrepreneurship",
+    category: "Business & Enterprise",
     description: "Learn the basics of presenting products online, managing orders, and building buyer trust.",
     level: "Intermediate",
     priceKsh: 750,
@@ -3046,6 +3055,8 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
           "GUIDED PRACTICE — Make a fictional product listing with size, condition, total price and delivery estimate, then simulate an out-of-stock order and draft a fair customer message.",
           "CHECK YOURSELF — Explain the main idea without looking, name two useful terms and describe one check that could catch a mistake. Match the order with verified payment and available stock, confirm the address securely, and keep necessary dispatch records.",
           "COMMON MISTAKES — misleading photographs; hidden fees or delivery delays; trusting payment screenshots; ignoring a dispute. If you make one of these mistakes, write the correction beside it and try a similar task again."
+        ,
+          "OFFICIAL READING — Communications Authority of Kenya, E-commerce Development: https://ca.go.ke/e-commerce-development (Kenya’s e-commerce context and public-sector role); Kenya National E-Commerce Strategy: https://www.industrialization.go.ke/sites/default/files/2023-12/E-Commerce%20Strategy%2061123%20%281%29%20Nov2023.pdf (policy, trust, ICT, logistics and payments); Kenya Trade Information Portal: https://infotradekenya.go.ke/ (official trade procedures and market-access information). Check current laws, fees and procedures with the responsible authorities before trading."
         ]},
       { id: "orders-and-delivery", title: "Manage orders and delivery", minutes: 10, content: [
           "Keep a clear record of order number, product, quantity, customer contact details, payment status, and fulfilment status. Limit access to personal data and retain it only as needed.",
@@ -3215,7 +3226,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
     {
     id: "leadership-communication",
     title: "Leadership & Communication",
-    category: "Professional & Technical Skills",
+    category: "Career & Professional Skills",
     description: "Practice clear workplace communication, teamwork, goal setting, and constructive feedback.",
     level: "Intermediate",
     priceKsh: 750,
@@ -3233,6 +3244,8 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
           "GUIDED PRACTICE — Write a briefing containing goal, owner, deadline and success measure. Ask a reader to repeat the next action without looking at the text.",
           "CHECK YOURSELF — Explain the main idea without looking, name two useful terms and describe one check that could catch a mistake. Ask the listener to restate the action, record the owner and date, and check whether the commitment was realistic.",
           "COMMON MISTAKES — giving vague instructions; assuming silence means agreement; attacking personality in feedback; changing decisions without explaining why. If you make one of these mistakes, write the correction beside it and try a similar task again."
+        ,
+          "OFFICIAL READING — The Open University, Work Skills: https://www.open.edu/openlearn/work-skills (free learning resources including leadership and workplace communication); Effective Communication in the Workplace: https://www.open.edu/openlearn/mod/oucontent/view.php?id=98509&section=_unit7.1.1 (communication, listening and adapting to workplace contexts). Use the activities to practise clear, respectful communication and feedback; adapt examples to local workplace policies."
         ]},
       { id: "teamwork-conflict", title: "Work through disagreement", minutes: 10, content: [
           "Focus on the issue and observable facts rather than personal attacks. Ask each person to explain their concern and identify the shared outcome.",
@@ -3402,7 +3415,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
     {
     id: "freelancing-digital-careers",
     title: "Freelancing & Digital Careers",
-    category: "Learning Pathways",
+    category: "Career & Professional Skills",
     description: "Explore digital career options, prepare a portfolio, and approach clients professionally.",
     level: "Intermediate",
     priceKsh: 750,
@@ -3420,6 +3433,8 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
           "GUIDED PRACTICE — Draft a one-page proposal with service, sample, deliverables, timeline, payment terms, client responsibilities and a safe contact route.",
           "CHECK YOURSELF — Explain the main idea without looking, name two useful terms and describe one check that could catch a mistake. Confirm scope in writing, keep deliverable versions and payment records, and make every portfolio claim truthful.",
           "COMMON MISTAKES — paying to unlock a supposed job; accepting vague scope; claiming another person’s work as your own; following suspicious account or payment instructions. If you make one of these mistakes, write the correction beside it and try a similar task again."
+        ,
+          "OFFICIAL READING — International Labour Organization, Embracing Digital in Kenya (15 November 2024): https://www.ilo.org/publications/embracing-digital-kenya (practical guidance for freelancers, digital entrepreneurs and micro/small businesses, including digital tools, cybersecurity and data protection); ILO Handbook for Career Development: https://www.ilo.org/sites/default/files/2024-07/Handbook%202024_02.pdf (career planning and core employability skills). Verify platform terms, client identity, payment arrangements and local tax obligations before accepting work."
         ]},
       { id: "portfolio-and-proposals", title: "Build a portfolio and proposal", minutes: 10, content: [
           "A portfolio can include original practice projects, volunteer work, or authorised examples. Clearly label practice work and never claim another person's work as your own.",
@@ -3604,6 +3619,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
         "A phoneme is a distinct sound in a word; a grapheme is the letter or group of letters used to represent a sound. For example, the word ship contains three main sounds, even though it has four letters. Understanding this difference helps learners decode unfamiliar words.",
         "Break longer words into syllables or meaningful parts. A word such as unhappy can be examined as un-, happy; a word such as helpful can be examined as help, -ful. Prefixes and suffixes often change a word's meaning or grammatical role.",
         "Practice: read a short paragraph aloud, identify five unfamiliar words, divide each into manageable parts, and check its pronunciation and meaning using a reliable dictionary or teacher.",
+        "OFFICIAL READING — Kenya Institute of Curriculum Development (KICD), curriculum designs and inclusive learning resources: https://kicd.ac.ke/cbc-materials/. Kenya Education Cloud literacy skills and learning resources: https://lms.kec.ac.ke/course/index.php?categoryid=398. Choose texts and activities that match learners’ language, reading level and accessibility needs.",
         "LEARNING TARGETS — In “Letters, sounds and decoding words”, learn the central idea in Basic Literacy & Reading, explain the key terms and connect them to a familiar example. Work through one section at a time; understanding the steps matters more than memorising a paragraph.",
         "CORE IDEA — Reading involves recognising written words and understanding the message. Use letter-sound patterns, sentence clues and text structure, but verify a guess against the actual words. Comprehension improves when a learner identifies the main idea, finds supporting details and explains the passage in their own words.",
         "KEY WORDS — decoding — matching written letters with spoken words; fluency — reading accurately at a suitable pace; main idea — central point of a passage; detail — information supporting the main idea; inference — conclusion drawn from clues. Read one term, cover the definition and explain it in your own words. Add a drawing or everyday example beside any term that is hard to remember.",
@@ -3851,6 +3867,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
         "To compare whole numbers, begin at the leftmost digit and compare place values in order. If those digits match, move right until a difference appears. This method avoids relying on how long or familiar a number looks.",
         "Rounding replaces a number with a nearby value at a chosen place. When rounding to the nearest ten, inspect the ones digit: digits 0–4 round down and digits 5–9 round up. Rounding is useful for estimates, but exact calculations may still be needed.",
         "Practice: state the value of each digit in 7,305. Order 3,405, 3,450 and 3,045 from smallest to largest, then round 6,748 to the nearest hundred and explain each decision.",
+        "OFFICIAL READING — Kenya Institute of Curriculum Development (KICD), Grade 1–3 Mathematical Activities curriculum: https://kicd.ac.ke/cbc-materials/lower-primary/. Kenya Education Cloud mathematics learning resources: https://kec.ac.ke/course/index.php. These are curriculum-support references; select materials appropriate to the learner’s age, prior knowledge and adult-learning context.",
         "LEARNING TARGETS — In “Place value, ordering and rounding”, learn the central idea in Basic Numeracy & Mathematics, explain the key terms and connect them to a familiar example. Work through one section at a time; understanding the steps matters more than memorising a paragraph.",
         "CORE IDEA — Numeracy uses numbers to compare quantities and solve everyday problems. Place value tells what a digit contributes, operations follow clear rules and estimates help detect unreasonable results. Writing steps and units helps another person follow and check the reasoning.",
         "KEY WORDS — place value — value based on digit position; estimate — approximate value used to check; fraction — part of a whole or ratio; percentage — quantity per hundred; inverse operation — operation that reverses another. Read one term, cover the definition and explain it in your own words. Add a drawing or everyday example beside any term that is hard to remember.",
@@ -4083,7 +4100,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
     {
     id: "foundational-english-communication",
     title: "Foundational English Communication",
-    category: "Communication",
+    category: "Foundational Learning",
     level: "Foundation",
     description: "Build confidence in everyday English speaking, listening, reading, and writing.",
     priceKsh: 300,
@@ -4098,6 +4115,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
         "Word order influences meaning. “The driver helped the passenger” differs from “The passenger helped the driver.” When writing, place information in an order that makes the intended relationship clear to the reader.",
         "Use capital letters at the beginning of sentences, for the pronoun I, and for proper names. End statements with full stops and direct questions with question marks. Punctuation should help the reader follow the meaning rather than be added randomly.",
         "Practice: write five sentences about a normal working day. Underline each subject and verb, check capital letters and punctuation, and revise any sentence that does not express a complete thought.",
+        "OFFICIAL READING — British Council LearnEnglish grammar practice: https://learnenglish.britishcouncil.org/free-resources/grammar. British Council free learning resources for reading, writing, listening and speaking: https://learnenglish.britishcouncil.org/free-resources. Use the level filters to select suitable practice and supplement it with tutor feedback.",
         "LEARNING TARGETS — In “Building complete and clear sentences”, learn the central idea in Foundational English Communication, explain the key terms and connect them to a familiar example. Work through one section at a time; understanding the steps matters more than memorising a paragraph.",
         "CORE IDEA — Clear English communication matches words, sentence structure and tone to a purpose. A useful message has one main point and enough detail for the reader to act. Speaking also requires listening, asking questions and checking that the listener understood.",
         "KEY WORDS — subject — who or what a sentence is about; verb — a word for action or state; paragraph — related sentences developing one idea; tone — attitude conveyed by wording; paraphrase — restating meaning in new words. Read one term, cover the definition and explain it in your own words. Add a drawing or everyday example beside any term that is hard to remember.",
@@ -4330,7 +4348,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
     {
     id: "study-skills-learning-confidence",
     title: "Study Skills & Learning Confidence",
-    category: "Personal Development",
+    category: "General Skills",
     level: "Foundation",
     description: "Develop effective study habits, goal setting, revision, and time management.",
     priceKsh: 300,
@@ -4353,7 +4371,9 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
         "GUIDED PRACTICE — Create a three-day plan with one measurable goal each day, a short recall quiz, a correction note and a scheduled review.",
         "CHECK YOURSELF — Explain the main idea without looking, name two useful terms and describe one check that could catch a mistake. Answer a fresh question without notes after a delay and compare it with clear success criteria.",
         "COMMON MISTAKES — counting time as proof of learning; highlighting without testing recall; avoiding every difficult question; repeating an error without noting why. If you make one of these mistakes, write the correction beside it and try a similar task again."
-      ]
+      ,
+          "OFFICIAL READING — The Open University, Active Learning: Strategic Study Techniques: https://help.open.ac.uk/strategic-study-techniques/active-learning (retrieval, connecting ideas and active note-making); University of Melbourne, Study Skills: https://students.unimelb.edu.au/academic-skills/study-skills (learning strategies, time management, exam preparation and motivation). These are learning-support resources, not a substitute for the course’s own assessment requirements."
+        ]
   },
   {
     "id": "study-2",
@@ -4577,7 +4597,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
     {
     id: "primary-science-environment",
     title: "Primary Science & Environment",
-    category: "Science",
+    category: "Foundational Learning",
     level: "Foundation",
     description: "Explore basic scientific ideas, living things, health, and the environment.",
     priceKsh: 300,
@@ -4588,6 +4608,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
     "title": "Observation, questions and fair tests",
     "minutes": 20,
     "content": [
+        "OFFICIAL READING — Kenya Institute of Curriculum Development (KICD), curriculum designs and learning resources: https://kicd.ac.ke/curriculum-reform/curriculum-designs/. Kenya Education Cloud: https://kec.ac.ke/. Use the current grade-specific curriculum design and confirm the learner level before applying activities.",
         "Science investigates the natural world through questions, observations, measurements and explanations. An observation records what is detected, while an inference is an explanation based on observations. Keeping them distinct helps prevent assumptions from being mistaken for facts.",
         "A fair test changes a factor being investigated while keeping other relevant conditions as similar as possible. To compare plant growth in sunlight and shade, use similar seedlings, comparable containers and soil, and the same watering schedule.",
         "Measurements are more useful when recorded consistently with units. Record dates, quantities and conditions in a table. Repeat observations when possible and report unexpected results honestly instead of changing data to fit a prediction.",
@@ -4824,7 +4845,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
     {
     id: "primary-social-studies-citizenship",
     title: "Social Studies & Citizenship",
-    category: "Social Studies",
+    category: "Foundational Learning",
     level: "Foundation",
     description: "Understand communities, citizenship, responsibility, culture, and society.",
     priceKsh: 300,
@@ -4835,6 +4856,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
     "title": "Maps, direction and local geography",
     "minutes": 15,
     "content": [
+        "OFFICIAL READING — Kenya Institute of Curriculum Development (KICD), curriculum designs: https://kicd.ac.ke/curriculum-reform/curriculum-designs/. Kenya Education Cloud: https://kec.ac.ke/. Consult the relevant grade and subject design; this material is a learning aid, not a replacement for the approved curriculum.",
         "A map represents a place using symbols and a smaller scale. The title explains what the map shows, a key explains symbols, and a scale relates map distance to real distance. Many maps use a north arrow or compass directions to help users orient themselves.",
         "Physical features include rivers, hills and plains. Human features include roads, schools, markets and settlements. Geography affects how people travel, grow food, trade and access services, while people's activities can also change the environment.",
         "Practice: sketch a simple map of a familiar route. Include a title, a direction marker and at least four labelled features. Do not include private information that could compromise someone's safety.",
@@ -5070,7 +5092,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
     {
     id: "agriculture-agribusiness",
     title: "Agriculture & Agribusiness",
-    category: "Agriculture",
+    category: "Agriculture & Agribusiness",
     level: "Foundation",
     description: "Explore farming practices, farm planning, markets, and agricultural enterprise.",
     priceKsh: 300,
@@ -5130,6 +5152,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
   "title": "Soil Health, Crops and Farm Planning",
   "minutes": 18,
   "content": [
+        "OFFICIAL READING — Kenya Agricultural and Livestock Research Organization (KALRO): https://www.kalro.org/; Food and Agriculture Organization (FAO) e-learning Academy: https://elearning.fao.org/. Check that recommendations match local agro-ecological conditions and current extension advice.",
       "Agriculture includes crop production, livestock management and related activities that supply food and raw materials. Farm decisions depend on climate, soil, water and available resources.",
       "Healthy soil provides nutrients, water and support for plant roots. Soil texture, drainage, organic matter and pH influence crop growth.",
       "Soil conservation practices include mulching, appropriate crop rotation, ground cover and erosion control suited to local conditions.",
@@ -5353,6 +5376,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
   "title": "Electrical Principles and Circuit Awareness",
   "minutes": 18,
   "content": [
+        "OFFICIAL READING — Kenya National Industrial Training Authority (NITA): https://www.nita.go.ke/; US Occupational Safety and Health Administration (OSHA), Electrical: https://www.osha.gov/electrical. Use these for awareness only: electrical installation, testing and repair require qualified supervision, applicable Kenyan standards and safe isolation procedures.",
       "Electrical systems use voltage, current and resistance. Voltage is electrical potential difference, current is the flow of electric charge, and resistance opposes current.",
       "In a simple circuit, a source, conductors and a load form a complete path. A switch controls whether the path is open or closed.",
       "Conductors such as copper allow current to flow readily. Insulators such as suitable plastics help prevent unwanted current flow when correctly rated and undamaged.",
@@ -5516,7 +5540,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
     {
     id: "project-management-fundamentals",
     title: "Project Management Fundamentals",
-    category: "Business",
+    category: "Business & Enterprise",
     level: "Foundation",
     description: "Learn project planning, task scheduling, budgeting, teamwork, and monitoring.",
     priceKsh: 300,
@@ -5576,6 +5600,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
   "title": "Project Goals, Scope and Planning",
   "minutes": 18,
   "content": [
+        "OFFICIAL READING — Project Management Institute (PMI), Standards and Guides: https://www.pmi.org/standards; OpenLearn project management learning: https://www.open.edu/openlearn/. Compare frameworks and adapt planning tools to the project size and context.",
       "A project is a temporary effort undertaken to deliver a defined product, service or result. Projects have objectives, constraints and an intended completion point.",
       "A project objective should be clear and measurable. Define what success looks like, who benefits and how results will be assessed.",
       "Scope describes the work included in a project and helps prevent uncontrolled expansion. Record key deliverables, exclusions, assumptions and constraints.",
@@ -5739,7 +5764,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
     {
     id: "data-analysis-spreadsheet-skills",
     title: "Data Analysis & Spreadsheet Skills",
-    category: "Digital Skills",
+    category: "Computer & Digital Skills",
     level: "Foundation",
     description: "Practise spreadsheet organisation, formulas, tables, charts, and basic analysis.",
     priceKsh: 300,
@@ -5799,6 +5824,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
   "title": "Organizing Data in Spreadsheets",
   "minutes": 17,
   "content": [
+        "OFFICIAL READING — Microsoft Learn, Power BI training: https://learn.microsoft.com/training/powerplatform/power-bi/; Microsoft Support, Excel help and learning: https://support.microsoft.com/excel. Follow the documentation for the software version in use and check calculations against source data.",
       "Data analysis begins with a clear question. Decide what information is needed, where it comes from and what decision the analysis should support.",
       "In a spreadsheet, columns usually represent fields and rows represent individual records. Use clear headings and keep each column consistent in meaning and format.",
       "Use consistent date, currency and number formats. Avoid merging cells inside data tables because it can interfere with sorting and analysis.",
@@ -5962,7 +5988,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
     {
     id: "procurement-supply-chain-fundamentals",
     title: "Procurement & Supply Chain Fundamentals",
-    category: "Business",
+    category: "Business & Enterprise",
     level: "Foundation",
     description: "Understand purchasing, supplier selection, inventory, logistics, and records.",
     priceKsh: 300,
@@ -6022,6 +6048,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
   "title": "Procurement Planning and Supplier Selection",
   "minutes": 18,
   "content": [
+        "OFFICIAL READING — Kenya Public Procurement Regulatory Authority (PPRA): https://ppra.go.ke/; Kenya Law, Public Procurement and Asset Disposal Act, 2015: https://new.kenyalaw.org/akn/ke/act/2015/33/eng@2022-12-31. Verify current amendments, regulations and thresholds from official Kenyan sources before making procurement decisions.",
       "Procurement is the process of identifying needs, obtaining goods or services and managing supplier relationships. Good procurement supports value, quality and accountability.",
       "Start by defining the requirement, quantity, specifications, delivery location, required date and available budget.",
       "Compare suppliers using relevant criteria such as total cost, quality, delivery reliability, capacity, compliance and after-sales support.",
@@ -6185,9 +6212,9 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
     {
     id: "ai-literacy-responsible-use",
     title: "AI Literacy & Responsible Use",
-    category: "Digital Skills",
+    category: "Computer & Digital Skills",
     level: "Foundation",
-    description: "Understand artificial intelligence, practical applications, limitations, and responsible use.",
+    description: "Focus on AI ethics in practice: privacy, bias, fairness, human oversight, transparency and accountable workplace use. For prompt-writing and output-checking skills, see AI Literacy Basics.",
     priceKsh: 300,
     published: true,
     lessons: [
@@ -6245,6 +6272,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
   "title": "Understanding AI Systems and Their Limits",
   "minutes": 18,
   "content": [
+        "OFFICIAL READING — UNESCO, Guidance for Generative AI in Education and Research: https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research; NIST, AI Risk Management Framework: https://www.nist.gov/itl/ai-risk-management-framework. Treat generated output as unverified until checked against authoritative evidence; protect personal and confidential data.",
       "Artificial intelligence refers to computer systems designed to perform tasks associated with capabilities such as prediction, language processing, pattern recognition and content generation.",
       "Different AI systems use different methods and data. Generative AI can produce text, images or other content based on patterns learned during training and information provided in a prompt.",
       "AI outputs may be incorrect, incomplete, outdated or misleading. Fluent language does not guarantee factual accuracy or sound reasoning.",
@@ -6408,7 +6436,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
     {
     id: "research-methods-critical-thinking",
     title: "Research Methods & Critical Thinking",
-    category: "Personal Development",
+    category: "General Skills",
     level: "Foundation",
     description: "Develop research questions, evaluate evidence, identify bias, and communicate findings.",
     priceKsh: 300,
@@ -6468,6 +6496,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
   "title": "Research Questions, Evidence and Sources",
   "minutes": 18,
   "content": [
+        "OFFICIAL READING — OpenLearn research and study skills resources: https://www.open.edu/openlearn/; University of Edinburgh, Research Methods resources: https://www.ed.ac.uk/institute-academic-development/learning-teaching/staff/research-teaching. Check methods against the research question, ethics requirements and the relevant discipline.",
       "Research is a systematic process of asking questions, gathering relevant information and evaluating evidence to reach a reasoned conclusion.",
       "A good research question is clear, focused and answerable with the available time and resources. Define the topic, population or context and key terms.",
       "Primary sources provide original information, such as interviews or direct measurements. Secondary sources interpret, summarize or analyze information from other sources.",
@@ -7607,6 +7636,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
           "title": "Notebooks, sections and page structure",
           "minutes": 18,
           "content": [
+          "OFFICIAL FURTHER READING — Microsoft Support — OneNote help and learning: https://support.microsoft.com/en-us/onenote Consult the provider's current documentation, confirm version and publication context, and use instructor guidance for practical work. Accessed 17 December 2026.",
             "LEARNING GOAL — Choose a simple hierarchy based on subject or project, not an unnecessarily deep structure; use titles that search can find.",
             "WHY THIS MATTERS — Digital note-taking is useful when notes can be found and used later. Organise notebooks, sections and pages by subject or project, record the source and date of important facts, and turn promises into tasks. A good note is concise enough to review but detailed enough to reconstruct the idea accurately.",
             "KEY TERMS — notebook — container for related notes; section — group of pages in a notebook; page — individual note or record; tag — label used to classify or locate content; retrieval practice — recalling information without looking. Pause after each term. Explain it in your own words, then connect it to the example in this lesson.",
@@ -7993,6 +8023,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
           "title": "Drive folders, search and file sharing",
           "minutes": 18,
           "content": [
+          "OFFICIAL FURTHER READING — Google Workspace Learning Center — official user guides: https://support.google.com/a/users/ Consult the provider's current documentation, confirm version and publication context, and use instructor guidance for practical work. Accessed 17 December 2026.",
             "LEARNING GOAL — Organise folders and filenames, use search and understand whether a file is private, shared with named people or accessible by link.",
             "WHY THIS MATTERS — Google Workspace combines cloud-based tools such as Docs, Sheets, Slides, Drive, Forms and Gmail. Sharing and live collaboration can reduce duplicate files, but only if permissions and versions are managed deliberately. Availability and features can vary by account type, so practise with the tools available in your own account.",
             "KEY TERMS — Drive — cloud file storage and organisation; Docs — word processing; Sheets — spreadsheets and calculations; Slides — presentations; sharing permission — view, comment or edit access. Pause after each term. Explain it in your own words, then connect it to the example in this lesson.",
@@ -8186,6 +8217,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
           "title": "Choose the right LibreOffice application",
           "minutes": 18,
           "content": [
+          "OFFICIAL FURTHER READING — The Document Foundation — LibreOffice documentation: https://documentation.libreoffice.org/ Consult the provider's current documentation, confirm version and publication context, and use instructor guidance for practical work. Accessed 17 December 2026.",
             "LEARNING GOAL — Identify when to use Writer, Calc, Impress, Draw or Base and choose the tool based on the task rather than familiarity.",
             "WHY THIS MATTERS — LibreOffice is an office suite with applications including Writer for documents, Calc for spreadsheets, Impress for presentations, Draw for diagrams and Base for database tasks. File-format compatibility matters when exchanging work with people using other office software; always inspect the converted file rather than assuming identical layout.",
             "KEY TERMS — Writer — word processor; Calc — spreadsheet application; Impress — presentation application; Draw — drawing and diagram tool; ODF — Open Document Format family. Pause after each term. Explain it in your own words, then connect it to the example in this lesson.",
@@ -8379,6 +8411,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
           "title": "Audience, purpose and page plan",
           "minutes": 18,
           "content": [
+          "OFFICIAL FURTHER READING — Canva Design School — design principles and learning resources: https://www.canva.com/designschool/ Consult the provider's current documentation, confirm version and publication context, and use instructor guidance for practical work. Accessed 17 December 2026.",
             "LEARNING GOAL — Choose what the reader should notice and do, then set page size, print or screen destination and a suitable grid.",
             "WHY THIS MATTERS — Desktop publishing combines text, images, grids and typography to create material such as flyers, brochures, posters and newsletters. Clear visual hierarchy lets the reader find the main message first. Microsoft Publisher reaches end of support in October 2026, so this course focuses on layout principles and supported alternatives such as Word or PowerPoint, including careful migration of legacy files.",
             "KEY TERMS — grid — alignment structure for page elements; bleed — artwork extending beyond the trim edge for print; typography — selection and arrangement of type; contrast — difference used to establish hierarchy; legacy file — a file format created by a product no longer supported. Pause after each term. Explain it in your own words, then connect it to the example in this lesson.",
@@ -8572,6 +8605,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
           "title": "Desktop, taskbar, Start and window controls",
           "minutes": 18,
           "content": [
+          "OFFICIAL FURTHER READING — Microsoft Support — Windows help and learning: https://support.microsoft.com/en-us/windows Consult the provider's current documentation, confirm version and publication context, and use instructor guidance for practical work. Accessed 17 December 2026.",
             "LEARNING GOAL — Recognise the desktop, Start menu, taskbar, search and window controls; use keyboard shortcuts to switch between applications.",
             "WHY THIS MATTERS — An operating system manages the computer's hardware, applications, files, users and devices. Windows provides a desktop, taskbar, Start menu, File Explorer and system settings. Knowing where files are saved, how applications run and how to update and back up work makes everyday computing more reliable.",
             "KEY TERMS — operating system — software managing hardware and applications; File Explorer — tool for viewing files and folders; extension — suffix that often indicates a file format; permissions — controls over access or changes; backup — separate copy for recovery. Pause after each term. Explain it in your own words, then connect it to the example in this lesson.",
@@ -8765,6 +8799,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
           "title": "Choose software and verify its source",
           "minutes": 18,
           "content": [
+          "OFFICIAL FURTHER READING — Microsoft Support — Windows app and update guidance: https://support.microsoft.com/en-us/windows Consult the provider's current documentation, confirm version and publication context, and use instructor guidance for practical work. Accessed 17 December 2026.",
             "LEARNING GOAL — Identify the job the app should do, compare reputable options and verify the publisher, version, platform and source.",
             "WHY THIS MATTERS — Software management includes finding a legitimate source, checking device requirements, understanding licences, installing only what is needed, applying updates and removing apps cleanly. A legitimate download source and least-privilege permissions lower risk, but no source removes the need to read prompts and verify results.",
             "KEY TERMS — installer — package used to set up an application; licence — terms governing use of software; patch — update that corrects defects or vulnerabilities; permission — access granted to an app; uninstall — remove software through its supported process. Pause after each term. Explain it in your own words, then connect it to the example in this lesson.",
@@ -8958,6 +8993,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
           "title": "Computer system overview and input/output",
           "minutes": 18,
           "content": [
+          "OFFICIAL FURTHER READING — Cisco Networking Academy — IT Essentials and computer hardware learning: https://www.netacad.com/courses/it-essentials Consult the provider's current documentation, confirm version and publication context, and use instructor guidance for practical work. Accessed 17 December 2026.",
             "LEARNING GOAL — Trace information through input, processing, temporary working memory, storage and output; distinguish devices by their primary role.",
             "WHY THIS MATTERS — Computer hardware is the physical equipment that works together to run software. Input devices provide data, the CPU executes instructions, RAM holds working data temporarily, storage retains files, and output devices present results. The motherboard connects components; power delivery and cooling help them operate within safe limits.",
             "KEY TERMS — CPU — executes instructions and coordinates processing; RAM — fast temporary working memory; SSD or HDD — persistent storage for files and programs; motherboard — board connecting system components; I/O — input and output devices or signals. Pause after each term. Explain it in your own words, then connect it to the example in this lesson.",
@@ -9151,6 +9187,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
           "title": "Troubleshooting mindset and support records",
           "minutes": 18,
           "content": [
+          "OFFICIAL FURTHER READING — CompTIA — A+ certification objectives and support-skills framework: https://www.comptia.org/certifications/a Consult the provider's current documentation, confirm version and publication context, and use instructor guidance for practical work. Accessed 17 December 2026.",
             "LEARNING GOAL — Describe behaviour rather than blame, capture exact errors and reproduce the issue when safe and authorised.",
             "WHY THIS MATTERS — IT support solves user problems methodically while protecting data and safety. Start with the symptom, ask what changed, collect error messages, check simple causes and test one change at a time. If work risks data loss, electric shock or unauthorised access, stop and escalate to qualified support.",
             "KEY TERMS — symptom — observable sign of a problem; diagnosis — reasoned identification of a likely cause; reproduction steps — actions that trigger the issue; rollback — return to a known previous state; escalation — referral to a suitable support level. Pause after each term. Explain it in your own words, then connect it to the example in this lesson.",
@@ -9344,6 +9381,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
           "title": "Binary numbers and digital states",
           "minutes": 18,
           "content": [
+          "OFFICIAL FURTHER READING — All About Circuits — Digital circuits textbook: https://www.allaboutcircuits.com/textbook/digital/ Consult the provider's current documentation, confirm version and publication context, and use instructor guidance for practical work. Accessed 17 December 2026.",
             "LEARNING GOAL — Convert small binary values to decimal, understand bit positions and treat logic levels as symbolic states with defined electrical interpretations.",
             "WHY THIS MATTERS — Digital logic represents information with discrete states, commonly 0 and 1. Boolean operations such as AND, OR and NOT describe how outputs depend on inputs. Truth tables list every input combination and resulting output, making it possible to reason about a circuit before building or simulating it.",
             "KEY TERMS — bit — binary digit 0 or 1; AND — output is 1 only when all inputs are 1; OR — output is 1 when at least one input is 1; NOT — reverses a binary input; truth table — output for each input combination. Pause after each term. Explain it in your own words, then connect it to the example in this lesson.",
@@ -9537,6 +9575,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
           "title": "CPU model, registers and instruction sets",
           "minutes": 18,
           "content": [
+          "OFFICIAL FURTHER READING — Cornell University — Computer Systems Organization course materials: https://www.cs.cornell.edu/courses/cs3410/ Consult the provider's current documentation, confirm version and publication context, and use instructor guidance for practical work. Accessed 17 December 2026.",
             "LEARNING GOAL — Understand the roles of control logic, arithmetic/logic operations, registers and instructions at an introductory architectural level.",
             "WHY THIS MATTERS — Computer architecture describes the organisation and behaviour of processors, memory and input/output. At a simplified level, the CPU fetches an instruction, decodes its meaning and executes the operation. Registers and caches hold nearby working data while RAM and persistent storage serve different roles and speeds.",
             "KEY TERMS — register — small fast storage inside a CPU; instruction set — operations a processor can execute; cache — small fast memory for recently needed data; bus — path carrying data, addresses or control signals; interrupt — signal that requests processor attention. Pause after each term. Explain it in your own words, then connect it to the example in this lesson.",
@@ -9730,6 +9769,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
           "title": "Voltage, current, resistance and units",
           "minutes": 18,
           "content": [
+          "OFFICIAL FURTHER READING — MIT OpenCourseWare — Circuits and Electronics: https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/ Consult the provider's current documentation, confirm version and publication context, and use instructor guidance for practical work. Accessed 17 December 2026.",
             "LEARNING GOAL — Use correct units for volts, amperes and ohms and describe the relationship among voltage, current and resistance in a simple resistive model.",
             "WHY THIS MATTERS — Electronics helps explain how computer systems represent and move electrical signals. Voltage is potential difference, current is charge flow and resistance opposes current. Components work together in circuits, but theoretical diagrams do not replace safe lab practice. Learner activities in this course use diagrams, simulations and approved low-voltage training equipment only.",
             "KEY TERMS — voltage — potential difference between points; current — rate of electrical charge flow; resistance — opposition to current; resistor — component designed to provide resistance; signal — changing quantity carrying information. Pause after each term. Explain it in your own words, then connect it to the example in this lesson.",
@@ -9923,6 +9963,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
           "title": "Network basics and topologies",
           "minutes": 18,
           "content": [
+          "OFFICIAL FURTHER READING — Cisco Networking Academy — Networking courses and learning resources: https://www.netacad.com/courses/networking Consult the provider's current documentation, confirm version and publication context, and use instructor guidance for practical work. Accessed 17 December 2026.",
             "LEARNING GOAL — Distinguish end devices, switches, access points, routers and network links; compare simple star and mesh layouts.",
             "WHY THIS MATTERS — Computer networks connect devices so they can exchange data. A local network links devices nearby; IP addresses identify network interfaces, routers move traffic between networks, DNS helps find services by name and DHCP can assign network settings automatically. Practical troubleshooting tests one layer at a time and respects network ownership and security.",
             "KEY TERMS — LAN — local area network; IP address — logical address used for network communication; DNS — maps names to network destinations; DHCP — service that can assign IP settings; router — forwards traffic between networks. Pause after each term. Explain it in your own words, then connect it to the example in this lesson.",
@@ -10116,6 +10157,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
           "title": "Embedded systems and microcontroller boards",
           "minutes": 18,
           "content": [
+          "OFFICIAL FURTHER READING — Arm Education — Embedded systems learning resources: https://www.arm.com/resources/education Consult the provider's current documentation, confirm version and publication context, and use instructor guidance for practical work. Accessed 17 December 2026.",
             "LEARNING GOAL — Distinguish an embedded controller from a general-purpose computer and recognise processor, memory, pins and peripherals on a conceptual diagram.",
             "WHY THIS MATTERS — An embedded system combines computing and electronics to perform a specific function inside a larger product. A microcontroller commonly integrates a processor, memory and input/output interfaces. Firmware reads sensors, makes decisions and controls outputs. Begin with simulations and instructor-approved low-voltage kits; do not improvise mains-powered or high-energy projects.",
             "KEY TERMS — microcontroller — compact computer for control tasks; firmware — software stored for a device's operation; sensor — component measuring a physical condition; actuator — device that produces a physical action; GPIO — general-purpose digital input/output pin. Pause after each term. Explain it in your own words, then connect it to the example in this lesson.",
@@ -10309,6 +10351,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
           "title": "Python setup, print and variables",
           "minutes": 18,
           "content": [
+          "OFFICIAL FURTHER READING — Python Software Foundation — Python tutorial and documentation: https://docs.python.org/3/tutorial/ Consult the provider's current documentation, confirm version and publication context, and use instructor guidance for practical work. Accessed 17 December 2026.",
             "LEARNING GOAL — Run a small program, display text and store values in meaningful variables; understand that variable names refer to values used by expressions.",
             "WHY THIS MATTERS — Python is a general-purpose programming language used for automation, data processing, learning and prototyping. A program expresses steps that a computer follows. Clear names, small functions, input validation and tests make code easier to understand and correct. Beginners should start with small programs and read errors rather than blindly copying fixes.",
             "KEY TERMS — variable — named reference to a value; data type — kind of value such as number or string; condition — a decision based on a Boolean expression; loop — repeats a block of code; function — reusable named unit of work. Pause after each term. Explain it in your own words, then connect it to the example in this lesson.",
@@ -10502,6 +10545,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
           "title": "Terminal, shell and paths",
           "minutes": 18,
           "content": [
+          "OFFICIAL FURTHER READING — The Linux Foundation — Introduction to Linux: https://training.linuxfoundation.org/training/introduction-to-linux/ Consult the provider's current documentation, confirm version and publication context, and use instructor guidance for practical work. Accessed 17 December 2026.",
             "LEARNING GOAL — Recognise terminal and shell roles and use absolute and relative paths to orient yourself before making changes.",
             "WHY THIS MATTERS — The command line allows users to request file, process and system operations through text commands. Linux is commonly used on servers and development systems. Commands should be understood before running them, particularly when they delete files, change permissions or affect remote systems. Practise in a personal lab or virtual machine, not on systems you do not own or administer.",
             "KEY TERMS — shell — program interpreting commands; working directory — current filesystem location; path — location of a file or directory; permission — rights to read, write or execute; process — running program. Pause after each term. Explain it in your own words, then connect it to the example in this lesson.",
@@ -10695,6 +10739,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
           "title": "Threat models and technician responsibilities",
           "minutes": 18,
           "content": [
+          "OFFICIAL FURTHER READING — CISA — Secure Our World and cybersecurity guidance: https://www.cisa.gov/secure-our-world Consult the provider's current documentation, confirm version and publication context, and use instructor guidance for practical work. Accessed 17 December 2026.",
             "LEARNING GOAL — Identify what must be protected, likely threats, impact and the boundaries of authorised work.",
             "WHY THIS MATTERS — Computer technicians protect devices and accounts by reducing unnecessary access, keeping supported software updated, monitoring indicators and preserving evidence during incidents. Security work must be authorised, documented and proportionate. Do not experiment on third-party systems or use real private data in exercises.",
             "KEY TERMS — hardening — reducing unnecessary attack surface; least privilege — granting only the access required; MFA — multi-factor authentication; indicator — an observable sign that may warrant investigation; incident response — organised handling of a suspected compromise. Pause after each term. Explain it in your own words, then connect it to the example in this lesson.",
@@ -10888,6 +10933,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
           "title": "Requirements and constraints",
           "minutes": 18,
           "content": [
+          "OFFICIAL FURTHER READING — NIST — Engineering and systems assurance resources: https://www.nist.gov/ Consult the provider's current documentation, confirm version and publication context, and use instructor guidance for practical work. Accessed 17 December 2026.",
             "LEARNING GOAL — Separate essential functions from preferences and state measurable performance, size, cost, power and safety constraints.",
             "WHY THIS MATTERS — Computer engineering joins hardware and software to make systems that meet measurable requirements. A good design records its constraints, interfaces, assumptions and risks. Testing compares observed behaviour with acceptance criteria, while a change log explains what was modified and why. Prototypes and simulations help reveal errors before a system is used in the real world.",
             "KEY TERMS — requirement — a condition the design must satisfy; interface — defined connection between components; prototype — early model for learning or testing; acceptance criterion — measurable condition for success; revision log — record of changes and reasons. Pause after each term. Explain it in your own words, then connect it to the example in this lesson.",
@@ -11274,6 +11320,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
           "title": "Power BI workflow and data sources",
           "minutes": 18,
           "content": [
+          "OFFICIAL FURTHER READING — Microsoft Learn — Power BI learning paths: https://learn.microsoft.com/en-us/training/powerplatform/power-bi/ Consult the provider's current documentation, confirm version and publication context, and use instructor guidance for practical work. Accessed 17 December 2026.",
             "LEARNING GOAL — Understand the roles of data import, transformation, modelling, report design and refresh; confirm permission to use each source.",
             "WHY THIS MATTERS — Power BI supports data preparation, modelling, calculation and interactive reporting. A useful dashboard starts with a real question and reliable source data. Relationships, measures, filters and chart choices affect what users see, so totals and definitions must be checked before a report guides decisions.",
             "KEY TERMS — data model — tables and relationships describing information; measure — calculation evaluated in a report context; filter context — the subset of data used for a visual or measure; dashboard — organised view of key indicators; refresh — updating report data from a source. Pause after each term. Explain it in your own words, then connect it to the example in this lesson.",
@@ -11660,6 +11707,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
           "title": "OneDrive, SharePoint and storage locations",
           "minutes": 18,
           "content": [
+          "OFFICIAL FURTHER READING — Microsoft Learn — OneDrive and SharePoint documentation: https://learn.microsoft.com/en-us/sharepoint/ Consult the provider's current documentation, confirm version and publication context, and use instructor guidance for practical work. Accessed 17 December 2026.",
             "LEARNING GOAL — Distinguish personal work storage from an organisation's shared document library and choose the location based on ownership and continuity.",
             "WHY THIS MATTERS — Cloud storage allows authorised people to reach files from different devices, while team sites can organise shared documents and information. Sync is convenient but is not by itself a complete backup strategy. Clear folder structure, restrained sharing, version history and account protection help prevent data loss and accidental disclosure.",
             "KEY TERMS — sync — keeping a local copy aligned with cloud content; shared library — common storage for a team; permission — allowed actions on a resource; version history — earlier saved versions of a file; retention — how long records are kept under policy. Pause after each term. Explain it in your own words, then connect it to the example in this lesson.",
@@ -11853,6 +11901,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
           "title": "Create a PDF from a source document",
           "minutes": 18,
           "content": [
+          "OFFICIAL FURTHER READING — Adobe Acrobat Learn — PDF tools and document workflows: https://helpx.adobe.com/acrobat/tutorials.html Consult the provider's current documentation, confirm version and publication context, and use instructor guidance for practical work. Accessed 17 December 2026.",
             "LEARNING GOAL — Choose export settings appropriate for reading, printing or archiving, and distinguish a text PDF from a scanned image-only document.",
             "WHY THIS MATTERS — PDF is widely used to distribute documents with a stable layout. A good workflow begins with a correct source document, exports to suitable settings and inspects the result. PDFs may contain hidden metadata, comments or sensitive information, and a password or signature workflow should be used according to the organisation's approved process.",
             "KEY TERMS — PDF — portable document format; OCR — technology that recognises text in scanned images; metadata — information about a file beyond visible text; digital signature — electronic evidence connected to a signer or document; redaction — permanent removal of sensitive content from a document. Pause after each term. Explain it in your own words, then connect it to the example in this lesson.",
@@ -12046,6 +12095,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
           "title": "Design purpose, layout and templates",
           "minutes": 18,
           "content": [
+          "OFFICIAL FURTHER READING — Adobe Learn — graphic design and visual communication tutorials: https://www.adobe.com/learn Consult the provider's current documentation, confirm version and publication context, and use instructor guidance for practical work. Accessed 17 December 2026.",
             "LEARNING GOAL — Select a template based on the message and output size, then remove unnecessary elements instead of adding decoration without purpose.",
             "WHY THIS MATTERS — Graphic design tools help arrange text, images, colours and shapes for a clear message. A strong design has one main purpose, readable contrast, consistent alignment and images that are relevant and permitted to use. Canva and image editors differ in features and account terms, but the same design principles apply across tools.",
             "KEY TERMS — canvas — area where design objects are arranged; template — reusable starting layout; layers — ordered visual objects; contrast — difference that helps distinguish content; licence — conditions governing the use of an image or asset. Pause after each term. Explain it in your own words, then connect it to the example in this lesson.",
@@ -12239,6 +12289,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
           "title": "Accounting package workspace and chart of accounts",
           "minutes": 18,
           "content": [
+          "OFFICIAL FURTHER READING — Kenya Revenue Authority — eTIMS and taxpayer education: https://www.kra.go.ke/ Consult the provider's current documentation, confirm version and publication context, and use instructor guidance for practical work. Accessed 17 December 2026.",
             "LEARNING GOAL — Understand the roles of accounts, journals, customers, suppliers and reporting periods without depending on one vendor's screen design.",
             "WHY THIS MATTERS — Accounting software organises financial records, invoices, expenses, payments and reports. Package interfaces differ, but the core controls remain similar: use the correct period and account, keep supporting evidence, reconcile balances and restrict access to authorised users. Practise with fictional data only; real records and payments require the business's approved procedures.",
             "KEY TERMS — chart of accounts — named categories used for accounting entries; invoice — request or record of payment for goods or services; accounts receivable — amounts customers owe; accounts payable — amounts owed to suppliers; reconciliation — comparison of records with an independent statement. Pause after each term. Explain it in your own words, then connect it to the example in this lesson.",
@@ -12432,6 +12483,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
           "title": "CAD workspace, units and drawing setup",
           "minutes": 18,
           "content": [
+          "OFFICIAL FURTHER READING — Autodesk Education — CAD learning resources: https://www.autodesk.com/education/edu-software/overview Consult the provider's current documentation, confirm version and publication context, and use instructor guidance for practical work. Accessed 17 December 2026.",
             "LEARNING GOAL — Choose the correct units, drawing scale, coordinate system and view before creating geometry.",
             "WHY THIS MATTERS — Computer-aided design tools create accurate drawings and models for technical communication. A useful drawing states units, scale, dimensions, views and revision information. A model must be checked against requirements and intended manufacturing or installation constraints; a screen model does not prove a real component is safe or fit for use.",
             "KEY TERMS — geometry — shapes and spatial relationships; dimension — measured size or distance shown on a drawing; constraint — rule limiting geometry or movement; layer — organised drawing category; revision — identified version of a design. Pause after each term. Explain it in your own words, then connect it to the example in this lesson.",
@@ -12612,11 +12664,103 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
       ]
     }
 ];
+// Shared foundation course: common learning skills are taught once as six
+// ordered units. Subject-specific course topics below remain unchanged.
+ACADEMY_COURSES.push({
+  id: "corevia-common-foundations",
+  title: "Core Skills & Common Foundations",
+  category: "Foundational Learning",
+  description: "A single, progressive foundation course covering the transferable skills used across Corevia Academy subjects. Complete the six units in order before moving into specialist subject learning. Existing subject titles and unique topics remain separate and unchanged.",
+  level: "Foundation",
+  priceKsh: 300,
+  published: true,
+  lessons: [
+    { id: "common-foundations-unit-1", title: "Unit 1 — Learning readiness and study habits", minutes: 25, content: [
+      "OUTCOME — Set a clear learning goal, identify what you already know and organise a realistic study plan.",
+      "STUDY — Break a broad goal into small tasks. Identify the resources, time and support needed. Keep a simple progress record and revisit difficult ideas instead of memorising words without understanding.",
+      "WORKED EXAMPLE — To learn a new business or digital skill, define one task you should be able to complete, list the steps, practise with a small example and record what still needs attention.",
+      "PRACTICE — Write one measurable learning goal, divide it into three steps and set a completion check for each step.",
+      "MOVE-ON CHECK — Explain your goal, show your plan and identify one way you will know the task is complete."
+    ]},
+    { id: "common-foundations-unit-2", title: "Unit 2 — Communication and information literacy", minutes: 30, content: [
+      "OUTCOME — Communicate clearly and judge whether information is relevant and trustworthy.",
+      "STUDY — Identify the audience and purpose before writing or speaking. Use clear structure, accurate language and respectful tone. For research, check the author or organisation, date, evidence, purpose and corroboration. Distinguish fact, opinion and assumption.",
+      "WORKED EXAMPLE — Compare two sources making the same claim. Record who published each, when it was published and what evidence supports the claim before using it in a report.",
+      "PRACTICE — Write a short professional message and a source-check note for one factual claim. Include the source, date and reason it is suitable.",
+      "MOVE-ON CHECK — Your message is understandable to its intended audience and your factual claim can be traced to a credible source."
+    ]},
+    { id: "common-foundations-unit-3", title: "Unit 3 — Digital tools, files and data handling", minutes: 35, content: [
+      "OUTCOME — Use everyday digital tools responsibly to create, organise, store and retrieve information.",
+      "STUDY — Choose a suitable tool for the task. Use meaningful file names, predictable folders and appropriate formats. Check calculations and data before relying on them. Protect accounts, use unique passwords and never share PINs or one-time codes.",
+      "WORKED EXAMPLE — Create a simple record in a spreadsheet, label each column, calculate a total with a formula, save the file in a named folder and reopen it to verify the result.",
+      "PRACTICE — Create a small, fictional record, check one result independently, save it and describe the steps another learner would follow to find it.",
+      "MOVE-ON CHECK — Demonstrate the workflow and explain one privacy or security control you used."
+    ]},
+    { id: "common-foundations-unit-4", title: "Unit 4 — Numeracy, reasoning and problem solving", minutes: 35, content: [
+      "OUTCOME — Interpret basic quantities, compare options and explain a reasoned solution.",
+      "STUDY — Identify the question, list known information and units, select a suitable calculation or comparison and check whether the result is plausible. Show working and state assumptions. Do not confuse revenue, profit and cash or treat correlation as proof of cause.",
+      "WORKED EXAMPLE — If an item costs KES 300 and sells for KES 450, the difference before other costs is KES 150. State the units and explain which costs are not included.",
+      "PRACTICE — Solve a short percentage, total or comparison problem using fictional figures. Show each step and verify the answer using a second method where possible.",
+      "MOVE-ON CHECK — Explain the method, include units and identify one assumption or limitation."
+    ]},
+    { id: "common-foundations-unit-5", title: "Unit 5 — Ethics, safety and responsible practice", minutes: 35, content: [
+      "OUTCOME — Recognise responsibilities that apply across study and work, including honesty, privacy, safety and respect for others.",
+      "STUDY — Protect personal and confidential information, obtain permission before sharing another person's material, cite borrowed ideas and follow applicable rules. Keep evidence accurate. Never fabricate records, references, results or qualifications. Ask an authorised person when a decision exceeds your role.",
+      "WORKED EXAMPLE — Before sharing a customer case study, remove unnecessary identifying details, confirm permission and check that the description is accurate and fair.",
+      "PRACTICE — Review a fictional work scenario, identify two risks and write proportionate actions that protect people and preserve an accurate record.",
+      "MOVE-ON CHECK — Justify your decisions and identify when the issue should be escalated."
+    ]},
+    { id: "common-foundations-unit-6", title: "Unit 6 — Integrated application and progression review", minutes: 45, content: [
+      "OUTCOME — Combine the common foundation skills in a complete, clearly documented task and identify the next specialist learning step.",
+      "STUDY — Define a practical problem, check the information available, choose an appropriate method, communicate the result and review quality, ethics and limitations.",
+      "CAPSTONE — Prepare a short portfolio using a fictional or non-sensitive example. Include a goal, source or evidence note, organised digital file or record, visible reasoning, a clear explanation and a reflection on responsible practice.",
+      "QUALITY REVIEW — Check accuracy, completeness, readability, source traceability, file organisation and privacy. Label simulated information clearly; do not present it as real-world evidence.",
+      "PROGRESSION — After completing this shared foundation, select a specialist course. Its original subject-specific lessons, topics, assessments and progression remain distinct.",
+      "COMPLETION CHECK — Submit the portfolio and explain what you learned, what evidence supports your work and which specialist skill you intend to develop next."
+    ]}
+  ],
+  questions: [
+    { id: "common-foundations-q1", prompt: "What makes a learning goal useful?", options: ["It describes a clear outcome and how progress will be checked", "It is as broad as possible", "It avoids deadlines and evidence", "It copies another learner's goal"], answerIndex: 0, explanation: "A clear outcome and check make progress observable and help organise the work." },
+    { id: "common-foundations-q2", prompt: "Which is the strongest way to check an important factual claim?", options: ["Trust the first search result", "Compare credible sources and inspect their evidence and dates", "Choose the most attractive webpage", "Repeat the claim without checking"], answerIndex: 1, explanation: "Source quality, evidence, date and corroboration help establish whether a claim is dependable." },
+    { id: "common-foundations-q3", prompt: "After saving an important file, what should you do?", options: ["Assume it saved correctly", "Delete the original immediately", "Reopen it and confirm the name, location and contents", "Share it publicly"], answerIndex: 2, explanation: "Reopening the file verifies that the intended work was saved in the expected location." },
+    { id: "common-foundations-q4", prompt: "A calculation gives an unexpected result. What is the best response?", options: ["Change the answer until it looks right", "Hide the working", "Check the inputs, units, method and assumptions", "Assume the calculator is always wrong"], answerIndex: 2, explanation: "Checking inputs, units, method and assumptions helps identify errors without concealing them." },
+    { id: "common-foundations-q5", prompt: "What should you do before sharing a customer's identifiable information?", options: ["Post it in a public group", "Check permission, purpose and applicable privacy requirements; minimise the data shared", "Send it to anyone who asks", "Remove the source record"], answerIndex: 1, explanation: "Responsible information handling requires a valid purpose, appropriate permission or legal basis and data minimisation." },
+    { id: "common-foundations-q6", prompt: "What should the final foundation portfolio demonstrate?", options: ["Only that the learner watched the lessons", "A copied answer without explanation", "A real or clearly labelled simulated task with evidence, reasoning, communication and responsible practice", "A claim of professional accreditation"], answerIndex: 2, explanation: "The portfolio should show applied learning and honest evidence; completing this course does not itself confer professional accreditation." }
+  ]
+});
+
 // Keep the original 30 short courses available and add five separately priced
 // progression stages for every subject. Each stage is a distinct enrolment,
 // assessment and completion record.
-ACADEMY_COURSES.push(...buildAcademyPathwayCourses([...ACADEMY_COURSES]));
+ACADEMY_COURSES.push(...buildAcademyPathwayCourses(
+  [...ACADEMY_COURSES].filter((course) => course.id !== "corevia-common-foundations"),
+));
 
 export function findAcademyCourse(courseId: string) {
   return ACADEMY_COURSES.find((course) => course.id === courseId && course.published) ?? null;
+}
+
+
+// Official further-reading references for the first Computer & Digital Skills
+// subjects. These links are starting points for instructor verification, not
+// claims of endorsement or accreditation.
+const COMPUTER_DIGITAL_OFFICIAL_READINGS: Record<string, string> = {
+  "OneNote & Digital Note Organisation": "Microsoft Support — OneNote help and learning: https://support.microsoft.com/en-us/onenote",
+  "Google Workspace: Docs, Sheets, Slides & Drive": "Google Workspace Learning Center — official user guides: https://support.google.com/a/users/",
+  "LibreOffice: Writer, Calc, Impress, Draw & Base": "The Document Foundation — official LibreOffice documentation: https://documentation.libreoffice.org/",
+  "Desktop Publishing, Flyers & Digital Layout": "Canva Design School — design principles and learning resources: https://www.canva.com/designschool/",
+  "Windows Operating System & File Management": "Microsoft Support — Windows help and learning: https://support.microsoft.com/en-us/windows",
+  "Software Installation, Updates & App Management": "Microsoft Support — Windows app and update guidance: https://support.microsoft.com/en-us/windows",
+  "Computer Hardware & System Components": "Cisco Networking Academy — IT Essentials and computer hardware learning: https://www.netacad.com/courses/it-essentials",
+  "Computer Maintenance & IT Support": "CompTIA — A+ certification objectives and support-skills framework: https://www.comptia.org/certifications/a",
+  "Digital Logic & Boolean Design": "All About Circuits — Digital circuits textbook: https://www.allaboutcircuits.com/textbook/digital/",
+  "Computer Architecture & Microprocessors": "Cornell University — Computer Systems Organization course materials: https://www.cs.cornell.edu/courses/cs3410/"
+};
+for (const course of ACADEMY_COURSES) {
+  const reading = COMPUTER_DIGITAL_OFFICIAL_READINGS[course.title];
+  if (!reading || !Array.isArray(course.lessons) || !course.lessons.length) continue;
+  const first = course.lessons[0];
+  if (!first.content.some((item) => item.includes("OFFICIAL FURTHER READING —"))) {
+    first.content.push("OFFICIAL FURTHER READING — " + reading + " Consult the provider's current documentation, check the publication context, and use it alongside instructor guidance. Accessed 17 December 2026.");
+  }
 }

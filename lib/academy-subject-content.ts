@@ -56,8 +56,122 @@ export const FIRST_SIX_SUBJECT_CURRICULA: Record<string, SubjectUnit[]> = {
     {title:"Financial planning and funding choices",outcome:"Prepare a startup budget and cash forecast and compare funding risks.",study:"Estimate setup costs, working capital, recurring expenses and sales timing. Distinguish revenue, profit and cash. Compare owner funding, grants, equity, supplier credit and borrowing.",workedExample:"Model the cash gap when customers pay after 30 days but suppliers require upfront payment.",practical:"Build a 12-month forecast with assumptions, startup budget, cash flow, break-even and downside case.",evidence:"Submit spreadsheet and funding rationale."},
     {title:"Operations, compliance and risk",outcome:"Plan reliable delivery and identify legal, operational and partner risks.",study:"Map procurement, inventory, delivery, quality and support. Check contracts, licensing, tax, consumer rights, employment and data protection using official guidance. Assess supplier continuity.",workedExample:"Evaluate the risk of depending on one supplier and propose quality, payment and continuity controls.",practical:"Create operations manual, supplier scorecard, compliance checklist and risk treatment plan.",evidence:"Submit process documents and official sources consulted."},
     {title:"Integrated business plan and execution roadmap",outcome:"Present a coherent plan with evidence, financial logic, risks and milestones.",study:"Integrate validated need, model, market, marketing, operations, management, forecasts and risk. Distinguish evidence from projections and explain funding use.",workedExample:"Identify unsupported growth assumptions in a plan and revise it into base, upside and downside cases.",practical:"Produce a plan with executive summary, evidence appendix, financial model, risk register and milestones.",evidence:"Submit the plan and concise presentation defending assumptions and execution."}
-  ]
+  ],
+  "computer-office-skills": [
+    {title:"Microsoft 365 workspace, accounts and safe setup",outcome:"Identify the main Microsoft 365 apps and prepare a secure, accessible workspace for a defined task.",study:"Distinguish desktop, web and mobile app experiences. Identify Word, Excel, PowerPoint, Outlook, Access, Teams, OneDrive, SharePoint, Forms, Project and Visio by their core purposes. Explain organisational accounts, licensing, updates, multifactor authentication, recovery options and approved sign-in methods. Never share passwords or verification codes.",workedExample:"A small organisation is onboarding a staff member who needs email, shared documents and online meetings. Map the required apps, account checks, device readiness and support escalation without assuming every app is included in every licence.",practical:"Create a Microsoft 365 app-purpose map and a safe onboarding checklist using a training account or screenshots containing no personal information.",evidence:"Submit the app map, setup checklist and an explanation of account-security and licensing assumptions."},
+    {title:"Word documents, styles and accessible page design",outcome:"Create a structured Word document using styles, layout controls and basic accessibility checks.",study:"Use headings, paragraphs, lists, tables, page breaks, headers, footers, page numbers, captions and references. Explain why semantic heading styles improve navigation and assistive-technology use. Compare DOCX and PDF for editing, distribution and preservation. Review spelling, document properties and sharing permissions before release.",workedExample:"Convert unstructured meeting notes into a clear report with a title, numbered sections, an action table, page numbers and a descriptive filename.",practical:"Produce a two-page report with a consistent style hierarchy, accessible table, page numbering and checked PDF export. Reopen both files to confirm layout.",evidence:"Submit the editable document, exported PDF and a checklist covering structure, readability, accessibility and version control."},
+    {title:"Excel workbooks, formulas and data quality",outcome:"Build a reliable spreadsheet with formulas, validation, filters and a clearly labelled chart.",study:"Distinguish cells, ranges, worksheets and workbooks. Practise relative and absolute references, SUM, AVERAGE, IF, sorting, filtering, tables, data validation and charts. Explain common formula errors, duplicate records, missing values and the importance of checking totals against source records. A spreadsheet is not a substitute for controlled financial approval.",workedExample:"A shop records quantities, unit prices and expenses. Build a sample worksheet that calculates line totals and a grand total, then test blank, zero and unexpected inputs.",practical:"Create a workbook from synthetic data with labelled inputs, protected formula cells, validation, filters and one chart. Recalculate selected results independently.",evidence:"Submit the workbook, formula notes, test cases and a short data-quality review."},
+    {title:"PowerPoint presentations and professional communication",outcome:"Design a concise presentation that communicates a supported message to a defined audience.",study:"Plan a narrative with purpose, audience, key message and evidence. Use layouts, themes, readable typography, meaningful visuals, chart labels, speaker notes and accessible contrast. Avoid overcrowded slides and decorative graphics that obscure evidence. Check claims and cite data sources.",workedExample:"Turn a short project report into a six-slide briefing with an opening purpose, evidence, options, recommendation, risks and next steps.",practical:"Create a presentation for a specified audience, add speaker notes and source attributions, then review it in slide-show mode and export a PDF copy.",evidence:"Submit the presentation, PDF export and a slide-by-slide accuracy and accessibility checklist."},
+    {title:"Outlook, Teams and collaborative work practices",outcome:"Use email, calendars and Teams collaboration features with appropriate communication and access controls.",study:"Write clear email subjects and messages, manage recipients and attachments, schedule calendar events and distinguish required from optional attendees. In Teams, understand channels, meetings, chat, shared files and follow-up tasks. Check external sharing, meeting access, retention expectations and organisational policies before distributing information.",workedExample:"Coordinate a team meeting with an agenda, pre-reading, appropriate attendees, a shared action list and a follow-up message that avoids exposing confidential recipients.",practical:"Prepare a professional email, calendar invitation, meeting agenda and action register using synthetic names and non-sensitive files. Verify sharing permissions.",evidence:"Submit the communication pack, meeting record and a permissions/privacy check."},
+    {title:"OneDrive, SharePoint and integrated Microsoft 365 workflow",outcome:"Organise and share files using cloud storage, team libraries, permissions and version recovery.",study:"Distinguish personal OneDrive storage from SharePoint team sites and document libraries. Study synchronisation, sharing links, least-privilege permissions, version history, recycle-bin recovery and retention. Explain why synchronisation is not an independent backup. Connect Word, Excel and PowerPoint co-authoring to controlled team workflows; identify when Access, Forms, Project or Visio may be appropriate and when specialist training is required.",workedExample:"A project team needs a shared document library with restricted finance records, collaborative working files and a recoverable approved report. Design folders, permissions, naming, versioning and a recovery test.",practical:"Using synthetic files, create a folder/library plan, permission matrix, version-history test and recovery procedure. Finish with an integrated Word, Excel and PowerPoint work package.",evidence:"Submit the workflow diagram, permission matrix, file plan, recovery record and reflection on security, governance and limitations."}
+  ],
 };
+
+
+type ProgrammeStageExtension = [string, string, string, string, string];
+
+// Stage extensions are deliberately authored for this subject and unit. They
+// supplement the common subject foundation with progressively distinct work;
+// they do not imply external accreditation or academic sign-off.
+const DIGITAL_FOUNDATIONS_STAGE_EXTENSIONS: ProgrammeStageExtension[] = [
+  [
+    "CERTIFICATE PRACTICE — Follow a supplied device-readiness checklist on a training device. Identify the operating system, available storage, update status and one accessibility setting. Record each check in plain language and ask for help before changing an unfamiliar security setting.",
+    "DIPLOMA PRACTICE — Compare three device configurations against a documented user brief. Build a weighted decision matrix, verify compatibility and support-life claims from manufacturer documentation, then explain the trade-offs and total-cost assumptions.",
+    "DEGREE ANALYSIS — Evaluate how device architecture, operating-system support, accessibility, energy use and lifecycle costs affect a defined organisational deployment. State evaluation criteria, compare evidence and justify a procurement recommendation with limitations.",
+    "MASTERS DESIGN — Design a device and endpoint-management strategy for a mixed-device organisation. Analyse identity, patching, configuration, accessibility, asset lifecycle, support capacity and threat exposure; define measurable service and risk indicators.",
+    "DOCTORAL RESEARCH PREPARATION — Formulate a researchable question about device access, usability, lifecycle or digital inclusion. Critically map relevant literature, identify a defensible gap, propose an ethical comparative method and specify reproducibility and limitations."
+  ],
+  [
+    "CERTIFICATE PRACTICE — Create a clearly named project folder, save three sample files in suitable subfolders and reopen one file to confirm its location. Explain why synchronisation alone is not a tested backup.",
+    "DIPLOMA PRACTICE — Design a shared team folder structure with naming, versioning and permission rules. Test retrieval and recovery using synthetic files; document a mistaken deletion scenario and the restoration steps.",
+    "DEGREE ANALYSIS — Compare local, removable and cloud storage for a defined workflow using availability, confidentiality, integrity, recovery objectives, cost and jurisdiction as criteria. Defend a storage and backup design.",
+    "MASTERS DESIGN — Develop an information-management architecture covering classification, retention, least-privilege access, version control, backup isolation, restoration testing and incident response. Define governance ownership and measurable recovery objectives.",
+    "DOCTORAL RESEARCH PREPARATION — Develop a research protocol for evaluating file-management or backup practices. Define observable outcomes, sampling, privacy safeguards, reproducible procedures and threats to validity; distinguish empirical findings from proposed hypotheses."
+  ],
+  [
+    "CERTIFICATE PRACTICE — Research one everyday question using an official source and a second independent source. Record the author or organisation, date, URL and one reason the information is trustworthy.",
+    "DIPLOMA PRACTICE — Produce a source-evaluation log for a practical decision. Compare at least three sources for authority, currency, evidence, purpose and corroboration; explain why one source is unsuitable.",
+    "DEGREE ANALYSIS — Conduct a structured evidence review on a focused digital topic. Define inclusion criteria, distinguish primary from secondary sources, compare conflicting claims and identify gaps before drawing a conclusion.",
+    "MASTERS DESIGN — Design and execute a transparent literature-search strategy. Document databases or repositories searched, search strings, inclusion/exclusion criteria, evidence quality and synthesis method; discuss bias and reproducibility.",
+    "DOCTORAL RESEARCH PREPARATION — Build a critical literature map around a precise research question. Identify competing schools of thought, methodological weaknesses and an original research gap; propose a defensible method for testing the gap without overstating novelty."
+  ],
+  [
+    "CERTIFICATE PRACTICE — Write a clear professional email with a useful subject, greeting, concise request and appropriate closing. Check readability and remove unnecessary personal information before sharing.",
+    "DIPLOMA PRACTICE — Prepare an accessible meeting pack containing an agenda, action log and shared document. Set appropriate permissions and test access with a non-sensitive training account.",
+    "DEGREE ANALYSIS — Evaluate a digital communication workflow for audience, accessibility, privacy, recordkeeping and effectiveness. Use explicit criteria and evidence to recommend improvements.",
+    "MASTERS DESIGN — Design an inclusive communication and collaboration standard for a distributed team. Specify accessible formats, records management, permission governance, escalation routes and outcome measures.",
+    "DOCTORAL RESEARCH PREPARATION — Propose an ethical study of digital communication accessibility or collaboration. Define constructs, consent, data minimisation, participant protections, analysis approach and limits on generalisation."
+  ],
+  [
+    "CERTIFICATE PRACTICE — Identify warning signs in a sample phishing message. Do not open its links or attachments; explain how to verify the request through a separately obtained official contact channel.",
+    "DIPLOMA PRACTICE — Complete a safe security review of a demonstration account. Document authentication, recovery options, application permissions and incident-reporting steps without collecting passwords or recovery codes.",
+    "DEGREE ANALYSIS — Assess a fictional digital-service threat scenario. Identify assets, threat actors, attack paths and likely impacts; prioritise proportionate controls and explain residual risk.",
+    "MASTERS DESIGN — Develop an organisational security and privacy improvement plan using risk ownership, identity controls, staff awareness, incident response, supplier review and assurance metrics. Map controls to a recognised framework only after consulting its official current documentation.",
+    "DOCTORAL RESEARCH PREPARATION — Formulate an ethically acceptable research question about user security behaviour or privacy controls. Review relevant evidence, avoid collecting credentials or exploitable details, and design consent, minimisation and responsible disclosure safeguards."
+  ],
+  [
+    "CERTIFICATE PRACTICE — Complete a small information task from planning through saving, source checking and safe sharing. Submit the final file, folder map and a short reflection on one check that prevented an error.",
+    "DIPLOMA PRACTICE — Deliver an end-to-end digital work package for a fictional community organisation. Include requirements, source log, accessible artefact, file structure, permission test, backup evidence and a documented quality review.",
+    "DEGREE ANALYSIS — Evaluate a complete digital workflow against user needs, reliability, accessibility, privacy, security and cost. Compare alternative designs and defend recommendations using traceable evidence.",
+    "MASTERS DESIGN — Produce an implementation-ready digital operations blueprint with governance, architecture, risk register, adoption plan, service indicators, evaluation method and contingency arrangements. Critically assess trade-offs and organisational impact.",
+    "DOCTORAL RESEARCH PREPARATION — Prepare a thesis-style research proposal arising from the integrated workflow. Include a literature-grounded problem statement, research questions, conceptual framing, method, ethics, analysis plan, expected contribution and explicit limitations; do not claim results before collecting evidence."
+  ]
+];
+
+
+ 
+// Distinct applied learning for Computer Basics & Microsoft 365. Each unit
+// progresses from guided operation to evaluation, governance and research.
+const COMPUTER_OFFICE_STAGE_EXTENSIONS: ProgrammeStageExtension[] = [
+  [
+    "CERTIFICATE PRACTICE — Identify the Windows desktop, taskbar, settings and common file locations on a training device. Open and close an application safely and record the steps.",
+    "DIPLOMA PRACTICE — Compare device and operating-system requirements for a small office, checking current vendor specifications, support dates, accessibility and total cost.",
+    "DEGREE ANALYSIS — Evaluate endpoint choices for a defined organisation using compatibility, security, support lifecycle, user needs and operational cost; justify a recommendation.",
+    "MASTERS DESIGN — Design an endpoint-management standard covering configuration baselines, identity, patching, asset inventory, accessibility and exception governance.",
+    "DOCTORAL RESEARCH PREPARATION — Develop an ethical research proposal on office-device usability or access, defining constructs, sampling, measures, privacy safeguards and limitations."
+  ],
+  [
+    "CERTIFICATE PRACTICE — Create a folder structure, save a Word document with a clear filename and reopen it to verify the saved copy.",
+    "DIPLOMA PRACTICE — Produce a Word report using styles, headings, page numbers, tables and references; test accessibility and exported PDF layout.",
+    "DEGREE ANALYSIS — Compare document-production workflows for accessibility, version control, collaboration, records retention and quality assurance.",
+    "MASTERS DESIGN — Create an organisation-wide document governance standard covering templates, metadata, permissions, retention, accessibility and approval workflows.",
+    "DOCTORAL RESEARCH PREPARATION — Propose a reproducible study of document accessibility or collaboration, including an evaluation rubric, participant consent and analysis plan."
+  ],
+  [
+    "CERTIFICATE PRACTICE — Enter a small sample table in Excel, use SUM and AVERAGE, and check one result manually.",
+    "DIPLOMA PRACTICE — Build a workbook with validated inputs, formulas, relative and absolute references, filters and a labelled chart; test edge cases.",
+    "DEGREE ANALYSIS — Evaluate a spreadsheet model for accuracy, assumptions, formula integrity, sensitivity and decision-use limitations.",
+    "MASTERS DESIGN — Design spreadsheet governance with protected ranges, input validation, change control, reconciliation, access rules and independent review.",
+    "DOCTORAL RESEARCH PREPARATION — Design a study evaluating spreadsheet error or decision quality, specifying sampling, reproducible test cases and ethical data handling."
+  ],
+  [
+    "CERTIFICATE PRACTICE — Create a short PowerPoint presentation with a clear title, readable slides, meaningful visuals and speaker notes.",
+    "DIPLOMA PRACTICE — Deliver a structured presentation using consistent layouts, accessible contrast, chart labels and a clear narrative for a defined audience.",
+    "DEGREE ANALYSIS — Evaluate alternative communication formats against audience needs, accessibility, evidence quality and information density.",
+    "MASTERS DESIGN — Develop a communication standard for organisational presentations, including accessible templates, review, data visualisation and records management.",
+    "DOCTORAL RESEARCH PREPARATION — Propose a research design testing how presentation choices affect comprehension, with defined measures and participant protections."
+  ],
+  [
+    "CERTIFICATE PRACTICE — Draft a professional Outlook email, identify recipients carefully and attach a non-sensitive practice file.",
+    "DIPLOMA PRACTICE — Organise a Teams meeting with agenda, roles, shared files and follow-up actions; check permissions before sharing.",
+    "DEGREE ANALYSIS — Assess collaboration workflows for privacy, accessibility, records, identity assurance and continuity across email and Teams.",
+    "MASTERS DESIGN — Design collaboration governance covering external sharing, retention, meeting controls, incident escalation and lifecycle access reviews.",
+    "DOCTORAL RESEARCH PREPARATION — Prepare an ethical study of digital collaboration practices, including consent, data minimisation, confidentiality and reproducibility."
+  ],
+  [
+    "CERTIFICATE PRACTICE — Complete a small integrated task: create a document, calculate a total in a workbook, prepare a slide and save files in a named folder.",
+    "DIPLOMA PRACTICE — Deliver an office work package using Word, Excel, PowerPoint, Outlook and OneDrive; include a checklist, version history and permission test.",
+    "DEGREE ANALYSIS — Evaluate an end-to-end office workflow for reliability, accessibility, data quality, security and measurable user outcomes.",
+    "MASTERS DESIGN — Produce an implementation blueprint for Microsoft 365 adoption with licensing assumptions, identity, governance, migration, training, support and risk controls.",
+    "DOCTORAL RESEARCH PREPARATION — Develop a thesis-style proposal on productivity or inclusion in office-software workflows, distinguishing hypotheses from evidence and specifying methods and ethics."
+  ]
+];
+
+export function getSubjectStageExtension(subjectId: string, unitIndex: number, stageIndex: number): string | undefined {
+  if (subjectId === "digital-foundations") return DIGITAL_FOUNDATIONS_STAGE_EXTENSIONS[unitIndex]?.[stageIndex];
+  if (subjectId === "computer-office-skills") return COMPUTER_OFFICE_STAGE_EXTENSIONS[unitIndex]?.[stageIndex];
+  return undefined;
+}
 
 export function getSubjectCurriculum(subjectId: string): SubjectUnit[] | undefined {
   return FIRST_SIX_SUBJECT_CURRICULA[subjectId];

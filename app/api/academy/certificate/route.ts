@@ -4,7 +4,7 @@ import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getAcademyUser } from "@/lib/academy-auth";
-import { findAcademyCourse } from "@/lib/academy-catalog";
+import { getComputerDigitalLearningEnrollment, getComputerDigitalProgrammeCourse } from "@/lib/academy-programme-access";
 
 export const runtime = "nodejs";
 const VERIFY = "https://network.coreviaholdingltd.com/academy/verify";
@@ -38,13 +38,14 @@ export async function GET(request: Request) {
 
     const params = new URL(request.url).searchParams;
     const courseId = params.get("courseId") ?? "";
-    const course = findAcademyCourse(courseId);
+    const course = getComputerDigitalProgrammeCourse(courseId);
     if (!course || !course.published) return NextResponse.json({ error: "Course not found." }, { status: 404 });
 
-    const enrollment = await prisma.academyEnrollment.findUnique({
-      where: { userId_courseId: { userId: user.id, courseId } },
+    const access = await getComputerDigitalLearningEnrollment(user.id, courseId);
+    const enrollment = access ? await prisma.academyEnrollment.findUnique({
+      where: { id: access.id },
       include: { completion: true, user: { select: { name: true } } },
-    });
+    }) : null;
 
     if (!enrollment || enrollment.status !== "COMPLETED" || !enrollment.completion) {
       return NextResponse.json({ error: "Complete all lessons, pass the knowledge assessment and receive practical project approval before downloading your certificate." }, { status: 403 });

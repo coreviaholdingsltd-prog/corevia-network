@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getAcademyUser } from "@/lib/academy-auth";
-import { getAcademyCourseForLearning, isRetiredDuplicateAcademyCourse } from "@/lib/academy-catalog-policy";
+import { isRetiredDuplicateAcademyCourse } from "@/lib/academy-catalog-policy";
+import { getComputerDigitalLearningEnrollment, getComputerDigitalProgrammeCourse } from "@/lib/academy-programme-access";
 
 export const runtime = "nodejs";
 
@@ -24,7 +25,7 @@ export async function GET() {
       submissions: submissions.map((item) => ({
         id: item.id,
         courseId: item.courseId,
-        courseTitle: getAcademyCourseForLearning(item.courseId)?.title ?? item.courseId,
+        courseTitle: getComputerDigitalProgrammeCourse(item.courseId)?.title ?? item.courseId,
         projectTitle: item.projectTitle,
         status: item.status,
         submittedAt: item.submittedAt,
@@ -55,7 +56,7 @@ export async function POST(request: Request) {
     if (!body || typeof body !== "object") return NextResponse.json({ error: "Invalid project submission." }, { status: 400 });
 
     const courseId = text(body.courseId, 120);
-    const course = getAcademyCourseForLearning(courseId);
+    const course = getComputerDigitalProgrammeCourse(courseId);
     if (!course || !course.published || isRetiredDuplicateAcademyCourse(courseId)) return NextResponse.json({ error: "Published course not found." }, { status: 404 });
 
     const projectTitle = text(body.projectTitle, 180);
@@ -74,10 +75,11 @@ export async function POST(request: Request) {
     }
     if (!originalityConfirmed) return NextResponse.json({ error: "Confirm that the submission is your own work and that all external material is acknowledged." }, { status: 400 });
 
-    const enrollment = await prisma.academyEnrollment.findUnique({
-      where: { userId_courseId: { userId: user.id, courseId } },
+    const access = await getComputerDigitalLearningEnrollment(user.id, courseId);
+    const enrollment = access ? await prisma.academyEnrollment.findUnique({
+      where: { id: access.id },
       include: { lessonProgress: true, attempts: { orderBy: { createdAt: "desc" }, take: 1 } },
-    });
+    }) : null;
     if (!enrollment || !["ACTIVE", "COMPLETED"].includes(enrollment.status)) {
       return NextResponse.json({ error: "An active course enrolment is required before project submission." }, { status: 403 });
     }

@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { COMPUTER_DIGITAL_PROGRAMME, isComputerDigitalProgrammeCourse } from "@/lib/academy-programme-catalog";
 
 type Lesson = {
   id: string;
@@ -72,6 +73,16 @@ completedLessons: number;
   completion: Completion;
 };
 
+type ParentProgrammeSummary = {
+  programmeId: string;
+  stageCount: number;
+  completedStageCount: number;
+  activeStageCount: number;
+  totalLessons: number;
+  completedLessons: number;
+  progressPercent: number;
+};
+
 type AssessmentResult = {
   courseId: string;
   score: number;
@@ -107,7 +118,8 @@ export default function AcademyPage() {
     : "";
 
   const [courses, setCourses] = useState<Course[]>([]);
-  const [catalogFilter, setCatalogFilter] = useState<"programmes" | "short" | "all">("programmes");
+  const [programmeSummaries, setProgrammeSummaries] = useState<Record<string, ParentProgrammeSummary>>({});
+  const [catalogFilter] = useState<"programmes" | "short" | "all">("programmes");
   const [searchQuery, setSearchQuery] = useState("");
   const [memberName, setMemberName] = useState("Corevia member");
   const [loading, setLoading] = useState(true);
@@ -115,6 +127,7 @@ export default function AcademyPage() {
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [pendingPaymentReference, setPendingPaymentReference] = useState("");
+  const [pendingProgrammePaymentReference, setPendingProgrammePaymentReference] = useState("");
   const [verifyingPayment, setVerifyingPayment] = useState(false);
   const [working, setWorking] = useState("");
   const [expandedCourse, setExpandedCourse] = useState(routeCourseId);
@@ -146,6 +159,27 @@ export default function AcademyPage() {
       setAuthRequired(false);
       setMemberName(result.user?.name || "Corevia member");
       setCourses(result.courses || []);
+
+      // Parent progress is a read-only roll-up of existing topic-stage records.
+      // It never creates or changes enrolments, payments, lesson progress or certificates.
+      try {
+        const programmeResponse = await fetch("/api/academy/programmes", {
+          cache: "no-store",
+        });
+        if (programmeResponse.ok) {
+          const programmeResult = await programmeResponse.json();
+          const summaries = Array.isArray(programmeResult.programmes)
+            ? programmeResult.programmes as ParentProgrammeSummary[]
+            : [];
+          setProgrammeSummaries(
+            Object.fromEntries(summaries.map((summary) => [summary.programmeId, summary])),
+          );
+        } else {
+          setProgrammeSummaries({});
+        }
+      } catch {
+        setProgrammeSummaries({});
+      }
     } catch (issue) {
       setError(
         issue instanceof Error
@@ -194,17 +228,84 @@ export default function AcademyPage() {
     }
   }, [loadCourses]);
 
+  const verifyAcademyProgrammePayment = useCallback(async (reference: string) => {
+    setPendingProgrammePaymentReference(reference);
+    setVerifyingPayment(true);
+    setNotice("Confirming your Computer & Digital Skills package payment...");
+    setError("");
+    try {
+      const response = await fetch("/api/academy/programmes/payments/verify", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ reference }),
+        cache: "no-store",
+      });
+      const result = await response.json();
+      if (!response.ok) {
+        if (result.paymentStatus === "FAILED") setPendingProgrammePaymentReference("");
+        throw new Error(result.error || "Package payment verification failed.");
+      }
+      setNotice(result.message || "Package payment confirmed. Your programme access is ready.");
+      setError("");
+      setPendingProgrammePaymentReference("");
+      window.history.replaceState({}, "", "/academy");
+      await loadCourses();
+    } catch (issue) {
+      setError(issue instanceof Error
+        ? `${issue.message} Keep this reference and retry verification. Do not pay again until its status is confirmed.`
+        : "Unable to confirm package payment. Retry verification before paying again.");
+      setNotice("");
+      setPendingProgrammePaymentReference(reference);
+    } finally {
+      setVerifyingPayment(false);
+    }
+  }, [loadCourses]);
+
   useEffect(() => {
-    const reference = new URLSearchParams(window.location.search).get("payment");
+    const params = new URLSearchParams(window.location.search);
+    const programmeReference = params.get("programmePayment");
+    const courseReference = params.get("payment");
     const task = window.setTimeout(() => {
-      if (reference) {
-        void verifyAcademyPayment(reference);
+      if (programmeReference) {
+        void verifyAcademyProgrammePayment(programmeReference);
+      } else if (courseReference) {
+        void verifyAcademyPayment(courseReference);
       } else {
         void loadCourses();
       }
     }, 0);
     return () => window.clearTimeout(task);
-  }, [loadCourses, verifyAcademyPayment]);
+  }, [loadCourses, verifyAcademyPayment, verifyAcademyProgrammePayment]);
+
+  async function enrollComputerDigitalPackage() {
+    setWorking("computer-digital");
+    setError("");
+    setNotice("");
+    try {
+      const response = await fetch("/api/academy/programmes/enroll", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ programmeId: COMPUTER_DIGITAL_PROGRAMME.id }),
+      });
+      const result = await response.json();
+      if (!response.ok) {
+        if (typeof result.reference === "string" && result.reference.trim()) {
+          setPendingProgrammePaymentReference(result.reference);
+        }
+        throw new Error(result.error || "Package enrolment is not available.");
+      }
+      if (result.authorizationUrl) {
+        window.location.assign(result.authorizationUrl);
+        return;
+      }
+      setNotice(result.message || "Computer & Digital Skills package enrolment is active.");
+      await loadCourses();
+    } catch (issue) {
+      setError(issue instanceof Error ? issue.message : "Unable to start package enrolment.");
+    } finally {
+      setWorking("");
+    }
+  }
 
   async function enroll(course: Course) {
     setWorking(course.id);
@@ -350,37 +451,30 @@ export default function AcademyPage() {
 
   const normalizedSearch = searchQuery.trim().toLocaleLowerCase();
   const visibleCourses = courses.filter((course) => {
-    const matchesType = catalogFilter === "all" ||
-      (catalogFilter === "programmes" ? course.isProgrammeStage : !course.isProgrammeStage);
-    const matchesSearch = !normalizedSearch ||
+    const matchesType =
+      catalogFilter === "all" ||
+      (catalogFilter === "programmes" ? true : !course.isProgrammeStage);
+    const matchesSearch =
+      !normalizedSearch ||
       [course.title, course.category, course.description, course.programmeLevel ?? ""]
         .some((value) => value.toLocaleLowerCase().includes(normalizedSearch));
     return matchesType && matchesSearch;
   });
-
-  const programmeShelves = Array.from(
-    visibleCourses.filter((course) => course.isProgrammeStage).reduce((groups, course) => {
-      const key = course.pathwayId || course.title.split(" — ")[0] || course.id;
-      const group = groups.get(key) || { id: key, title: course.title.split(" — ")[0], courses: [] as Course[] };
-      group.courses.push(course);
-      groups.set(key, group);
-      return groups;
-    }, new Map<string, { id: string; title: string; courses: Course[] }>() ).values(),
-  ).map((shelf) => ({ ...shelf, courses: shelf.courses.sort((a, b) => (a.programmeOrder ?? 99) - (b.programmeOrder ?? 99)) }))
-    .sort((a, b) => a.title.localeCompare(b.title));
 
   const shortCourseMegaGroups = Array.from(
     visibleCourses.filter((course) => !course.isProgrammeStage).reduce((groups, course) => {
       const searchable = `${course.id} ${course.title} ${course.category} ${course.description}`.toLocaleLowerCase();
       let group = { id: "general", title: "General Skills", description: "A collection of related practical short courses." };
 
-      if (/business|entrepreneur|financial|accounting|e-commerce|ecommerce|project management|procurement|supply chain/.test(searchable)) {
+      if (/agriculture|farming|agribusiness/.test(searchable)) {
+        group = { id: "agriculture", title: "Agriculture & Agribusiness", description: "Explore farming, agricultural practice and enterprise." };
+      } else if (/business|entrepreneur|financial|accounting|e-commerce|ecommerce|project management|procurement|supply chain/.test(searchable)) {
         group = { id: "business-enterprise", title: "Business & Enterprise", description: "Build business, money-management, enterprise and operational skills in one learning collection." };
       } else if (/computer|digital|ict|office|spreadsheet|data analysis|cyber|online safety|internet|web development|programming|artificial intelligence|\bai\b|social media|digital marketing/.test(searchable)) {
         group = { id: "computer-digital", title: "Computer & Digital Skills", description: "Learn computer basics, office tools, spreadsheets, internet safety, AI, programming and digital work through one collection." };
       } else if (/leadership|communication|freelanc|career|professional|workplace/.test(searchable)) {
         group = { id: "career-professional", title: "Career & Professional Skills", description: "Develop communication, leadership and practical career skills." };
-      } else if (/literacy|numeracy|mathematics|english|study skills|science|social studies|citizenship/.test(searchable)) {
+      } else if (/literacy|numeracy|mathematics|english|study skills|research methods|critical thinking|common foundations|science|social studies|citizenship/.test(searchable)) {
         group = { id: "foundational-learning", title: "Foundational Learning", description: "Strengthen essential reading, numeracy, communication and general learning skills." };
       } else if (/agriculture|farming|agribusiness/.test(searchable)) {
         group = { id: "agriculture", title: "Agriculture & Agribusiness", description: "Explore farming, agricultural practice and enterprise." };
@@ -388,7 +482,7 @@ export default function AcademyPage() {
         group = { id: "technical", title: "Technical Skills", description: "Explore practical technical knowledge and safety awareness." };
       } else {
         const category = course.category || "General";
-        group = { id: `category-${category.toLocaleLowerCase().replace(/[^a-z0-9]+/g, "-")}`, title: `${category}`, description: `Related short courses in ${category.toLocaleLowerCase()}.` };
+        group = { id: `category-${category.toLocaleLowerCase().replace(/[^a-z0-9]+/g, "-")}`, title: category, description: `Related short courses in ${category.toLocaleLowerCase()}.` };
       }
 
       const existing = groups.get(group.id) || { ...group, courses: [] as Course[] };
@@ -399,14 +493,85 @@ export default function AcademyPage() {
   ).map((group) => ({ ...group, courses: group.courses.sort((a, b) => a.title.localeCompare(b.title)) }))
     .sort((a, b) => a.title.localeCompare(b.title));
 
-  const visibleCatalogueCount = catalogFilter === "programmes"
-    ? programmeShelves.length
-    : catalogFilter === "short"
-      ? shortCourseMegaGroups.length
-      : programmeShelves.length + shortCourseMegaGroups.length;
+  const parentProgrammeFor = (course: Course) => {
+    const searchable = `${course.id} ${course.title} ${course.category} ${course.description}`.toLocaleLowerCase();
+    const category = course.category.trim().toLocaleLowerCase();
+    // The explicit topic-ID map overrides broad or stale source categories.
+    if (isComputerDigitalProgrammeCourse(course.id, course.pathwayId)) {
+      return { id: "computer-digital", title: "Computer & Digital Skills", description: "One connected learning programme, with computer, software and digital-work short courses organised as topics." };
+    }
+    // Agriculture is a dedicated parent shelf; subject meaning overrides a stale broad category.
+    if (/agriculture|farming|agribusiness/.test(searchable)) {
+      return { id: "agriculture", title: "Agriculture & Agribusiness", description: "Agriculture, farming and agribusiness topics." };
+    }
+    // Preserve an explicitly assigned catalogue category before using title keywords.
+    // This prevents "AI Literacy" and "Financial Literacy" being misrouted by "literacy",
+    // and keeps "Foundational English Communication" out of the careers shelf.
+    if (category === "computer & digital skills") {
+      return { id: "computer-digital", title: "Computer & Digital Skills", description: "One connected learning programme, with computer, software and digital-work short courses organised as topics." };
+    }
+    if (category === "business & enterprise") {
+      return { id: "business-enterprise", title: "Business & Enterprise", description: "Business, finance, enterprise and operational skills." };
+    }
+    if (category === "career & professional skills") {
+      return { id: "career-professional", title: "Career & Professional Skills", description: "Communication, leadership and practical career skills." };
+    }
+    if (category === "foundational learning") {
+      return { id: "foundational-learning", title: "Foundational Learning", description: "Reading, numeracy, communication and general learning skills." };
+    }
+    if (category === "agriculture & agribusiness") {
+      return { id: "agriculture", title: "Agriculture & Agribusiness", description: "Agriculture, farming and agribusiness topics." };
+    }
+    if (category === "technical skills") {
+      return { id: "technical", title: "Technical Skills", description: "Applied technical knowledge, engineering and safety topics." };
+    }
+    // Resolve the few legacy "General Skills" entries by their subject meaning.
+    if (/agriculture|farming|agribusiness/.test(searchable)) {
+      return { id: "agriculture", title: "Agriculture & Agribusiness", description: "Agriculture, farming and agribusiness topics." };
+    }
+    if (/literacy|numeracy|mathematics|english|study skills|research methods|critical thinking|common foundations|foundational|science|social studies|citizenship/.test(searchable)) {
+      return { id: "foundational-learning", title: "Foundational Learning", description: "Reading, numeracy, communication and general learning skills." };
+    }
+    if (/leadership|communication|freelanc|career|professional|workplace/.test(searchable)) {
+      return { id: "career-professional", title: "Career & Professional Skills", description: "Communication, leadership and practical career skills." };
+    }
+    if (/business|entrepreneur|financial|accounting|e-commerce|ecommerce|project management|procurement|supply chain/.test(searchable)) {
+      return { id: "business-enterprise", title: "Business & Enterprise", description: "Business, finance, enterprise and operational skills." };
+    }
+    if (/computer|digital|ict|office|spreadsheet|data analysis|cyber|online safety|internet|web development|programming|artificial intelligence|\\bai\\b|social media|digital marketing|linux|command line|windows|operating system|software installation|app management|file management|graphic design|canva|pdf|cloud storage|microsoft 365|google workspace|libreoffice/.test(searchable)) {
+      return { id: "computer-digital", title: "Computer & Digital Skills", description: "One connected learning programme, with computer, software and digital-work short courses organised as topics." };
+    }
+    if (/electrical|technical|engineering|tools|safety|cad|electronics|embedded/.test(searchable)) {
+      return { id: "technical", title: "Technical Skills", description: "Applied technical knowledge, engineering and safety topics." };
+    }
+    return { id: "foundational-learning", title: "Foundational Learning", description: "Reading, numeracy, communication and general learning skills." };
+  };
+
+  const programmeTopics = visibleCourses.filter((course) => !course.isProgrammeStage);
+  const programmeStages = visibleCourses.filter((course) => course.isProgrammeStage);
+  const programmeShelves = Array.from(
+    programmeTopics.reduce((groups, topic) => {
+      const parent = parentProgrammeFor(topic);
+      const stages = programmeStages
+        .filter((stage) => stage.pathwayId === topic.id)
+        .sort((left, right) => (left.programmeOrder ?? 99) - (right.programmeOrder ?? 99));
+      const existing = groups.get(parent.id) || { ...parent, courses: [] as { topic: Course; stages: Course[] }[] };
+      existing.courses.push({ topic, stages });
+      groups.set(parent.id, existing);
+      return groups;
+    }, new Map<string, { id: string; title: string; description: string; courses: { topic: Course; stages: Course[] }[] }>() ).values(),
+  ).map((group) => ({
+    ...group,
+    courses: group.courses.sort((left, right) => left.topic.title.localeCompare(right.topic.title)),
+  })).sort((left, right) => left.title.localeCompare(right.title));
+
+  const visibleCatalogueCount = catalogFilter === "short"
+    ? shortCourseMegaGroups.length
+    : programmeShelves.length;
 
   const activeCourseId = routeCourseId ?? expandedCourse;
   const selected = courses.find((course) => course.id === activeCourseId);
+  const selectedIsComputerDigital = !!selected && isComputerDigitalProgrammeCourse(selected.id, selected.pathwayId);
 
   const resultForSelected =
     assessmentResult && assessmentResult.courseId === activeCourseId
@@ -481,6 +646,16 @@ export default function AcademyPage() {
           </div>
         )}
 
+        {pendingProgrammePaymentReference && (
+          <div className="mb-5 rounded-xl border border-amber-300/30 bg-amber-300/10 p-4">
+            <p className="text-amber-100">Package payment reference: <span className="font-mono">{pendingProgrammePaymentReference}</span></p>
+            <button type="button" onClick={() => void verifyAcademyProgrammePayment(pendingProgrammePaymentReference)} disabled={verifyingPayment}
+              className="mt-3 rounded-lg bg-amber-200 px-4 py-2 font-bold text-slate-950 disabled:opacity-60">
+              {verifyingPayment ? "Checking payment…" : "Retry package payment verification"}
+            </button>
+          </div>
+        )}
+
         {pendingPaymentReference && (
           <div className="mb-5 rounded-xl border border-amber-300/30 bg-amber-300/10 p-4">
             <p className="text-amber-100">
@@ -532,18 +707,6 @@ export default function AcademyPage() {
                 <input type="search" value={searchQuery} onChange={(event) => setSearchQuery(event.target.value)} placeholder="Search collections or topics" aria-label="Search collections or topics" className="w-full bg-transparent text-sm text-white outline-none placeholder:text-slate-500" />
                 {searchQuery && <button type="button" onClick={() => setSearchQuery("")} className="text-xs text-cyan-300">Clear</button>}
               </label>
-              <div className="mt-3 flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Course catalogue filter">
-                {([
-                  ["programmes", "Programmes"],
-                  ["short", "Short courses"],
-                  ["all", "All courses"],
-                ] as const).map(([value, label]) => (
-                  <button key={value} type="button" aria-pressed={catalogFilter === value} onClick={() => setCatalogFilter(value)}
-                    className={catalogFilter === value ? "shrink-0 rounded-full bg-cyan-400 px-4 py-2 text-xs font-bold text-slate-950" : "shrink-0 rounded-full border border-white/20 px-4 py-2 text-xs font-semibold text-slate-200 hover:bg-white/10"}>
-                    {label}
-                  </button>
-                ))}
-              </div>
               {catalogFilter !== "short" && <p className="mt-3 text-[11px] text-slate-500">Certificate → Diploma → Degree → Masters → Doctoral Research Preparation. Each stage unlocks in sequence.</p>}
             </div>
 
@@ -560,54 +723,106 @@ export default function AcademyPage() {
               </div>
             )}
 
-            <div className="space-y-10">
-              {(catalogFilter !== "short" ? programmeShelves : []).map((shelf) => {
-                const activeStage = shelf.courses.find((stage) => !stage.completion) ?? shelf.courses[shelf.courses.length - 1];
-                const course = activeStage;
-                return (
-                  <section key={shelf.id} className="rounded-2xl border border-white/10 bg-slate-900/65 p-3 sm:p-4">
-                    <div className="flex items-center justify-between gap-2">
-                      <h3 className="min-w-0 truncate text-sm font-bold text-white sm:text-base">{shelf.title}</h3>
-                      <span className="shrink-0 text-[10px] text-slate-500">5 stages</span>
+            <section className="rounded-2xl border border-cyan-300/20 bg-slate-900/70 p-3 sm:p-5">
+              <header className="mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
+                <div><p className="text-[10px] font-bold uppercase tracking-[0.2em] text-cyan-300">Corevia Rise Academy · Library catalogue</p><h3 className="mt-1 text-lg font-black text-white">Academy Library</h3><p className="mt-1 text-xs text-slate-400">Related courses are organised under fewer parent collections. Each original course remains available as a topic, with its own learning record preserved.</p></div>
+                <span className="rounded-full bg-cyan-300/10 px-3 py-1 text-[10px] font-semibold text-cyan-200">{visibleCatalogueCount} parent collections</span>
+              </header>
+              <div className="space-y-7">
+              {(catalogFilter !== "short" ? programmeShelves : []).map((shelf) => (
+                <section key={shelf.id} className="border-b border-white/10 pb-5 last:border-b-0">
+                  <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
+                    <div>
+                      <h3 className="text-base font-bold text-white sm:text-lg">{shelf.title}</h3>
+                      <p className="mt-1 text-xs text-slate-400">{shelf.description}</p>
+                      {shelf.id === "computer-digital" && <p className="mt-1 text-[11px] font-semibold text-cyan-200">One KSh 1,500 package covers all 31 topic areas across Certificate, Diploma, Degree, Masters and Doctoral Research Preparation. Academic progression requirements still apply. No separate stage or topic checkout. OneDrive & SharePoint is integrated under Computer Basics & Microsoft 365.</p>}
+                      {shelf.id !== "computer-digital" && <p className="mt-1 text-[11px] font-medium text-amber-100/90">Fees for these programmes are charged per topic and per learning stage, not as one five-stage package. Current stage rates: Certificate KSh 1,500 · Diploma KSh 3,500 · Degree KSh 7,500 · Masters KSh 12,500 · Doctoral Research Preparation KSh 20,000. The displayed amount applies only to the selected topic stage.</p>}
                     </div>
-                    <ol className="mt-2 flex gap-1 overflow-x-auto pb-1">
-                      {[
-                        ["01", "Certificate"], ["02", "Diploma"], ["03", "Degree"], ["04", "Masters"], ["05", "Doctoral prep"],
-                      ].map(([number, label]) => {
-                        const stage = shelf.courses.find((item) => item.programmeOrder === Number(number));
-                        const current = Boolean(stage && stage.id === activeStage?.id);
-                        return (
-                          <li key={number} className={`min-w-0 flex-1 rounded-md px-1.5 py-1.5 text-center ${stage?.completion ? "bg-emerald-400/10 text-emerald-200" : current ? "bg-cyan-300/15 text-cyan-100 ring-1 ring-cyan-300/30" : "bg-slate-950/70 text-slate-500"}`}>
-                            <span className="block text-[9px] font-bold">{number}</span><span className="block truncate text-[9px] font-semibold">{label}</span>
-                          </li>
-                        );
-                      })}
-                    </ol>
-                    {course && (
-                      <article className="mt-3 flex items-center gap-3 rounded-xl border border-white/10 bg-slate-950/70 p-3">
-                        <Image src={`/academy/course-illustrations/${course.id}.svg`} alt="" aria-hidden="true" width={72} height={72} className="h-14 w-14 shrink-0 rounded-lg border border-white/10 bg-slate-900 object-cover sm:h-16 sm:w-16" />
-                        <div className="min-w-0 flex-1">
-                          <div className="flex flex-wrap items-center gap-2"><span className="text-[10px] font-semibold text-cyan-300">{course.programmeLevel || "Programme"}</span><span className="text-[10px] text-amber-200">{money(course.priceKsh)}</span></div>
-                          <h4 className="mt-0.5 line-clamp-1 text-sm font-bold text-white">{course.title}</h4>
-                          <p className="mt-0.5 line-clamp-1 text-[11px] text-slate-400">{course.description}</p>
-                          {course.enrolled && <p className="mt-1 text-[10px] text-slate-500">{course.completion ? "Completed" : `${course.progressPercent}% complete`}</p>}
-                        </div>
-                        <button type="button" disabled={working === course.id || authRequired}
-                          onClick={() => {
-                            if (course.locked && course.prerequisiteCourseId) router.push(`/academy/study/${encodeURIComponent(course.prerequisiteCourseId)}`);
-                            else if (course.enrolled) router.push(`/academy/study/${encodeURIComponent(course.id)}`);
-                            else router.push(`/academy/study/${encodeURIComponent(course.id)}`);
-                          }}
-                          className="shrink-0 rounded-lg bg-cyan-300 px-3 py-2.5 text-[11px] font-extrabold text-slate-950 hover:bg-cyan-200 disabled:opacity-60">
-                          {working === course.id ? "Wait…" : course.locked ? "Continue previous" : course.enrolled ? (course.completion ? "View record" : "Continue") : "View course"}
-                        </button>
-                      </article>
-                    )}
-                  </section>
-                );
-              })}
-              {catalogFilter !== "programmes" && shortCourseMegaGroups.map((shelf) => (
-                <section key={shelf.id} className="rounded-2xl border border-white/10 bg-slate-900/55 p-3 sm:p-4">
+                    <span className="shrink-0 rounded-full bg-cyan-300/10 px-3 py-1 text-[10px] font-semibold text-cyan-200">{shelf.id === "computer-digital" ? "31 topic areas" : `${shelf.courses.length} topics`}</span>
+                  </div>
+                  {shelf.id === "computer-digital" && (
+                    <div className="mb-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-cyan-300/20 bg-cyan-300/5 p-3">
+                      <div>
+                        <p className="text-xs font-bold text-cyan-100">Complete five-stage package · KSh 1,500</p>
+                        <p className="mt-1 text-[10px] text-slate-400">One package covers all 31 topics across all five stages. Progression through later stages follows the required academic completion pathway.</p>
+                      </div>
+                      <button
+                        type="button"
+                        disabled={!COMPUTER_DIGITAL_PROGRAMME.checkoutEnabled || working === "computer-digital" || authRequired}
+                        onClick={() => void enrollComputerDigitalPackage()}
+                        className="rounded-lg bg-cyan-300 px-3 py-2 text-[11px] font-bold text-slate-950 disabled:cursor-not-allowed disabled:opacity-50"
+                      >
+                        {working === "computer-digital" ? "Please wait…" : COMPUTER_DIGITAL_PROGRAMME.checkoutEnabled ? "KSh 1,500 complete package" : "Package checkout pending academic approval"}
+                      </button>
+                    </div>
+                  )}
+                  <div className="divide-y divide-white/10">
+                    {shelf.courses.map(({ topic, stages }) => {
+                      const activeStage = stages.find((stage) => !stage.completion) ?? stages[stages.length - 1];
+                      const course = activeStage ?? topic;
+                      const programmeSummary = programmeSummaries[topic.id];
+                      const stageLabels = ["Certificate", "Diploma", "Degree", "Masters", "Doctoral prep"];
+                      return (
+                        <article key={topic.id} className="py-3">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <h4 className="text-sm font-semibold text-white">{topic.title}</h4>
+                            <span className="text-[10px] text-slate-500">{stages.length ? "5-stage learning pathway" : "Short course"}</span>
+                          </div>
+                          <p className="mt-1 text-[11px] leading-5 text-slate-400">{topic.description}</p>
+                          {programmeSummary && stages.length > 0 && (
+                            <div className="mt-2 rounded-lg border border-white/10 bg-slate-950/50 px-3 py-2">
+                              <div className="flex items-center justify-between gap-2 text-[10px] text-slate-400">
+                                <span>Programme progress · {programmeSummary.completedStageCount}/{programmeSummary.stageCount} stages completed</span>
+                                <span className="font-semibold text-cyan-200">{programmeSummary.progressPercent}%</span>
+                              </div>
+                              <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-white/10">
+                                <div className="h-full rounded-full bg-cyan-300" style={{ width: `${programmeSummary.progressPercent}%` }} />
+                              </div>
+                            </div>
+                          )}
+                          {stages.length > 0 && (
+                            <ol className="mt-2 flex gap-1">
+                              {stageLabels.map((label, index) => {
+                                const stage = stages.find((item) => item.programmeOrder === index + 1);
+                                const current = Boolean(stage && stage.id === activeStage?.id);
+                                return (
+                                  <li key={label} className="min-w-0 flex-1">
+                                    <button
+                                      type="button"
+                                      disabled={!stage}
+                                      aria-label={stage ? `Open ${label} stage preview for ${topic.title}` : `${label} stage unavailable`}
+                                      aria-current={current ? "step" : undefined}
+                                      onClick={() => {
+                                        if (stage) router.push(`/academy/study/${encodeURIComponent(stage.id)}`);
+                                      }}
+                                      className={`w-full rounded-md px-1 py-1.5 text-center transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${stage?.completion ? "bg-emerald-400/10 text-emerald-200 hover:bg-emerald-400/20" : current ? "bg-cyan-300/15 text-cyan-100 ring-1 ring-cyan-300/30 hover:bg-cyan-300/25" : "bg-slate-950/70 text-slate-400 hover:bg-slate-800 hover:text-white"}`}
+                                    >
+                                      <span className="block truncate text-[9px] font-semibold">{label}</span>
+                                    </button>
+                                  </li>
+                                );
+                              })}
+                            </ol>
+                          )}
+                          <div className="mt-2 flex items-center justify-between gap-3">
+                            <div className="min-w-0">
+                              <p className="text-[10px] text-amber-200">{shelf.id === "computer-digital" ? "Included in one KSh 1,500 package" : <>{course.isProgrammeStage ? `${course.programmeLevel ?? "Current"} stage · ` : ""}{money(course.priceKsh)}</>} <span className="text-slate-500">· {course.lessonsCount} lessons</span></p>
+                              {course.enrolled && <p className="mt-0.5 text-[10px] text-slate-500">{course.completion ? "Topic stage completed" : `${course.progressPercent}% complete`}</p>}
+                            </div>
+                            <button type="button" disabled={working === course.id || authRequired}
+                              onClick={() => router.push(`/academy/study/${encodeURIComponent(course.id)}`)}
+                              className="shrink-0 rounded-lg bg-cyan-300 px-3 py-2 text-[11px] font-bold text-slate-950 hover:bg-cyan-200 disabled:opacity-60">
+                              {course.locked ? "Continue previous stage" : course.enrolled ? (course.completion ? "View record" : "Continue topic") : "Open topic"}
+                            </button>
+                          </div>
+                        </article>
+                      );
+                    })}
+                  </div>
+                </section>
+              ))}
+              {catalogFilter === "short" && shortCourseMegaGroups.map((shelf) => (
+                <section key={shelf.id} className="border-b border-white/10 pb-5 last:border-b-0">
                   <div className="mb-2 flex items-center justify-between gap-2"><div className="min-w-0"><h3 className="text-sm font-bold text-white">{shelf.title}</h3><p className="mt-1 text-[11px] text-slate-400">{shelf.description}</p></div><span className="shrink-0 text-[10px] text-slate-500">{shelf.courses.length} topics</span></div>
                   <div className="divide-y divide-white/10">
                     {shelf.courses.map((course) => (
@@ -616,7 +831,7 @@ export default function AcademyPage() {
                         <div className="min-w-0 flex-1">
                           <h4 className="line-clamp-1 text-sm font-semibold text-white">{course.title}</h4>
                           <p className="mt-0.5 line-clamp-1 text-[11px] text-slate-400">{course.description}</p>
-                          <p className="mt-1 text-[10px] text-amber-200">{money(course.priceKsh)} <span className="text-slate-500">· {course.lessonsCount} lessons</span></p>
+                          <p className="mt-1 text-[10px] text-amber-200">{isComputerDigitalProgrammeCourse(course.id, course.pathwayId) ? "Included in one KSh 1,500 package" : money(course.priceKsh)} <span className="text-slate-500">· {course.lessonsCount} lessons</span></p>
                         </div>
                         <button type="button" disabled={working === course.id || authRequired} onClick={() => router.push(`/academy/study/${encodeURIComponent(course.id)}`)}
                           className="shrink-0 rounded-lg bg-cyan-300 px-3 py-2 text-[11px] font-bold text-slate-950 hover:bg-cyan-200 disabled:opacity-60">
@@ -630,7 +845,8 @@ export default function AcademyPage() {
               {!visibleCourses.length && !loading && (
                 <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-8 text-slate-300">No learning collections are listed here yet.</div>
               )}
-            </div>
+              </div>
+            </section>
           </>
         )}
 
@@ -667,7 +883,7 @@ export default function AcademyPage() {
             <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
               <div className="rounded-xl bg-slate-950 p-3"><p className="text-[10px] text-slate-400">Programme stage</p><p className="mt-1 text-sm font-bold text-white">{selected.programmeLevel || selected.level}</p></div>
               <div className="rounded-xl bg-slate-950 p-3"><p className="text-[10px] text-slate-400">Lessons</p><p className="mt-1 text-sm font-bold text-white">{selected.lessonsCount}</p></div>
-              <div className="rounded-xl bg-slate-950 p-3"><p className="text-[10px] text-slate-400">Enrolment fee</p><p className="mt-1 text-sm font-bold text-white">{money(selected.priceKsh)}</p></div>
+              <div className="rounded-xl bg-slate-950 p-3"><p className="text-[10px] text-slate-400">{selectedIsComputerDigital ? "Complete five-stage package" : "Enrolment fee"}</p><p className="mt-1 text-sm font-bold text-white">{selectedIsComputerDigital ? "KSh 1,500" : money(selected.priceKsh)}</p></div>
             </div>
             {selected.locked && <p className="mt-4 rounded-xl border border-amber-300/20 bg-amber-300/10 p-3 text-sm text-amber-100">Complete the previous programme stage before enrolling in this stage.</p>}
             {selected.isProgrammeStage && !selected.academicApproved && selected.pilotEnrollmentOpen && (
@@ -678,23 +894,43 @@ export default function AcademyPage() {
             )}
             {!selected.enrollmentOpen && selected.priceKsh > 0 && (
               <div className="mt-4 rounded-xl border border-amber-300/25 bg-amber-300/10 p-4">
-                <p className="text-sm font-bold text-amber-100">{selected.isProgrammeStage ? "Payment opens after academic approval" : "Paid enrolment is not yet open"}</p>
-                <p className="mt-1 text-xs leading-5 text-amber-100/80">{selected.isProgrammeStage
-                  ? (selected.curriculumBacked
-                    ? `This course is available to preview. Paid enrolment requires approved academic sign-off and at least ${selected.requiredVerifiedReferences} verified subject-specific references. ${selected.verifiedReferencesCount} of ${selected.requiredVerifiedReferences} references are verified so far.`
-                    : "This programme is available to preview while its subject-specific curriculum is developed. Paid enrolment remains closed.")
-                  : "This course is available to preview. Its paid enrolment has not been authorised yet, so no payment can be started."}</p>
+                <p className="text-sm font-bold text-amber-100">{selectedIsComputerDigital ? "One package — enrolment pending academic approval" : selected.isProgrammeStage ? "Payment opens after academic approval" : "Paid enrolment is not yet open"}</p>
+                <p className="mt-1 text-xs leading-5 text-amber-100/80">{selectedIsComputerDigital
+                  ? "The KSh 1,500 package is designed to cover all 31 computer and digital topics across the five learning stages. No payment or individual topic checkout is available until the programme receives academic approval."
+                  : selected.isProgrammeStage
+                    ? (selected.curriculumBacked
+                      ? `This course is available to preview. Paid enrolment requires approved academic sign-off and at least ${selected.requiredVerifiedReferences} verified subject-specific references. ${selected.verifiedReferencesCount} of ${selected.requiredVerifiedReferences} references are verified so far.`
+                      : "This programme is available to preview while its subject-specific curriculum is developed. Paid enrolment remains closed.")
+                    : "This course is available to preview. Its paid enrolment has not been authorised yet, so no payment can be started."}</p>
               </div>
             )}
             <div className="mt-5 flex flex-wrap gap-3">
-              <button type="button" disabled={working === selected.id || selected.locked || !selected.enrollmentOpen} onClick={() => void enroll(selected)} className="rounded-xl bg-cyan-300 px-5 py-3 text-sm font-extrabold text-slate-950 disabled:cursor-not-allowed disabled:opacity-50">{working === selected.id ? "Please wait…" : (selected.academicApproved || selected.pilotEnrollmentOpen) ? `Enrol & Pay · ${money(selected.priceKsh)}` : `Enrol & Pay · ${money(selected.priceKsh)} (Not yet open)`}</button>
+              {selected.curriculumBacked && selected.lessons.length > 0 && (
+                <Link href="#free-preview" className="rounded-xl bg-cyan-300 px-5 py-3 text-sm font-extrabold text-slate-950 hover:bg-cyan-200">Start free lesson preview</Link>
+              )}
+              <button type="button" disabled={working === selected.id || selected.locked || !selected.enrollmentOpen || selectedIsComputerDigital} onClick={() => void enroll(selected)} className="rounded-xl bg-slate-700 px-5 py-3 text-sm font-extrabold text-white disabled:cursor-not-allowed disabled:opacity-50">{working === selected.id ? "Please wait…" : selectedIsComputerDigital ? "Package enrolment pending approval" : (selected.academicApproved || selected.pilotEnrollmentOpen) ? `Enrol & Pay · ${money(selected.priceKsh)}` : `Enrol & Pay · ${money(selected.priceKsh)} (Not yet open)`}</button>
               <Link href="/academy" className="rounded-xl border border-white/20 px-5 py-3 text-sm font-semibold text-white hover:bg-white/10">Back to catalogue</Link>
             </div>
-            <p className="mt-3 text-xs text-slate-500">{selected.pilotEnrollmentOpen
-              ? "Preview is free. This company-authorised Accounting Certificate pilot can start a KES 1,500 Paystack checkout; course access is activated only after Paystack confirms payment."
-              : selected.enrollmentOpen
-                ? "Preview is free. Paid enrolment is open for this course; access is activated only after payment is confirmed."
-                : "Preview is free. Paid enrolment is not open for this course, and no payment will be initiated until it is authorised."}</p>
+            <p className="mt-3 text-xs text-slate-500">{selected.curriculumBacked && selected.lessons.length > 0
+              ? "Read the available lessons free. Preview activity does not create enrolment, save lesson progress, unlock assessments or issue a completion record."
+              : "Course overview only: the subject-specific lesson preview is still being prepared. Paid enrolment remains closed until the curriculum and academic approval requirements are met."}</p>
+          </section>
+        )}
+
+        {routeCourseId && selected && !selected.enrolled && selected.curriculumBacked && selected.lessons.length > 0 && (
+          <section id="free-preview" className="mt-8 max-w-4xl rounded-3xl border border-cyan-300/25 bg-slate-900/80 p-5 sm:p-8">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-300">Free lesson preview</p>
+            <h3 className="mt-2 text-2xl font-black text-white">{selected.title}</h3>
+            <p className="mt-2 text-sm leading-6 text-slate-300">Explore the published lesson material before deciding whether to enrol. This preview is read-only: it does not save progress, unlock assessments or issue a completion record.</p>
+            {selected.lessons.map((lesson, index) => (
+              <article key={lesson.id} className="mt-5 rounded-2xl border border-white/10 bg-slate-950 p-5">
+                <p className="text-xs font-bold uppercase tracking-wider text-cyan-300">Preview lesson {index + 1} · {lesson.minutes} minutes</p>
+                <h4 className="mt-2 text-xl font-bold text-white">{lesson.title}</h4>
+                <div className="mt-4 space-y-3 leading-7 text-slate-300">
+                  {lesson.content.map((paragraph, paragraphIndex) => <p key={paragraphIndex}>{paragraph}</p>)}
+                </div>
+              </article>
+            ))}
           </section>
         )}
 
@@ -723,7 +959,7 @@ export default function AcademyPage() {
                       <li key={number} className={stage?.completion ? "rounded-xl border border-emerald-300/30 bg-emerald-300/10 p-3" : isCurrent ? "rounded-xl border border-cyan-300/40 bg-cyan-300/10 p-3 ring-1 ring-cyan-300/20" : "rounded-xl border border-white/10 bg-slate-900/70 p-3"}>
                         <span className="block text-[10px] font-black tracking-widest text-cyan-300">STAGE {number}</span>
                         <span className="mt-1 block text-xs font-bold text-white">{label}</span>
-                        <span className="mt-1 block text-xs text-slate-400">{money(Number(fee))}</span>
+                        <span className="mt-1 block text-xs text-slate-400">{selectedIsComputerDigital ? "Included in KSh 1,500 package" : money(Number(fee))}</span>
                         <span className="mt-2 block text-[10px] text-slate-400">{stage?.completion ? "Completed" : isCurrent ? (stage?.enrolled ? `${stage.progressPercent}% · Current` : "Next to begin") : stage?.locked ? "Locked" : stage ? "Upcoming" : "Coming soon"}</span>
                       </li>
                     );
