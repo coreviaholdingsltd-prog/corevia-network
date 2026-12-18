@@ -54,7 +54,6 @@ export async function GET() {
           level: course.programmeLevel ?? course.level,
           order: course.programmeOrder ?? 0,
           prerequisiteCourseId: course.prerequisiteCourseId ?? null,
-          priceKsh: course.priceKsh,
           totalLessons,
           enrollmentStatus: enrollment?.status ?? "NOT_ENROLLED",
           completedLessons,
