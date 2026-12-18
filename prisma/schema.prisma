@@ -303,6 +303,7 @@ enum TransactionType {
   ADJUSTMENT
   WALLET_DEPOSIT
   ACADEMY_COURSE_PAYMENT
+  ACADEMY_PROGRAMME_PAYMENT
 }
 
 enum TransactionStatus {
