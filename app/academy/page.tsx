@@ -738,7 +738,7 @@ export default function AcademyPage() {
                       {shelf.id === "computer-digital" && <p className="mt-1 text-[11px] font-semibold text-cyan-200">One KSh 1,500 package covers all 31 topic areas across Certificate, Diploma, Degree, Masters and Doctoral Research Preparation. Academic progression requirements still apply. No separate stage or topic checkout. OneDrive & SharePoint is integrated under Computer Basics & Microsoft 365.</p>}
                       {shelf.id !== "computer-digital" && <p className="mt-1 text-[11px] font-medium text-amber-100/90">Fees for these programmes are charged per topic and per learning stage, not as one five-stage package. Current stage rates: Certificate KSh 1,500 · Diploma KSh 3,500 · Degree KSh 7,500 · Masters KSh 12,500 · Doctoral Research Preparation KSh 20,000. The displayed amount applies only to the selected topic stage.</p>}
                     </div>
-                    <span className="shrink-0 rounded-full bg-cyan-300/10 px-3 py-1 text-[10px] font-semibold text-cyan-200">{shelf.id === "computer-digital" ? "31 topic areas" : `${shelf.courses.length} topics`}</span>
+                    <span className="shrink-0 rounded-full bg-cyan-300/10 px-3 py-1 text-[10px] font-semibold text-cyan-200">{shelf.id === "computer-digital" ? "31 topic areas" : `${shelf.courses.length} ${shelf.courses.length === 1 ? "topic" : "topics"}`}</span>
                   </div>
                   {shelf.id === "computer-digital" && (
                     <div className="mb-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-cyan-300/20 bg-cyan-300/5 p-3">
@@ -823,7 +823,7 @@ export default function AcademyPage() {
               ))}
               {catalogFilter === "short" && shortCourseMegaGroups.map((shelf) => (
                 <section key={shelf.id} className="border-b border-white/10 pb-5 last:border-b-0">
-                  <div className="mb-2 flex items-center justify-between gap-2"><div className="min-w-0"><h3 className="text-sm font-bold text-white">{shelf.title}</h3><p className="mt-1 text-[11px] text-slate-400">{shelf.description}</p></div><span className="shrink-0 text-[10px] text-slate-500">{shelf.courses.length} topics</span></div>
+                  <div className="mb-2 flex items-center justify-between gap-2"><div className="min-w-0"><h3 className="text-sm font-bold text-white">{shelf.title}</h3><p className="mt-1 text-[11px] text-slate-400">{shelf.description}</p></div><span className="shrink-0 text-[10px] text-slate-500">{shelf.courses.length} {shelf.courses.length === 1 ? "topic" : "topics"}</span></div>
                   <div className="divide-y divide-white/10">
                     {shelf.courses.map((course) => (
                       <article key={course.id} className="flex items-center gap-3 py-3">
