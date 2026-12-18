@@ -13,6 +13,7 @@ export const ACADEMY_PILOT_COURSE_IDS = new Set([
 
 export const ACADEMY_CURRICULUM_BACKED_SUBJECT_IDS = new Set([
   "digital-foundations",
+  "computer-office-skills",
   "business-essentials",
   "ai-literacy-basics",
   "digital-marketing-social-media",
