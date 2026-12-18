@@ -786,8 +786,19 @@ export default function AcademyPage() {
                                 const stage = stages.find((item) => item.programmeOrder === index + 1);
                                 const current = Boolean(stage && stage.id === activeStage?.id);
                                 return (
-                                  <li key={label} className={`min-w-0 flex-1 rounded-md px-1 py-1.5 text-center ${stage?.completion ? "bg-emerald-400/10 text-emerald-200" : current ? "bg-cyan-300/15 text-cyan-100 ring-1 ring-cyan-300/30" : "bg-slate-950/70 text-slate-500"}`}>
-                                    <span className="block truncate text-[9px] font-semibold">{label}</span>
+                                  <li key={label} className="min-w-0 flex-1">
+                                    <button
+                                      type="button"
+                                      disabled={!stage}
+                                      aria-label={stage ? `Open ${label} stage preview for ${topic.title}` : `${label} stage unavailable`}
+                                      aria-current={current ? "step" : undefined}
+                                      onClick={() => {
+                                        if (stage) router.push(`/academy/study/${encodeURIComponent(stage.id)}`);
+                                      }}
+                                      className={`w-full rounded-md px-1 py-1.5 text-center transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${stage?.completion ? "bg-emerald-400/10 text-emerald-200 hover:bg-emerald-400/20" : current ? "bg-cyan-300/15 text-cyan-100 ring-1 ring-cyan-300/30 hover:bg-cyan-300/25" : "bg-slate-950/70 text-slate-400 hover:bg-slate-800 hover:text-white"}`}
+                                    >
+                                      <span className="block truncate text-[9px] font-semibold">{label}</span>
+                                    </button>
                                   </li>
                                 );
                               })}
