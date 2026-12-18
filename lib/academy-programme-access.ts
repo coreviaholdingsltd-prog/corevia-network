@@ -142,17 +142,19 @@ export async function syncComputerDigitalStageLearningEnrollments(userId: string
         if (prerequisite?.status !== "COMPLETED" || !prerequisite.completion) continue;
       }
 
-      await prisma.academyEnrollment.upsert({
+      const existingChild = await prisma.academyEnrollment.findUnique({
         where: { userId_courseId: { userId, courseId: course.id } },
-        create: {
+        select: { id: true },
+      });
+      // Never reassign or rewrite an existing individual/legacy child record.
+      if (existingChild) continue;
+
+      await prisma.academyEnrollment.create({
+        data: {
           userId,
           courseId: course.id,
           status: "ACTIVE",
           amountPaid: 0,
-          stageProgrammeEnrollmentId: stageEnrollment.id,
-        },
-        update: {
-          status: "ACTIVE",
           stageProgrammeEnrollmentId: stageEnrollment.id,
         },
       });
