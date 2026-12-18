@@ -67,7 +67,14 @@ export async function POST(request: Request) {
       metadata: data.data.metadata ?? null,
     }, user.id);
 
-    return NextResponse.json({ status: true, ...result, message: "Computer & Digital Skills package payment confirmed." });
+    return NextResponse.json({
+      status: true,
+      alreadyProcessed: result.alreadyProcessed,
+      programmeId: result.programmeId,
+      programmeEnrollmentId: result.programmeEnrollmentId,
+      enrolmentStatus: result.status,
+      message: "Computer & Digital Skills package payment confirmed.",
+    });
   } catch (error) {
     console.error("Academy programme payment verification error:", error);
     return NextResponse.json({ error: error instanceof Error ? error.message : "Unable to verify package payment." }, { status: 400 });
