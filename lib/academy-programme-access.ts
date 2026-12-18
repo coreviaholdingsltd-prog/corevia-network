@@ -163,3 +163,5 @@ export async function syncComputerDigitalStageLearningEnrollments(userId: string
   }
   return { createdOrUpdated };
 }
+
+// Stage-scoped entitlement regression checks are run by the Academy CI workflow.
