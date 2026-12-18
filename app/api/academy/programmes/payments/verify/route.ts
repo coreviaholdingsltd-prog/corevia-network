@@ -29,8 +29,8 @@ export async function POST(request: Request) {
 
     const secretKey = process.env.PAYSTACK_SECRET_KEY;
     if (!secretKey) return NextResponse.json({ error: "Paystack is not configured." }, { status: 503 });
-    const response = await fetch(\`https://api.paystack.co/transaction/verify/\${encodeURIComponent(reference)}\`, {
-      headers: { Authorization: \`Bearer \${secretKey}\` },
+    const response = await fetch(`https://api.paystack.co/transaction/verify/${encodeURIComponent(reference)}`, {
+      headers: { Authorization: `Bearer ${secretKey}` },
       cache: "no-store",
       signal: AbortSignal.timeout(15000),
     });
