@@ -9,6 +9,7 @@ export const COMPUTER_DIGITAL_PROGRAMME = {
   title: "Computer & Digital Skills",
   entryPriceKsh: 1500,
   mappingVersion: 1,
+  checkoutEnabled: false, // Keep paid enrolment closed until qualified academic approval.
   stages: [
     "Certificate",
     "Diploma",
