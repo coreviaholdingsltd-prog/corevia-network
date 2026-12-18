@@ -3,6 +3,7 @@ import { ACADEMY_COURSES, findAcademyCourse } from "@/lib/academy-catalog";
 import { buildAcademyPathwayCourses } from "@/lib/academy-pathways";
 import { getAcademyCourseForLearning, isRetiredDuplicateAcademyCourse } from "@/lib/academy-catalog-policy";
 import { COMPUTER_DIGITAL_PROGRAMME, COMPUTER_DIGITAL_TOPIC_IDS, isComputerDigitalProgrammeCourse } from "@/lib/academy-programme-catalog";
+import { resolveComputerDigitalStage } from "@/lib/academy-programme-stage-payment-guard.mjs";
 
 const computerDigitalTopicSet = new Set<string>(COMPUTER_DIGITAL_TOPIC_IDS);
 
@@ -35,6 +36,7 @@ export async function getComputerDigitalLearningEnrollment(
           programmeEnrollment: { select: { status: true, mappingVersion: true } },
         },
       },
+      stageProgrammeEnrollment: { select: { status: true, mappingVersion: true } },
     },
   });
 
@@ -44,6 +46,11 @@ export async function getComputerDigitalLearningEnrollment(
   if (existing) {
     if (existing.status === "COMPLETED") return existing;
     if (existing.status !== "ACTIVE") return null;
+    if (existing.stageProgrammeEnrollment) {
+      return ["ACTIVE", "COMPLETED"].includes(existing.stageProgrammeEnrollment.status) && existing.stageProgrammeEnrollment.mappingVersion === 2
+        ? existing
+        : null;
+    }
     if (!existing.programmeAccessGrant) return existing;
     const parent = existing.programmeAccessGrant.programmeEnrollment;
     return parent.status === "ACTIVE" && parent.mappingVersion === COMPUTER_DIGITAL_PROGRAMME.mappingVersion
@@ -60,6 +67,45 @@ export async function getComputerDigitalLearningEnrollment(
     return null;
   }
 
-  // Stage-scoped entitlement implementation is required before new programme access can be granted.
-  return null;
+  const stageMapping = resolveComputerDigitalStage(course.id, course.pathwayId);
+  if (!stageMapping || !computerDigitalTopicSet.has(stageMapping.subjectId)) return null;
+
+  const stageEnrollment = await prisma.academyProgrammeStageEnrollment.findUnique({
+    where: {
+      userId_programmeId_stage: {
+        userId,
+        programmeId: COMPUTER_DIGITAL_PROGRAMME.id,
+        stage: stageMapping.stage,
+      },
+    },
+  });
+  if (
+    !stageEnrollment ||
+    !["ACTIVE", "COMPLETED"].includes(stageEnrollment.status) ||
+    stageEnrollment.mappingVersion !== 2
+  ) return null;
+
+  // A later-stage payment never bypasses the previous stage's completion.
+  if (course.prerequisiteCourseId) {
+    const prerequisite = await prisma.academyEnrollment.findUnique({
+      where: { userId_courseId: { userId, courseId: course.prerequisiteCourseId } },
+      include: { completion: true },
+    });
+    if (prerequisite?.status !== "COMPLETED" || !prerequisite.completion) return null;
+  }
+
+  return prisma.academyEnrollment.upsert({
+    where: { userId_courseId: { userId, courseId: course.id } },
+    create: {
+      userId,
+      courseId: course.id,
+      status: "ACTIVE",
+      amountPaid: 0,
+      stageProgrammeEnrollmentId: stageEnrollment.id,
+    },
+    update: {
+      status: "ACTIVE",
+      stageProgrammeEnrollmentId: stageEnrollment.id,
+    },
+  });
 }
