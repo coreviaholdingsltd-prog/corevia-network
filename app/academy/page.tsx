@@ -736,6 +736,7 @@ export default function AcademyPage() {
                       <h3 className="text-base font-bold text-white sm:text-lg">{shelf.title}</h3>
                       <p className="mt-1 text-xs text-slate-400">{shelf.description}</p>
                       {shelf.id === "computer-digital" && <p className="mt-1 text-[11px] font-semibold text-cyan-200">One KSh 1,500 package covers all 31 topic areas across Certificate, Diploma, Degree, Masters and Doctoral Research Preparation. Academic progression requirements still apply. No separate stage or topic checkout. OneDrive & SharePoint is integrated under Computer Basics & Microsoft 365.</p>}
+                      {shelf.id !== "computer-digital" && <p className="mt-1 text-[11px] font-medium text-amber-100/90">Fees for these programmes are charged per topic and per learning stage, not as one five-stage package. Current stage rates: Certificate KSh 1,500 · Diploma KSh 3,500 · Degree KSh 7,500 · Masters KSh 12,500 · Doctoral Research Preparation KSh 20,000. The displayed amount applies only to the selected topic stage.</p>}
                     </div>
                     <span className="shrink-0 rounded-full bg-cyan-300/10 px-3 py-1 text-[10px] font-semibold text-cyan-200">{shelf.id === "computer-digital" ? "31 topic areas" : `${shelf.courses.length} topics`}</span>
                   </div>
