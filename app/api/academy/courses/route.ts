@@ -4,11 +4,15 @@ import { getAcademyUser } from "@/lib/academy-auth";
 import { ACADEMY_COURSES } from "@/lib/academy-catalog";
 import { buildAcademyPathwayCourses } from "@/lib/academy-pathways";
 import { getAcademyCourseForLearning, isAcademyCurriculumBackedCourse, isAcademyPilotCourse, isRetiredDuplicateAcademyCourse } from "@/lib/academy-catalog-policy";
+import { syncComputerDigitalStageLearningEnrollments } from "@/lib/academy-programme-access";
+import { COMPUTER_DIGITAL_PROGRAMME } from "@/lib/academy-programme-catalog";
 
 export async function GET() {
   try {
     const user = await getAcademyUser();
     if (!user) return NextResponse.json({ error: "Please sign in to access Corevia Academy." }, { status: 401 });
+
+    await syncComputerDigitalStageLearningEnrollments(user.id);
 
     const enrollments = await prisma.academyEnrollment.findMany({
       where: { userId: user.id },
@@ -19,6 +23,7 @@ export async function GET() {
         programmeAccessGrant: {
           include: { programmeEnrollment: { select: { status: true, mappingVersion: true } } },
         },
+        stageProgrammeEnrollment: { select: { status: true, mappingVersion: true } },
       },
     });
 
@@ -83,9 +88,12 @@ export async function GET() {
       const validExistingAccess = !!enrollment && (
         enrollment.status === "COMPLETED" ||
         (enrollment.status === "ACTIVE" && (
-          !enrollment.programmeAccessGrant ||
-          (enrollment.programmeAccessGrant.programmeEnrollment.status === "ACTIVE" &&
-            enrollment.programmeAccessGrant.programmeEnrollment.mappingVersion === COMPUTER_DIGITAL_PROGRAMME.mappingVersion)
+          (enrollment.stageProgrammeEnrollment
+            ? ["ACTIVE", "COMPLETED"].includes(enrollment.stageProgrammeEnrollment.status) &&
+              enrollment.stageProgrammeEnrollment.mappingVersion === 2
+            : !enrollment.programmeAccessGrant ||
+              (enrollment.programmeAccessGrant.programmeEnrollment.status === "ACTIVE" &&
+                enrollment.programmeAccessGrant.programmeEnrollment.mappingVersion === COMPUTER_DIGITAL_PROGRAMME.mappingVersion))
         ))
       );
       const unlocked = validExistingAccess;
