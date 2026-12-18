@@ -1,4 +1,5 @@
 import type { AcademyCourse } from "@/lib/academy-catalog";
+import { isComputerDigitalProgrammeCourse } from "@/lib/academy-programme-catalog";
 import { getSubjectCurriculum, getSubjectStageExtension } from "@/lib/academy-subject-content";
 
 type ProgrammeStage = {
@@ -1554,7 +1555,8 @@ export function buildAcademyPathwayCourses(subjects: AcademyCourse[]): AcademyCo
         category: subject.category,
         description: stage.learnerLabel + "-level learning pathway in " + subject.title + ", designed for " + stage.focus + ". Expected outcome: " + stage.outcome + ". Capstone: " + stage.project + ". Learners complete six subject-linked study units, a level-appropriate project and a subject-specific assessment. Corevia Academy issues a certificate of completion for this learning programme only; it is not an accredited university award, professional licence or authority to use a protected academic title. PhD-level content is a doctoral research-preparation pathway and does not confer a PhD degree.",
         level: stage.learnerLabel,
-        priceKsh: stage.priceKsh,
+        // This programme is one package; never expose per-stage prices in generated course records.
+        priceKsh: isComputerDigitalProgrammeCourse(subject.id) ? 1500 : stage.priceKsh,
         published: true,
         lessons: buildLessons(subject, stage, stageIndex),
         questions: buildQuestions(subject, stage, stageIndex),
