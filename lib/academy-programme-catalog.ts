@@ -4,7 +4,7 @@
  * Checkout stays closed until qualified academic approval.
  */
 export const COMPUTER_DIGITAL_PROGRAMME = {
-  id: "computer-digital",
+  id: "computer-digital-five-stage-v3",
   title: "Computer & Digital Skills",
   packagePriceKsh: 1500,
   entryPriceKsh: 1500,
