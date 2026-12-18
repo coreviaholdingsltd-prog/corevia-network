@@ -3,6 +3,8 @@ import { cookies } from "next/headers";
 import { prisma } from "@/lib/prisma";
 import { sessionCookieName, verifySession } from "@/lib/session";
 import { processAcademyCoursePayment } from "@/lib/academy-payments";
+import { findAcademyCourse } from "@/lib/academy-catalog";
+import { isComputerDigitalProgrammeCourse } from "@/lib/academy-programme-catalog";
 
 export async function POST(request: Request) {
   try {
@@ -17,6 +19,15 @@ export async function POST(request: Request) {
     if (!saved) return NextResponse.json({ error: "Academy payment reference was not found." }, { status: 404 });
     if (saved.userId !== session.userId) return NextResponse.json({ error: "This payment belongs to another member." }, { status: 403 });
     if (saved.status === "COMPLETED") return NextResponse.json({ status: true, alreadyProcessed: true, courseId: saved.courseId });
+
+    const savedCourse = findAcademyCourse(saved.courseId);
+    if (savedCourse && isComputerDigitalProgrammeCourse(savedCourse.id, savedCourse.pathwayId)) {
+      return NextResponse.json({
+        error: "Individual Computer & Digital topic or stage payments are not supported. The single KSh 1,500 package covers all 31 topics across five stages, and package activation remains closed pending academic approval.",
+        academicApprovalStatus: "PENDING_REVIEW",
+        packagePriceKsh: 1500,
+      }, { status: 409 });
+    }
 
     const secretKey = process.env.PAYSTACK_SECRET_KEY;
     if (!secretKey) return NextResponse.json({ error: "Paystack is not configured." }, { status: 503 });

@@ -1,22 +1,15 @@
 /**
- * Canonical topic mapping for the single Computer & Digital Skills programme.
- *
- * Catalogue/access mapping only: it does not create enrolments, charge
- * learners, rewrite historical course IDs, or change payment behaviour.
+ * Canonical mapping for the single Computer & Digital Skills package.
+ * One KSh 1,500 package covers all 31 topics across all five progression stages.
+ * Checkout stays closed until qualified academic approval.
  */
 export const COMPUTER_DIGITAL_PROGRAMME = {
-  id: "computer-digital",
+  id: "computer-digital-five-stage-v3",
   title: "Computer & Digital Skills",
-  entryPriceKsh: 1500, // Certificate-stage entry fee only; not an all-stage package price.
-  mappingVersion: 2,
-  checkoutEnabled: false, // Keep paid enrolment closed pending academic approval and end-to-end tests.
-  stageFeesKsh: {
-    Certificate: 1500,
-    Diploma: 3500,
-    Degree: 7500,
-    Masters: 12500,
-    PhD: 20000,
-  },
+  packagePriceKsh: 1500,
+  entryPriceKsh: 1500,
+  mappingVersion: 3,
+  checkoutEnabled: false,
   stages: [
     "Certificate",
     "Diploma",
@@ -27,11 +20,8 @@ export const COMPUTER_DIGITAL_PROGRAMME = {
 } as const;
 
 /**
- * The 27 topics shown in the supplied Academy catalogue, plus four published
- * Computing Fundamentals / cloud-storage topics for the same digital shelf.
- *
- * Original subject IDs are retained so learner progress, assessments,
- * certificates and historic payments remain attached to their existing IDs.
+ * Original topic IDs are retained so historical enrolments, payments,
+ * assessments, progress and certificates remain attached to their records.
  */
 export const COMPUTER_DIGITAL_TOPIC_IDS = [
   "ai-literacy-responsible-use",
@@ -69,10 +59,6 @@ export const COMPUTER_DIGITAL_TOPIC_IDS = [
 
 const computerDigitalTopicIdSet = new Set<string>(COMPUTER_DIGITAL_TOPIC_IDS);
 
-/**
- * Returns true for a parent topic course or a generated stage course.
- * pathwayId is the original subject ID used by buildAcademyPathwayCourses().
- */
 export function isComputerDigitalProgrammeCourse(
   courseId: string,
   pathwayId?: string | null,

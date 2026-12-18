@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getAcademyUser } from "@/lib/academy-auth";
 import { prisma } from "@/lib/prisma";
 import { processAcademyProgrammePayment } from "@/lib/academy-programme-payments";
+import { COMPUTER_DIGITAL_PROGRAMME } from "@/lib/academy-programme-catalog";
 
 export const runtime = "nodejs";
 
@@ -25,6 +26,15 @@ export async function POST(request: Request) {
     if (saved.userId !== user.id) return NextResponse.json({ error: "This payment belongs to another member." }, { status: 403 });
     if (saved.status === "COMPLETED") {
       return NextResponse.json({ status: true, alreadyProcessed: true, programmeId: saved.programmeEnrollment.programmeId, programmeEnrollmentId: saved.programmeEnrollmentId });
+    }
+
+    // Never activate a new paid entitlement before qualified academic approval.
+    if (!COMPUTER_DIGITAL_PROGRAMME.checkoutEnabled) {
+      return NextResponse.json({
+        error: "Computer & Digital Skills package activation is paused pending qualified academic approval. No new package access has been activated.",
+        academicApprovalStatus: "PENDING_REVIEW",
+        packagePriceKsh: COMPUTER_DIGITAL_PROGRAMME.packagePriceKsh,
+      }, { status: 409 });
     }
 
     const secretKey = process.env.PAYSTACK_SECRET_KEY;

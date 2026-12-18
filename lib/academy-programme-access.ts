@@ -2,166 +2,150 @@ import { prisma } from "@/lib/prisma";
 import { ACADEMY_COURSES, findAcademyCourse } from "@/lib/academy-catalog";
 import { buildAcademyPathwayCourses } from "@/lib/academy-pathways";
 import { getAcademyCourseForLearning, isRetiredDuplicateAcademyCourse } from "@/lib/academy-catalog-policy";
-import { COMPUTER_DIGITAL_PROGRAMME, COMPUTER_DIGITAL_TOPIC_IDS, isComputerDigitalProgrammeCourse } from "@/lib/academy-programme-catalog";
+import {
+  COMPUTER_DIGITAL_PROGRAMME,
+  COMPUTER_DIGITAL_TOPIC_IDS,
+  isComputerDigitalProgrammeCourse,
+} from "@/lib/academy-programme-catalog";
 import { resolveComputerDigitalStage } from "@/lib/academy-programme-stage-payment-guard.mjs";
 
 const computerDigitalTopicSet = new Set<string>(COMPUTER_DIGITAL_TOPIC_IDS);
-
 const publishedSubjects = ACADEMY_COURSES
   .filter((course) => course.published && !course.isProgrammeStage && computerDigitalTopicSet.has(course.id) && !isRetiredDuplicateAcademyCourse(course.id))
   .map((course) => getAcademyCourseForLearning(course.id) ?? course);
-
-const programmeStageById = new Map(
-  buildAcademyPathwayCourses(publishedSubjects).map((course) => [course.id, course] as const),
-);
+const programmeStageCourses = buildAcademyPathwayCourses(publishedSubjects);
+const programmeStageById = new Map(programmeStageCourses.map((course) => [course.id, course] as const));
 
 export function getComputerDigitalProgrammeCourse(courseId: string) {
   return getAcademyCourseForLearning(courseId) ?? programmeStageById.get(courseId) ?? findAcademyCourse(courseId);
 }
 
+async function hasCompletedPrerequisite(userId: string, prerequisiteCourseId?: string | null) {
+  if (!prerequisiteCourseId) return true;
+  const prerequisite = await prisma.academyEnrollment.findUnique({
+    where: { userId_courseId: { userId, courseId: prerequisiteCourseId } },
+    include: { completion: true },
+  });
+  return prerequisite?.status === "COMPLETED" && Boolean(prerequisite.completion);
+}
+
 /**
- * Resolves access without changing historical enrolments. A paid parent
- * programme may create a zero-value child learning record on first access;
- * all progress and completion data still belong to that original child ID.
+ * Resolve one child topic-stage against the single verified parent package.
+ * Existing individual and historical stage records remain untouched.
  */
-export async function getComputerDigitalLearningEnrollment(
-  userId: string,
-  courseId: string,
-) {
+export async function getComputerDigitalLearningEnrollment(userId: string, courseId: string) {
   const existing = await prisma.academyEnrollment.findUnique({
     where: { userId_courseId: { userId, courseId } },
     include: {
       programmeAccessGrant: {
-        include: {
-          programmeEnrollment: { select: { status: true, mappingVersion: true } },
-        },
+        include: { programmeEnrollment: { select: { status: true } } },
       },
-      stageProgrammeEnrollment: { select: { status: true, mappingVersion: true } },
+      stageProgrammeEnrollment: { select: { status: true } },
     },
   });
 
-  // Completed learning records and individual enrolments remain valid.
-  // Programme-created active child records require the parent entitlement to
-  // remain active; pending individual payments are never overwritten.
   if (existing) {
     if (existing.status === "COMPLETED") return existing;
     if (existing.status !== "ACTIVE") return null;
+    // Preserve previously verified individual or stage-specific access records.
     if (existing.stageProgrammeEnrollment) {
-      return ["ACTIVE", "COMPLETED"].includes(existing.stageProgrammeEnrollment.status) && existing.stageProgrammeEnrollment.mappingVersion === 2
-        ? existing
-        : null;
+      return ["ACTIVE", "COMPLETED"].includes(existing.stageProgrammeEnrollment.status) ? existing : null;
     }
     if (!existing.programmeAccessGrant) return existing;
-    const parent = existing.programmeAccessGrant.programmeEnrollment;
-    return parent.status === "ACTIVE" && parent.mappingVersion === COMPUTER_DIGITAL_PROGRAMME.mappingVersion
-      ? existing
-      : null;
+    return existing.programmeAccessGrant.programmeEnrollment.status === "ACTIVE" ? existing : null;
   }
 
-  // The retired OneDrive duplicate is already consolidated into Computer Basics & Microsoft 365.
-  // Keep historical access above, but never mint a second parent-package child record for it.
   if (isRetiredDuplicateAcademyCourse(courseId)) return null;
-
   const course = getComputerDigitalProgrammeCourse(courseId);
-  if (!course || !course.published || !isComputerDigitalProgrammeCourse(course.id, course.pathwayId)) {
-    return null;
-  }
+  if (!course || !course.published || !isComputerDigitalProgrammeCourse(course.id, course.pathwayId)) return null;
 
   const stageMapping = resolveComputerDigitalStage(course.id, course.pathwayId);
   if (!stageMapping || !computerDigitalTopicSet.has(stageMapping.subjectId)) return null;
 
-  const stageEnrollment = await prisma.academyProgrammeStageEnrollment.findUnique({
+  const packageEnrollment = await prisma.academyProgrammeEnrollment.findUnique({
     where: {
-      userId_programmeId_stage: {
+      userId_programmeId: {
         userId,
         programmeId: COMPUTER_DIGITAL_PROGRAMME.id,
-        stage: stageMapping.stage as "Certificate" | "Diploma" | "Degree" | "Masters" | "PhD",
       },
     },
   });
   if (
-    !stageEnrollment ||
-    !["ACTIVE", "COMPLETED"].includes(stageEnrollment.status) ||
-    stageEnrollment.mappingVersion !== 2
+    !packageEnrollment ||
+    packageEnrollment.status !== "ACTIVE" ||
+    packageEnrollment.mappingVersion !== COMPUTER_DIGITAL_PROGRAMME.mappingVersion
   ) return null;
 
-  // A later-stage payment never bypasses the previous stage's completion.
-  if (course.prerequisiteCourseId) {
-    const prerequisite = await prisma.academyEnrollment.findUnique({
-      where: { userId_courseId: { userId, courseId: course.prerequisiteCourseId } },
-      include: { completion: true },
-    });
-    if (prerequisite?.status !== "COMPLETED" || !prerequisite.completion) return null;
-  }
+  if (!await hasCompletedPrerequisite(userId, course.prerequisiteCourseId)) return null;
 
-  return prisma.academyEnrollment.upsert({
-    where: { userId_courseId: { userId, courseId: course.id } },
-    create: {
-      userId,
-      courseId: course.id,
-      status: "ACTIVE",
-      amountPaid: 0,
-      stageProgrammeEnrollmentId: stageEnrollment.id,
-    },
-    update: {
-      status: "ACTIVE",
-      stageProgrammeEnrollmentId: stageEnrollment.id,
-    },
+  return prisma.$transaction(async (tx) => {
+    const child = await tx.academyEnrollment.findUnique({
+      where: { userId_courseId: { userId, courseId: course.id } },
+    });
+    if (child) return child;
+
+    const created = await tx.academyEnrollment.create({
+      data: {
+        userId,
+        courseId: course.id,
+        status: "ACTIVE",
+        amountPaid: 0,
+      },
+    });
+    await tx.academyProgrammeAccessGrant.create({
+      data: {
+        programmeEnrollmentId: packageEnrollment.id,
+        courseId: course.id,
+        childEnrollmentId: created.id,
+      },
+    });
+    return created;
   });
 }
 
-
 /**
- * Materialise only child learning records covered by a verified stage
- * entitlement. Later stages are withheld until each subject's prior stage
- * has a recorded completion. Existing child IDs and progress are untouched.
+ * Materialise topic-stage child records only from the verified single package.
+ * Stage progression remains academic: a later stage is created only after its
+ * prerequisite stage for that topic has a recorded completion.
  */
 export async function syncComputerDigitalStageLearningEnrollments(userId: string) {
-  const stageEnrollments = await prisma.academyProgrammeStageEnrollment.findMany({
+  const packageEnrollment = await prisma.academyProgrammeEnrollment.findUnique({
     where: {
-      userId,
-      programmeId: COMPUTER_DIGITAL_PROGRAMME.id,
-      status: { in: ["ACTIVE", "COMPLETED"] },
-      mappingVersion: 2,
+      userId_programmeId: {
+        userId,
+        programmeId: COMPUTER_DIGITAL_PROGRAMME.id,
+      },
     },
   });
+  if (
+    !packageEnrollment ||
+    packageEnrollment.status !== "ACTIVE" ||
+    packageEnrollment.mappingVersion !== COMPUTER_DIGITAL_PROGRAMME.mappingVersion
+  ) return { createdOrUpdated: 0 };
 
   let createdOrUpdated = 0;
-  for (const stageEnrollment of stageEnrollments) {
-    const stageCourses = [...programmeStageById.values()].filter((course) => {
-      const mapping = resolveComputerDigitalStage(course.id, course.pathwayId);
-      return mapping?.stage === stageEnrollment.stage;
-    });
+  for (const course of programmeStageCourses) {
+    if (!await hasCompletedPrerequisite(userId, course.prerequisiteCourseId)) continue;
 
-    for (const course of stageCourses) {
-      if (course.prerequisiteCourseId) {
-        const prerequisite = await prisma.academyEnrollment.findUnique({
-          where: { userId_courseId: { userId, courseId: course.prerequisiteCourseId } },
-          include: { completion: true },
-        });
-        if (prerequisite?.status !== "COMPLETED" || !prerequisite.completion) continue;
-      }
-
-      const existingChild = await prisma.academyEnrollment.findUnique({
+    await prisma.$transaction(async (tx) => {
+      const existing = await tx.academyEnrollment.findUnique({
         where: { userId_courseId: { userId, courseId: course.id } },
-        select: { id: true },
       });
-      // Never reassign or rewrite an existing individual/legacy child record.
-      if (existingChild) continue;
+      // Never reassign or rewrite an existing individual or legacy learning record.
+      if (existing) return;
 
-      await prisma.academyEnrollment.create({
+      const child = await tx.academyEnrollment.create({
+        data: { userId, courseId: course.id, status: "ACTIVE", amountPaid: 0 },
+      });
+      await tx.academyProgrammeAccessGrant.create({
         data: {
-          userId,
+          programmeEnrollmentId: packageEnrollment.id,
           courseId: course.id,
-          status: "ACTIVE",
-          amountPaid: 0,
-          stageProgrammeEnrollmentId: stageEnrollment.id,
+          childEnrollmentId: child.id,
         },
       });
       createdOrUpdated += 1;
-    }
+    });
   }
   return { createdOrUpdated };
 }
-
-// Stage-scoped entitlement regression checks are run by the Academy CI workflow.

@@ -9,8 +9,8 @@ const stored = {
   programmeEnrollmentId: "programme-enrol-1",
   amount: 1500,
   programmeEnrollment: {
-    programmeId: "computer-digital",
-    mappingVersion: 1,
+    programmeId: "computer-digital-five-stage-v3",
+    mappingVersion: 3,
   },
 };
 const payment = {
@@ -23,11 +23,11 @@ const payment = {
     userId: stored.userId,
     programmeId: stored.programmeEnrollment.programmeId,
     programmeEnrollmentId: stored.programmeEnrollmentId,
-    mappingVersion: 1,
+    mappingVersion: 3,
   },
 };
 
-test("accepts a matching successful KES Computer & Digital package payment", () => {
+test("accepts the single KSh 1,500 all-stage package payment", () => {
   assert.equal(validateAcademyProgrammePayment(payment, stored, stored.userId), true);
 });
 
@@ -43,6 +43,10 @@ test("rejects another member, wrong purpose, programme or parent enrolment", () 
   assert.throws(() => validateAcademyProgrammePayment({ ...payment, metadata: { ...payment.metadata, programmeId: "other" } }, stored), /metadata/);
   assert.throws(() => validateAcademyProgrammePayment({ ...payment, metadata: { ...payment.metadata, programmeEnrollmentId: "other" } }, stored), /metadata/);
   assert.throws(() => validateAcademyProgrammePayment({ ...payment, metadata: { ...payment.metadata, mappingVersion: 2 } }, stored), /metadata/);
+});
+
+test("rejects any saved amount other than the single KSh 1,500 package", () => {
+  assert.throws(() => validateAcademyProgrammePayment(payment, { ...stored, amount: 3500 }), /KSh 1,500/);
 });
 
 test("rejects mismatched references and providers", () => {

@@ -6,6 +6,7 @@ import { getAcademyUser } from "@/lib/academy-auth";
 import { findAcademyCourse } from "@/lib/academy-catalog";
 import { processAcademyCoursePayment } from "@/lib/academy-payments";
 import { isAcademyCurriculumBackedCourse, isAcademyPilotCourse, isRetiredDuplicateAcademyCourse } from "@/lib/academy-catalog-policy";
+import { isComputerDigitalProgrammeCourse } from "@/lib/academy-programme-catalog";
 
 export const runtime = "nodejs";
 
@@ -117,6 +118,17 @@ export async function POST(request: Request) {
         enrollmentStatus: existing.status,
         message: "You are already enrolled in this course.",
       });
+    }
+
+    // Computer & Digital Skills has one package price, never per-stage or
+    // per-topic checkout. Existing active/completed historical enrolments were
+    // returned above and remain intact.
+    if (isComputerDigitalProgrammeCourse(course.id, course.pathwayId)) {
+      return NextResponse.json({
+        error: "Separate topic and stage checkout is not available. The single KSh 1,500 Computer & Digital Skills package covers all 31 topics across all five stages. Package checkout remains closed pending qualified academic approval. No payment was initiated.",
+        academicApprovalStatus: "PENDING_REVIEW",
+        packagePriceKsh: 1500,
+      }, { status: 409 });
     }
 
     // Programme stages are eligible for paid enrolment only where dedicated
