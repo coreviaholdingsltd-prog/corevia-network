@@ -735,15 +735,15 @@ export default function AcademyPage() {
                     <div>
                       <h3 className="text-base font-bold text-white sm:text-lg">{shelf.title}</h3>
                       <p className="mt-1 text-xs text-slate-400">{shelf.description}</p>
-                      {shelf.id === "computer-digital" && <p className="mt-1 text-[11px] font-semibold text-cyan-200">Certificate package: KSh 1,500 covers all 31 topic areas at Certificate stage. Diploma KSh 3,500 · Degree KSh 7,500 · Masters KSh 12,500 · Doctoral Research Preparation KSh 20,000. Each stage is separately paid and unlocks only that stage. OneDrive & SharePoint is integrated under Computer Basics & Microsoft 365.</p>}
+                      {shelf.id === "computer-digital" && <p className="mt-1 text-[11px] font-semibold text-cyan-200">One KSh 1,500 package covers all 31 topic areas across Certificate, Diploma, Degree, Masters and Doctoral Research Preparation. Academic progression requirements still apply. No separate stage or topic checkout. OneDrive & SharePoint is integrated under Computer Basics & Microsoft 365.</p>}
                     </div>
                     <span className="shrink-0 rounded-full bg-cyan-300/10 px-3 py-1 text-[10px] font-semibold text-cyan-200">{shelf.id === "computer-digital" ? "31 topic areas" : `${shelf.courses.length} topics`}</span>
                   </div>
                   {shelf.id === "computer-digital" && (
                     <div className="mb-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-cyan-300/20 bg-cyan-300/5 p-3">
                       <div>
-                        <p className="text-xs font-bold text-cyan-100">Certificate stage package · KSh 1,500</p>
-                        <p className="mt-1 text-[10px] text-slate-400">One Certificate-stage package covers all 31 topic areas. Each higher stage has its own fee and access entitlement.</p>
+                        <p className="text-xs font-bold text-cyan-100">Complete five-stage package · KSh 1,500</p>
+                        <p className="mt-1 text-[10px] text-slate-400">One package covers all 31 topics across all five stages. Progression through later stages follows the required academic completion pathway.</p>
                       </div>
                       <button
                         type="button"
@@ -751,7 +751,7 @@ export default function AcademyPage() {
                         onClick={() => void enrollComputerDigitalPackage()}
                         className="rounded-lg bg-cyan-300 px-3 py-2 text-[11px] font-bold text-slate-950 disabled:cursor-not-allowed disabled:opacity-50"
                       >
-                        {working === "computer-digital" ? "Please wait…" : COMPUTER_DIGITAL_PROGRAMME.checkoutEnabled ? "Certificate stage · KSh 1,500" : "Stage enrolment pending review"}
+                        {working === "computer-digital" ? "Please wait…" : COMPUTER_DIGITAL_PROGRAMME.checkoutEnabled ? "KSh 1,500 complete package" : "Package checkout pending academic approval"}
                       </button>
                     </div>
                   )}
@@ -871,7 +871,7 @@ export default function AcademyPage() {
             <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
               <div className="rounded-xl bg-slate-950 p-3"><p className="text-[10px] text-slate-400">Programme stage</p><p className="mt-1 text-sm font-bold text-white">{selected.programmeLevel || selected.level}</p></div>
               <div className="rounded-xl bg-slate-950 p-3"><p className="text-[10px] text-slate-400">Lessons</p><p className="mt-1 text-sm font-bold text-white">{selected.lessonsCount}</p></div>
-              <div className="rounded-xl bg-slate-950 p-3"><p className="text-[10px] text-slate-400">Enrolment fee</p><p className="mt-1 text-sm font-bold text-white">{money(selected.priceKsh)}</p></div>
+              <div className="rounded-xl bg-slate-950 p-3"><p className="text-[10px] text-slate-400">{selectedIsComputerDigital ? "Complete five-stage package" : "Enrolment fee"}</p><p className="mt-1 text-sm font-bold text-white">{selectedIsComputerDigital ? "KSh 1,500" : money(selected.priceKsh)}</p></div>
             </div>
             {selected.locked && <p className="mt-4 rounded-xl border border-amber-300/20 bg-amber-300/10 p-3 text-sm text-amber-100">Complete the previous programme stage before enrolling in this stage.</p>}
             {selected.isProgrammeStage && !selected.academicApproved && selected.pilotEnrollmentOpen && (
