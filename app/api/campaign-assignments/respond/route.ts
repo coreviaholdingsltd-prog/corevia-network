@@ -54,7 +54,7 @@ export async function POST(request: Request) {
     }, { isolationLevel: "Serializable", maxWait: 10000, timeout: 15000 });
 
     if ("error" in result) return NextResponse.json({ error: result.error }, { status: result.statusCode });
-    return NextResponse.json({ assignment: result.assignmentStatus, message: action === "ACCEPT" ? "You accepted the assignment. Follow the agreed scope and deadline before submitting evidence." : "You declined the offer. The system can match another eligible contributor." });
+    return NextResponse.json({ assignment: result.assignmentStatus, message: action === "ACCEPT" ? "You accepted the assignment. Before starting, confirm the delivery scope and deadline with the client; the offer expiry only limits how long you have to accept." : "You declined the offer. The system can match another eligible contributor." });
   } catch (error) {
     if (isCampaignWriteConflict(error)) {
       return NextResponse.json({ error: "This offer changed while you were responding. Refresh your offers before trying again." }, { status: 409 });
