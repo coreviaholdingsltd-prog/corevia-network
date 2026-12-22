@@ -153,3 +153,24 @@ test("rejects impossible calendar dates and out-of-range clock or timezone field
     assert.equal(result.transferInitiated, false, timestamp);
   }
 });
+
+test("accepts valid leap-day and timezone-offset evidence timestamps", () => {
+  for (const timestamp of ["2024-02-29T23:59:59Z", "2026-12-22T08:15:00+03:00"]) {
+    const result = evaluateCampaignPayout({
+      ...valid,
+      payment: { ...valid.payment, verifiedAt: timestamp },
+    });
+    assert.equal(result.eligible, true, timestamp);
+    assert.equal(result.transferInitiated, false, timestamp);
+  }
+});
+
+test("rejects a leap day in a non-leap year", () => {
+  const result = evaluateCampaignPayout({
+    ...valid,
+    payment: { ...valid.payment, verifiedAt: "2025-02-29T12:00:00Z" },
+  });
+  assert.equal(result.eligible, false);
+  assert.ok(result.blockers.includes("CAMPAIGN_FUNDS_NOT_VERIFIED"));
+  assert.equal(result.transferInitiated, false);
+});
