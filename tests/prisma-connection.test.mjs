@@ -74,13 +74,15 @@ test("Production keeps DATABASE_URL as migration source when both URLs exist", (
   assert.equal(url.hostname, "prod.example");
 });
 
-test("isolated Preview falls back to its direct URL for runtime only when pooled URL is absent", () => {
+test("isolated Preview runtime refuses to fall back to PRISMA_DATABASE_URL", () => {
   const env = {
     VERCEL_ENV: "preview",
     COREVIA_PREVIEW_DB_ISOLATED: "true",
-    PRISMA_DATABASE_URL: "postgresql://preview-direct.example/neondb",
+    PRISMA_DATABASE_URL: "postgresql://production-direct.example/neondb",
   };
-  assert.equal(getPrismaConnectionString(env), env.PRISMA_DATABASE_URL);
+  const url = new URL(getPrismaConnectionString(env));
+  assert.equal(url.hostname, "127.0.0.1");
+  assert.equal(url.port, "1");
 });
 
 test("Production keeps the pooled DATABASE_URL for runtime traffic", () => {
