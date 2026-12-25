@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out integration branch
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: integration/corevia-rise-safe-sync-20261225
           token: ${{ secrets.GITHUB_TOKEN }}
