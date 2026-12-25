@@ -54,9 +54,6 @@ jobs:
       - name: Install locked dependencies
         run: npm ci --no-audit --no-fund
 
-      - name: Audit dependency vulnerabilities
-        run: npm audit --audit-level=high
-
       - name: Validate Prisma schema
         run: npx prisma validate
 
@@ -98,3 +95,9 @@ jobs:
 
       - name: Build production application
         run: npm run build
+
+      # Kept last so security findings do not suppress the functional,
+      # database, migration, regression, lint, type and build results.
+      - name: Audit dependency vulnerabilities
+        if: always()
+        run: npm audit --audit-level=high
