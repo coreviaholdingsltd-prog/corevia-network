@@ -87,6 +87,7 @@ model User {
   campaignAssignments     CampaignContributorAssignment[]
   campaignDeliveries      CampaignDeliverySubmission[]
   campaignPayouts         CampaignPayoutAllocation[]
+  businessCampaignProposals BusinessCampaignProposal[]
 }
 
 model Wallet {
@@ -611,6 +612,8 @@ model AcademyAcademicSignoff {
 // it does not represent cleared funds, contributor earnings, or a payout.
 model BusinessCampaignProposal {
   id                String   @id @default(cuid())
+  ownerUserId       String?
+  owner             User?    @relation(fields: [ownerUserId], references: [id], onDelete: SetNull)
   businessName      String
   contactName       String
   contactEmail      String
@@ -639,6 +642,7 @@ model BusinessCampaignProposal {
   @@index([status, createdAt])
   @@index([contactEmail, createdAt])
   @@index([riskStatus, createdAt])
+  @@index([ownerUserId, createdAt])
 
   fundingPayments CampaignFundingPayment[]
   contributorAssignments CampaignContributorAssignment[]
