@@ -1,4 +1,6 @@
 import { NextResponse } from "next/server";
+import { cookies } from "next/headers";
+import { sessionCookieName, verifySession } from "@/lib/session";
 import { prisma } from "@/lib/prisma";
 import { getCampaignAdmin } from "@/lib/campaign-admin-auth";
 import { screenTrustSubmission } from "@/lib/corevia-trust-screening";
@@ -48,6 +50,22 @@ export async function POST(request: Request) {
     if (preferredDates.length > 240) return NextResponse.json({ error: "Preferred dates must be 240 characters or fewer." }, { status: 400 });
     if (successMetrics.length < 10 || successMetrics.length > 2000) return NextResponse.json({ error: "Describe how success will be measured." }, { status: 400 });
 
+    // Attach a proposal to the signed-in member only when the submitted
+    // contact email matches that account. Anonymous proposal intake remains
+    // available, but only account-linked proposals can later enter checkout.
+    const cookieStore = await cookies();
+    const session = verifySession(cookieStore.get(sessionCookieName)?.value);
+    let ownerUserId: string | null = null;
+    if (session) {
+      const account = await prisma.user.findUnique({
+        where: { id: session.userId },
+        select: { id: true, email: true },
+      });
+      if (account && account.email.toLowerCase() === contactEmail) {
+        ownerUserId = account.id;
+      }
+    }
+
     const since = new Date(Date.now() - 24 * 60 * 60 * 1000);
     const contactMatches = await prisma.businessCampaignProposal.count({
       where: {
@@ -66,6 +84,7 @@ export async function POST(request: Request) {
 
     const proposal = await prisma.businessCampaignProposal.create({
       data: {
+        ownerUserId,
         businessName, contactName, contactEmail,
         contactPhone: contactPhone || null,
         objective, audienceLocation, deliverables,

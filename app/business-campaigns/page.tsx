@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import BusinessCampaignForm from "./BusinessCampaignForm";
+import CampaignFundingPanel from "./CampaignFundingPanel";
 
 export const metadata: Metadata = {
   title: "Business Campaigns | Corevia Rise",
@@ -55,6 +56,7 @@ export default function BusinessCampaignsPage() {
       </section>
 
       <BusinessCampaignForm />
+      <CampaignFundingPanel />
 
       <section className="border-y border-[#182744]/10 bg-white">
         <div className="mx-auto grid max-w-6xl gap-8 px-5 py-12 md:grid-cols-2">

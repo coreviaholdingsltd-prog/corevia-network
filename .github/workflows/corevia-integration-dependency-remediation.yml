@@ -1,0 +1,52 @@
+name: Corevia integration dependency remediation
+
+on:
+  push:
+    branches:
+      - integration/corevia-rise-safe-sync-20261225
+    paths:
+      - ".github/workflows/corevia-integration-dependency-remediation.yml"
+      - "package.json"
+      - "package-lock.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: corevia-integration-dependency-remediation
+  cancel-in-progress: false
+
+jobs:
+  remediate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out integration branch
+        uses: actions/checkout@v4
+        with:
+          ref: integration/corevia-rise-safe-sync-20261225
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+      - name: Rebuild lockfile from reviewed manifest overrides
+        run: |
+          rm -f package-lock.json
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - name: Commit synchronized dependency manifest and lockfile
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package.json package-lock.json
+          if git diff --cached --quiet; then
+            echo "Dependency manifest and lockfile are already synchronized."
+          else
+            git commit -m "Synchronize lockfile with reviewed dependency fixes"
+            git push origin HEAD:integration/corevia-rise-safe-sync-20261225
+          fi
+      - name: Install exact committed lockfile
+        run: npm ci --no-audit --no-fund
+      - name: Verify high and critical vulnerabilities are resolved
+        run: npm audit --audit-level=high

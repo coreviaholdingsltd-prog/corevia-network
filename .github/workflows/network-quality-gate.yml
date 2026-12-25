@@ -71,6 +71,18 @@ jobs:
       - name: Run Prisma environment routing regression tests
         run: npm run test:database-routing
 
+      - name: Run campaign payout guard tests
+        run: npm run test:campaign-payout-guard
+
+      - name: Run campaign matching tests
+        run: npm run test:campaign-matching
+
+      - name: Run campaign write-conflict tests
+        run: npm run test:campaign-write-conflict
+
+      - name: Type-check complete application
+        run: npx tsc --noEmit
+
       - name: Lint complete application
         run: npm run lint
 
@@ -79,3 +91,7 @@ jobs:
 
       - name: Build production application
         run: npm run build
+
+      - name: Audit dependency vulnerabilities
+        if: always()
+        run: npm audit --audit-level=high

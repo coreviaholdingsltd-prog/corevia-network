@@ -89,6 +89,10 @@ model User {
   postedGigs              Gig[]
   gigApplications         GigApplication[]
   memberProfile           MemberProfile?
+  campaignAssignments      CampaignContributorAssignment[]
+  campaignDeliveries       CampaignDeliverySubmission[]
+  campaignPayouts           CampaignPayoutAllocation[]
+  businessCampaignProposals BusinessCampaignProposal[]
 }
 
 model Wallet {
@@ -733,6 +737,8 @@ model AcademyAcademicSignoff {
 // it does not represent cleared funds, contributor earnings, or a payout.
 model BusinessCampaignProposal {
   id                String   @id @default(cuid())
+  ownerUserId       String?
+  owner             User?    @relation(fields: [ownerUserId], references: [id], onDelete: SetNull)
   businessName      String
   contactName       String
   contactEmail      String
@@ -761,8 +767,12 @@ model BusinessCampaignProposal {
   @@index([status, createdAt])
   @@index([contactEmail, createdAt])
   @@index([riskStatus, createdAt])
+  @@index([ownerUserId, createdAt])
 
   fundingPayments CampaignFundingPayment[]
+  contributorAssignments CampaignContributorAssignment[]
+  deliverySubmissions CampaignDeliverySubmission[]
+  payoutAllocations CampaignPayoutAllocation[]
 }
 
 /// Immutable customer-funded campaign checkout allocation.
@@ -806,4 +816,79 @@ model CoreviaTillSettlementRun {
   @@index([createdAt])
   @@index([outcome, createdAt])
   @@index([reference])
+}
+
+
+model CampaignContributorAssignment {
+  id             String   @id @default(cuid())
+  proposalId     String
+  contributorId  String
+  amountKsh      Decimal  @db.Decimal(14, 2)
+  currency       String   @default("KES")
+  status         String   @default("OFFERED")
+  matchScore     Int      @default(0)
+  matchReasons   Json?
+  offeredAt      DateTime @default(now())
+  respondedAt    DateTime?
+  expiresAt      DateTime?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  proposal       BusinessCampaignProposal @relation(fields: [proposalId], references: [id], onDelete: Restrict)
+  contributor    User     @relation(fields: [contributorId], references: [id], onDelete: Restrict)
+  deliveries     CampaignDeliverySubmission[]
+
+  @@unique([proposalId, contributorId])
+  @@index([proposalId, status, createdAt])
+  @@index([contributorId, status, createdAt])
+}
+
+model CampaignDeliverySubmission {
+  id             String   @id @default(cuid())
+  proposalId     String
+  contributorId  String
+  assignmentId   String?
+  title          String
+  description    String   @db.Text
+  evidenceUrls   String[] @default([])
+  status         String   @default("SUBMITTED")
+  submittedAt    DateTime @default(now())
+  reviewedAt     DateTime?
+  reviewedBy     String?
+  reviewNotes    String?  @db.Text
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  proposal       BusinessCampaignProposal @relation(fields: [proposalId], references: [id], onDelete: Restrict)
+  contributor    User     @relation(fields: [contributorId], references: [id], onDelete: Restrict)
+  assignment     CampaignContributorAssignment? @relation(fields: [assignmentId], references: [id], onDelete: Restrict)
+  payout         CampaignPayoutAllocation?
+
+  @@index([proposalId, status, submittedAt])
+  @@index([contributorId, submittedAt])
+  @@index([assignmentId, submittedAt])
+}
+
+model CampaignPayoutAllocation {
+  id                       String   @id @default(cuid())
+  proposalId               String
+  contributorId            String
+  deliverySubmissionId     String   @unique
+  amountKsh                Decimal  @db.Decimal(14, 2)
+  currency                 String   @default("KES")
+  status                   String   @default("HELD")
+  recipientVerifiedAt      DateTime?
+  recipientVerifiedBy      String?
+  releaseApprovedAt       DateTime?
+  releaseApprovedBy       String?
+  payoutReference          String?  @unique
+  providerTransferCode     String?  @unique
+  paidAt                   DateTime?
+  lastError                String?  @db.Text
+  createdAt                DateTime @default(now())
+  updatedAt                DateTime @updatedAt
+  proposal                 BusinessCampaignProposal @relation(fields: [proposalId], references: [id], onDelete: Restrict)
+  contributor              User     @relation(fields: [contributorId], references: [id], onDelete: Restrict)
+  deliverySubmission       CampaignDeliverySubmission @relation(fields: [deliverySubmissionId], references: [id], onDelete: Restrict)
+
+  @@index([proposalId, status, createdAt])
+  @@index([contributorId, status, createdAt])
 }
