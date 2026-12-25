@@ -68,6 +68,27 @@ export default function CampaignFundingPanel() {
     return () => { cancelled = true; };
   }, [load]);
 
+  async function verifyFunding(reference: string) {
+    setBusy(reference);
+    setError("");
+    setMessage("");
+    try {
+      const response = await fetch("/api/business-campaigns/funding/verify", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ reference }),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Payment is not yet verified.");
+      setMessage("Campaign funding is verified. Existing campaign automation will evaluate its next eligible step.");
+      await load();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Unable to verify this payment.");
+    } finally {
+      setBusy("");
+    }
+  }
+
   async function fund(proposalId: string) {
     setBusy(proposalId);
     setError("");
@@ -102,7 +123,7 @@ export default function CampaignFundingPanel() {
         {signedIn && proposals.length > 0 && <div className="mt-5 space-y-4">
           {proposals.map((proposal) => {
             const funding = proposal.fundingPayments[0];
-            const eligible = proposal.status === "APPROVED" && proposal.riskStatus === "CLEAR" && !funding;
+            const eligible = proposal.status === "APPROVED" && proposal.riskStatus === "CLEAR" && (!funding || funding.status === "FAILED");
             return (
               <article key={proposal.id} className="rounded-2xl border border-[#182744]/10 p-4">
                 <div className="flex flex-wrap items-start justify-between gap-3">
@@ -120,7 +141,10 @@ export default function CampaignFundingPanel() {
                 {funding && <p className="mt-3 text-xs font-semibold">Funding: {funding.status}{funding.verifiedAt ? " · verified" : ""} · Reference {funding.providerReference}</p>}
                 {eligible && <button type="button" onClick={() => void fund(proposal.id)} disabled={busy === proposal.id || Boolean(busy)} className="mt-4 rounded-full bg-[#182744] px-5 py-3 text-sm font-bold text-white disabled:opacity-60">{busy === proposal.id ? "Opening secure checkout…" : "Fund approved campaign"}</button>}
                 {!eligible && !funding && <p className="mt-3 text-xs text-[#182744]/60">Funding becomes available after approval and risk clearance.</p>}
-                {funding?.status === "PENDING" && <p className="mt-3 text-xs text-[#805b0d]">A payment is pending. Verify its status before attempting another checkout.</p>}
+                {funding?.status === "PENDING" && <div className="mt-3">
+                  <p className="text-xs text-[#805b0d]">A payment is pending. Verify its status before attempting another checkout.</p>
+                  <button type="button" onClick={() => void verifyFunding(funding.providerReference)} disabled={Boolean(busy)} className="mt-2 rounded-full border border-[#182744]/20 px-4 py-2 text-xs font-bold disabled:opacity-60">{busy === funding.providerReference ? "Checking…" : "Verify pending payment"}</button>
+                </div>}
               </article>
             );
           })}
