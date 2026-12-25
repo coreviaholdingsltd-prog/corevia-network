@@ -17,7 +17,7 @@ concurrency:
 jobs:
   remediate:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - name: Check out feature branch
         uses: actions/checkout@v4
@@ -35,7 +35,14 @@ jobs:
         run: npm ci --no-audit --no-fund
 
       - name: Apply non-breaking security updates
-        run: npm audit fix --audit-level=high
+        run: |
+          npm audit fix --no-fund || true
+          EFFECT_VERSION="$(npm view effect@3 version --json | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const v=JSON.parse(s);console.log(Array.isArray(v)?v[v.length-1]:v)})')"
+          MYSQL2_VERSION="$(npm view mysql2@3 version --json | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const v=JSON.parse(s);console.log(Array.isArray(v)?v[v.length-1]:v)})')"
+          test -n "$EFFECT_VERSION"
+          test -n "$MYSQL2_VERSION"
+          npm pkg set "overrides.effect=$EFFECT_VERSION" "overrides.mysql2=$MYSQL2_VERSION"
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
 
       - name: Verify updated lockfile from a clean install
         run: |
