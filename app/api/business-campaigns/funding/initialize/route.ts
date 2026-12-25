@@ -56,33 +56,42 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "The approved campaign pricing is invalid. Contact Corevia for review." }, { status: 409 });
     }
 
-    const prior = await prisma.campaignFundingPayment.findMany({
-      where: { proposalId, status: { in: ["PAID", "PENDING"] } },
-      orderBy: { createdAt: "desc" },
-      take: 1,
-      select: { status: true, providerReference: true },
-    });
-    if (prior[0]?.status === "PAID") {
-      return NextResponse.json({ error: "This campaign already has verified funding.", alreadyFunded: true }, { status: 409 });
-    }
-    if (prior[0]?.status === "PENDING") {
-      return NextResponse.json({ error: "A campaign payment is already pending. Verify its status before starting another checkout.", reference: prior[0].providerReference }, { status: 409 });
-    }
-
     const reference = `CV-CAM-${Date.now()}-${crypto.randomBytes(5).toString("hex").toUpperCase()}`;
-    const saved = await prisma.campaignFundingPayment.create({
-      data: {
-        proposalId,
-        provider: "PAYSTACK",
-        providerReference: reference,
-        currency: "KES",
-        totalAmountKsh: total,
-        contributorBudgetKsh: budget,
-        serviceFeeKsh: fee,
-        status: "PENDING",
-      },
-      select: { id: true },
-    });
+    const reservation = await prisma.$transaction(async (tx) => {
+      // Serialize concurrent checkout attempts for this proposal so only one
+      // pending provider reference can be issued at a time.
+      const locked = await tx.$queryRaw<Array<{ id: string }>>`
+        SELECT "id" FROM "BusinessCampaignProposal" WHERE "id" = ${proposalId} FOR UPDATE
+      `;
+      if (locked.length !== 1) return { error: "Campaign proposal was not found.", status: 404 as const };
+      const prior = await tx.campaignFundingPayment.findFirst({
+        where: { proposalId, status: { in: ["PAID", "PENDING"] } },
+        orderBy: { createdAt: "desc" },
+        select: { status: true, providerReference: true },
+      });
+      if (prior?.status === "PAID") return { error: "This campaign already has verified funding.", status: 409 as const };
+      if (prior?.status === "PENDING") {
+        return { error: "A campaign payment is already pending. Verify its status before starting another checkout.", reference: prior.providerReference, status: 409 as const };
+      }
+      const saved = await tx.campaignFundingPayment.create({
+        data: {
+          proposalId,
+          provider: "PAYSTACK",
+          providerReference: reference,
+          currency: "KES",
+          totalAmountKsh: total,
+          contributorBudgetKsh: budget,
+          serviceFeeKsh: fee,
+          status: "PENDING",
+        },
+        select: { id: true },
+      });
+      return { saved };
+    }, { isolationLevel: "Serializable", maxWait: 10000, timeout: 15000 });
+    if ("error" in reservation) {
+      return NextResponse.json({ error: reservation.error, reference: "reference" in reservation ? reservation.reference : undefined }, { status: reservation.status });
+    }
+    const saved = reservation.saved;
 
     const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || new URL(request.url).origin;
     const response = await fetch("https://api.paystack.co/transaction/initialize", {
