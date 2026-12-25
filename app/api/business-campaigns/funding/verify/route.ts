@@ -26,7 +26,7 @@ export async function POST(request: Request) {
     });
     if (!saved) return NextResponse.json({ error: "Campaign funding reference was not found." }, { status: 404 });
     if (saved.proposal.ownerUserId !== session.userId) return NextResponse.json({ error: "This campaign payment belongs to another account." }, { status: 403 });
-    if (saved.status === "PAID") return NextResponse.json({ status: true, alreadyProcessed: true, proposalId: saved.proposalId });
+    if (saved.status === "PAID") return NextResponse.json({ ok: true, status: "PAID", alreadyProcessed: true, proposalId: saved.proposalId });
 
     const secretKey = process.env.PAYSTACK_SECRET_KEY;
     if (!secretKey) return NextResponse.json({ error: "Paystack is not configured." }, { status: 503 });
@@ -52,7 +52,7 @@ export async function POST(request: Request) {
       paid_at: data.data.paid_at ?? null,
       metadata: data.data.metadata ?? null,
     }, session.userId);
-    return NextResponse.json({ status: true, ...result });
+    return NextResponse.json({ ok: true, ...result });
   } catch (error) {
     console.error("Campaign funding verification failed:", error);
     return NextResponse.json({ error: error instanceof Error ? error.message : "Unable to verify campaign funding." }, { status: 400 });
