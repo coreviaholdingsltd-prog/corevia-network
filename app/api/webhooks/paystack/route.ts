@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { processMembershipPayment } from "@/lib/membership-payment";
 import { processAcademyCoursePayment } from "@/lib/academy-payments";
 import { processWalletDepositPayment } from "@/lib/wallet-deposit-payment";
+import { processCampaignFundingPayment } from "@/lib/campaign-funding-payment";
 import { applyPaystackTransferOutcome } from "@/lib/paystack-transfer-settlement";
 import { matchesTillTransfer, resolveTillWebhookStatus, resolveTillBatchWebhookStatus } from "@/lib/corevia-till-settlement";
 import { isValidPaystackSignature, isValidPaystackSigningSecretSignature } from "@/lib/paystack-webhook-signature";
