@@ -36,8 +36,24 @@ export default function CampaignFundingPanel() {
   }, []);
 
   useEffect(() => {
-    void load().catch((err) => setError(err instanceof Error ? err.message : "Unable to load your campaigns."));
-  }, [load]);
+    let cancelled = false;
+    fetch("/api/business-campaigns/mine", { cache: "no-store" })
+      .then(async (response) => {
+        const data = await response.json();
+        if (response.status === 401) return { signedIn: false as const, proposals: [] as Proposal[] };
+        if (!response.ok) throw new Error(data.error || "Unable to load your campaigns.");
+        return { signedIn: true as const, proposals: (data.proposals || []) as Proposal[] };
+      })
+      .then((result) => {
+        if (cancelled) return;
+        setSignedIn(result.signedIn);
+        setProposals(result.proposals);
+      })
+      .catch((err: unknown) => {
+        if (!cancelled) setError(err instanceof Error ? err.message : "Unable to load your campaigns.");
+      });
+    return () => { cancelled = true; };
+  }, []);
 
   useEffect(() => {
     const reference = new URLSearchParams(window.location.search).get("funding");
