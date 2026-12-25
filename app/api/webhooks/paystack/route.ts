@@ -307,6 +307,16 @@ export async function POST(request: Request) {
           metadata: payment.metadata ?? null,
         });
         console.log("Corevia Academy payment processed:", result);
+      } else if (purpose === "COREVIA_BUSINESS_CAMPAIGN_FUNDING") {
+        const result = await processCampaignFundingPayment({
+          reference: String(payment.reference ?? ""),
+          amount: Number(payment.amount ?? 0),
+          currency: String(payment.currency ?? ""),
+          status: String(payment.status ?? ""),
+          paid_at: payment.paid_at ?? null,
+          metadata: payment.metadata ?? null,
+        });
+        console.log("Corevia campaign funding webhook processed:", result);
       } else if (purpose === "COREVIA_WALLET_DEPOSIT") {
         const result = await processWalletDepositPayment({
           reference: String(payment.reference ?? ""),
