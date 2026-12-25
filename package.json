@@ -15,7 +15,8 @@
     "test:trust-screening": "node --experimental-strip-types --test tests/corevia-trust-screening.test.mjs",
     "test:campaign-payout-guard": "node --test tests/corevia-campaign-payout-guard.test.mjs",
     "test:campaign-matching": "node --test tests/corevia-campaign-matching.test.mjs",
-    "test:campaign-write-conflict": "node --test tests/corevia-campaign-write-conflict.test.mjs"
+    "test:campaign-write-conflict": "node --test tests/corevia-campaign-write-conflict.test.mjs",
+    "test:prisma-connection": "node --test tests/prisma-connection.test.mjs"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.10.0",
