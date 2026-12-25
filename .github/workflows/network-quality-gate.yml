@@ -96,8 +96,9 @@ jobs:
       - name: Build production application
         run: npm run build
 
-      # Kept last so security findings do not suppress the functional,
-      # database, migration, regression, lint, type and build results.
+      # Kept last so security findings do not suppress functional checks.
+      # Runs against the exact lockfile under test, including compatible
+      # transitive security overrides committed to this feature branch.
       - name: Audit dependency vulnerabilities
         if: always()
         run: npm audit --audit-level=high
