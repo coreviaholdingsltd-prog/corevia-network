@@ -7,6 +7,8 @@ on:
   push:
     branches:
       - main
+      - feature/corevia-rise-delivery-payout-guardrails
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -17,9 +19,9 @@ concurrency:
 
 jobs:
   quality:
-    name: Database, lint, Academy audit and production build
+    name: Database, tests, security, lint, Academy audit and production build
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     env:
       # Isolated ephemeral CI database. Never points at Neon or Production.
       DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/corevia_ci?schema=public
@@ -40,15 +42,20 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 24
+          node-version: 26
           cache: npm
 
       - name: Install locked dependencies
         run: npm ci --no-audit --no-fund
+
+      - name: Audit dependency vulnerabilities
+        run: npm audit --audit-level=high
 
       - name: Validate Prisma schema
         run: npx prisma validate
@@ -56,14 +63,35 @@ jobs:
       - name: Apply every migration to isolated PostgreSQL
         run: npx prisma migrate deploy
 
+      - name: Verify migration state
+        run: npx prisma migrate status
+
       - name: Generate Prisma Client
         run: npx prisma generate
 
-      - name: Run Paystack payout safety regression tests
+      - name: Run payment and payout safety regression tests
         run: npm run test:payments
+
+      - name: Run trust-screening tests
+        run: npm run test:trust-screening
+
+      - name: Run campaign payout guard tests
+        run: npm run test:campaign-payout-guard
+
+      - name: Run campaign matching tests
+        run: npm run test:campaign-matching
+
+      - name: Run campaign write-conflict tests
+        run: npm run test:campaign-write-conflict
+
+      - name: Run Prisma Preview/Production isolation tests
+        run: npm run test:prisma-connection
 
       - name: Lint complete application
         run: npm run lint
+
+      - name: Type-check complete application
+        run: npx tsc --noEmit
 
       - name: Audit Academy source structure
         run: npm run academy:audit
