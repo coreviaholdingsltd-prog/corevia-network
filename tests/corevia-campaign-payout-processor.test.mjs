@@ -4,6 +4,7 @@ import {
   campaignPayoutTestMode,
   campaignPayoutReference,
   validCampaignTransfer,
+  validCampaignRecipient,
 } from "../lib/corevia-campaign-payout-processor.mjs";
 
 const preview = {
@@ -32,4 +33,15 @@ test("provider response must match reference, amount and KES currency", () => {
   assert.equal(validCampaignTransfer({ ...valid, data: { ...valid.data, amount: 12499 } }, "cvc-a1", 125), false);
   assert.equal(validCampaignTransfer({ ...valid, data: { ...valid.data, currency: "USD" } }, "cvc-a1", 125), false);
   assert.equal(validCampaignTransfer({ ...valid, data: { ...valid.data, reference: "other" } }, "cvc-a1", 125), false);
+});
+
+test("recipient verification binds the Paystack recipient to the verified Kenyan M-PESA number", () => {
+  const payload = { status: true, data: {
+    recipient_code: "RCP_test", account_number: "254712345678",
+    currency: "KES", type: "mobile_money", bank_code: "MPESA",
+  } };
+  assert.equal(validCampaignRecipient(payload, "RCP_test", "254712345678"), true);
+  assert.equal(validCampaignRecipient(payload, "RCP_other", "254712345678"), false);
+  assert.equal(validCampaignRecipient(payload, "RCP_test", "254700000000"), false);
+  assert.equal(validCampaignRecipient({ ...payload, data: { ...payload.data, bank_code: "OTHER" } }, "RCP_test", "254712345678"), false);
 });
