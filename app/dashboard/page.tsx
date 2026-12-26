@@ -18,6 +18,7 @@ type Referral = {
   membershipStatus: string;
   membershipPaidAt: string | null;
   rewardEarned: number;
+  level: 1 | 2;
 };
 type ReferralData = {
   status: boolean;
@@ -455,19 +456,20 @@ export default function Dashboard() {
               )}
               {referrals && referrals.clients.length > 0 && (
                 <div className="overflow-hidden rounded-2xl border border-[#182744]/[.08] bg-white shadow-sm">
-                  <div className="hidden grid-cols-[1.4fr_1fr_.8fr_.8fr] gap-4 border-b border-[#182744]/[.08] bg-[#f7f0df] px-5 py-3 text-[10px] font-bold uppercase tracking-[.12em] text-[#263c61]/50 sm:grid">
-                    <span>Member</span><span>Registered</span><span>Membership</span><span>Reward</span>
+                  <div className="hidden grid-cols-[1.2fr_.55fr_1fr_.8fr_.8fr] gap-4 border-b border-[#182744]/[.08] bg-[#f7f0df] px-5 py-3 text-[10px] font-bold uppercase tracking-[.12em] text-[#263c61]/50 sm:grid">
+                    <span>Member</span><span>Level</span><span>Registered</span><span>Membership</span><span>Reward</span>
                   </div>
                   <div className="divide-y divide-[#182744]/[.07]">
                     {referrals.clients.map((client) => {
                       const status = (client.membershipStatus || "PENDING").toUpperCase();
                       const active = status === "ACTIVE";
                       return (
-                        <article key={client.id} className="grid gap-3 px-5 py-4 sm:grid-cols-[1.4fr_1fr_.8fr_.8fr] sm:items-center sm:gap-4">
+                        <article key={client.id} className="grid gap-3 px-5 py-4 sm:grid-cols-[1.2fr_.55fr_1fr_.8fr_.8fr] sm:items-center sm:gap-4">
                           <div>
                             <h3 className="text-sm font-semibold">{client.name || "Network Member"}</h3>
-                            <p className="mt-1 text-[10px] text-[#263c61]/45 sm:hidden">Registered {formatDate(client.registeredAt)}</p>
+                            <p className="mt-1 text-[10px] text-[#263c61]/45 sm:hidden">Level {client.level} · Registered {formatDate(client.registeredAt)}</p>
                           </div>
+                          <p className="hidden text-xs font-semibold text-[#263c61]/60 sm:block">Level {client.level}</p>
                           <p className="hidden text-xs text-[#263c61]/60 sm:block">{formatDate(client.registeredAt)}</p>
                           <div>
                             <span className={`inline-flex rounded-full px-2.5 py-1 text-[10px] font-bold ${active ? "bg-emerald-50 text-emerald-800" : status === "SUSPENDED" ? "bg-red-50 text-red-700" : "bg-amber-50 text-amber-800"}`}>{status}</span>
