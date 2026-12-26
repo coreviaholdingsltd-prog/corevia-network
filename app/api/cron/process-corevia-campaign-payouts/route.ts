@@ -69,6 +69,8 @@ export async function GET(request: Request) {
           OR: [{ processorStatus: null }, { processorStatus: "queued" }],
           recipientVerifiedAt: { not: null },
           recipientVerifiedBy: { not: null },
+          recipientVerificationEvidence: { not: null },
+          releaseApprovalEvidence: { not: null },
           releaseApprovedAt: { not: null },
           releaseApprovedBy: { not: null },
           beneficiaryPhone: { not: null },
