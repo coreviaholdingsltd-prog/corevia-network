@@ -17,7 +17,8 @@
     "test:database-routing": "node --test tests/prisma-connection.test.mjs",
     "test:campaign-payout-guard": "node --test tests/corevia-campaign-payout-guard.test.mjs",
     "test:campaign-matching": "node --test tests/corevia-campaign-matching.test.mjs",
-    "test:campaign-write-conflict": "node --test tests/corevia-campaign-write-conflict.test.mjs"
+    "test:campaign-write-conflict": "node --test tests/corevia-campaign-write-conflict.test.mjs",
+    "test:campaign-payout-processor": "node --test tests/corevia-campaign-payout-processor.test.mjs"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.10.0",
