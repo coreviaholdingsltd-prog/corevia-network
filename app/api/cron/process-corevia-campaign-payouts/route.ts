@@ -65,7 +65,7 @@ export async function GET(request: Request) {
         where: {
           status: "HELD",
           payoutReference: null,
-          processorStatus: { in: [null, "queued"] },
+          OR: [{ processorStatus: null }, { processorStatus: "queued" }],
           recipientVerifiedAt: { not: null },
           recipientVerifiedBy: { not: null },
           releaseApprovedAt: { not: null },
@@ -131,7 +131,7 @@ export async function GET(request: Request) {
       }
 
       const phone = String(candidate.beneficiaryPhone ?? "");
-      if (!/^254[17]\\d{8}$/.test(phone) || !String(candidate.recipientCode ?? "").trim()) {
+      if (!/^254[17]\d{8}$/.test(phone) || !String(candidate.recipientCode ?? "").trim()) {
         await tx.campaignPayoutAllocation.updateMany({
           where: { id: candidate.id, status: "HELD", payoutReference: null },
           data: { processorStatus: "held_recipient_data_invalid", lastError: "A verified Kenyan mobile number and Paystack recipient code are required." },
@@ -155,7 +155,8 @@ export async function GET(request: Request) {
       return {
         submit: {
           id: candidate.id, reference, amountKsh: money(candidate.amountKsh),
-          recipientCode: candidate.recipientCode,
+          recipientCode: String(candidate.recipientCode),
+          phone,
         },
       };
     }, { maxWait: 10000, timeout: 20000 });
@@ -213,6 +214,38 @@ export async function GET(request: Request) {
     }
 
     const payout = lock.submit!;
+
+    // Confirm Paystack still maps the recipient code to the verified M-PESA destination.
+    let recipientResponse: Response;
+    let recipientPayload: PaystackPayload | null;
+    try {
+      recipientResponse = await fetch(
+        "https://api.paystack.co/transferrecipient/" + encodeURIComponent(payout.recipientCode),
+        { headers: { Authorization: "Bearer " + key }, cache: "no-store", signal: AbortSignal.timeout(12000) },
+      );
+      recipientPayload = await recipientResponse.json().catch(() => null) as PaystackPayload | null;
+    } catch {
+      await prisma.campaignPayoutAllocation.updateMany({
+        where: { id: payout.id, status: "PROCESSING", payoutReference: payout.reference },
+        data: { processorStatus: "recipient_verification_pending", lastError: "Paystack recipient could not be re-verified; no transfer submitted." },
+      });
+      return NextResponse.json({ outcome: "recipient_verification_pending_no_transfer", reference: payout.reference });
+    }
+    const recipient = recipientPayload?.data as (PaystackPayload["data"] & { account_number?: string; bank_code?: string; type?: string }) | undefined;
+    if (
+      !recipientResponse.ok || recipientPayload?.status !== true ||
+      recipient?.account_number !== payout.phone ||
+      String(recipient?.currency ?? "").toUpperCase() !== "KES" ||
+      String(recipient?.type ?? "").toLowerCase() !== "mobile_money" ||
+      String(recipient?.bank_code ?? "").toUpperCase() !== "MPESA"
+    ) {
+      await prisma.campaignPayoutAllocation.updateMany({
+        where: { id: payout.id, status: "PROCESSING", payoutReference: payout.reference },
+        data: { processorStatus: "recipient_mismatch_review", lastError: "Paystack recipient did not match the verified M-PESA beneficiary; no transfer submitted." },
+      });
+      return NextResponse.json({ outcome: "recipient_mismatch_no_transfer", reference: payout.reference });
+    }
+
     let response: Response;
     let payload: PaystackPayload | null;
     try {
