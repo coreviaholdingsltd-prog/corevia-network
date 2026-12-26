@@ -1,0 +1,46 @@
+name: Corevia Preview campaign payout schedule
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: corevia-preview-campaign-payout-worker
+  cancel-in-progress: false
+
+jobs:
+  invoke-preview-worker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check Preview scheduler credentials
+        id: credentials
+        env:
+          PREVIEW_URL: ${{ secrets.COREVIA_PREVIEW_URL }}
+          PREVIEW_CRON_SECRET: ${{ secrets.COREVIA_PREVIEW_CRON_SECRET }}
+          VERCEL_BYPASS: ${{ secrets.COREVIA_PREVIEW_PROTECTION_BYPASS }}
+        run: |
+          if [ -z "$PREVIEW_URL" ] || [ -z "$PREVIEW_CRON_SECRET" ] || [ -z "$VERCEL_BYPASS" ]; then
+            echo "::warning::Preview scheduler secrets are not configured; safely skipping."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          case "$PREVIEW_URL" in
+            https://*.vercel.app) echo "ready=true" >> "$GITHUB_OUTPUT" ;;
+            *) echo "::error::Preview URL must be an HTTPS Vercel deployment URL."; exit 1 ;;
+          esac
+      - name: Invoke isolated Preview payout worker
+        if: steps.credentials.outputs.ready == 'true'
+        env:
+          PREVIEW_URL: ${{ secrets.COREVIA_PREVIEW_URL }}
+          PREVIEW_CRON_SECRET: ${{ secrets.COREVIA_PREVIEW_CRON_SECRET }}
+          VERCEL_BYPASS: ${{ secrets.COREVIA_PREVIEW_PROTECTION_BYPASS }}
+        run: |
+          curl --silent --show-error --fail-with-body --max-time 45 \
+            -H "Authorization: Bearer $PREVIEW_CRON_SECRET" \
+            -H "x-vercel-protection-bypass: $VERCEL_BYPASS" \
+            "$PREVIEW_URL/api/cron/process-corevia-campaign-payouts"
