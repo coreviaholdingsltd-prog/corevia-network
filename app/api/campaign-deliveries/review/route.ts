@@ -13,6 +13,30 @@ const money = (value: unknown) => Math.round(Number(value) * 100) / 100;
  * Staff review of submitted campaign evidence.
  * Acceptance creates a HELD payout allocation; it never releases funds.
  */
+export async function GET() {
+  const access = await getCampaignAdmin();
+  if (!access.user) return NextResponse.json({ error: access.error }, { status: access.status });
+  try {
+    const deliveries = await prisma.campaignDeliverySubmission.findMany({
+      where: { status: { in: ["SUBMITTED", "UNDER_REVIEW"] } },
+      orderBy: { submittedAt: "asc" },
+      take: 100,
+      select: {
+        id: true, proposalId: true, contributorId: true, assignmentId: true,
+        title: true, description: true, evidenceUrls: true, status: true,
+        submittedAt: true,
+        proposal: { select: { businessName: true, status: true, riskStatus: true } },
+        contributor: { select: { name: true, email: true } },
+        assignment: { select: { amountKsh: true, currency: true, status: true } },
+      },
+    });
+    return NextResponse.json({ deliveries });
+  } catch (error) {
+    console.error("Campaign delivery review queue failed:", error);
+    return NextResponse.json({ error: "Delivery review queue is temporarily unavailable." }, { status: 503 });
+  }
+}
+
 export async function PATCH(request: Request) {
   const access = await getCampaignAdmin();
   if (!access.user) return NextResponse.json({ error: access.error }, { status: access.status });
