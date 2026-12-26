@@ -1,0 +1,34 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {
+  campaignPayoutTestMode,
+  campaignPayoutReference,
+  validCampaignTransfer,
+} from "../lib/corevia-campaign-payout-processor.mjs";
+
+const preview = {
+  COREVIA_CAMPAIGN_PAYOUT_PROCESSOR_ENABLED: "true",
+  COREVIA_CAMPAIGN_PAYOUT_TEST_MODE_ENABLED: "true",
+  PAYSTACK_SECRET_KEY: "sk_test_example",
+};
+
+test("campaign payout test mode is strictly Preview and test-key only", () => {
+  assert.equal(campaignPayoutTestMode(preview, "preview"), true);
+  assert.equal(campaignPayoutTestMode(preview, "production"), false);
+  assert.equal(campaignPayoutTestMode({ ...preview, PAYSTACK_SECRET_KEY: "sk_live_example" }, "preview"), false);
+  assert.equal(campaignPayoutTestMode({ ...preview, COREVIA_CAMPAIGN_PAYOUT_TEST_MODE_ENABLED: "false" }, "preview"), false);
+  assert.equal(campaignPayoutTestMode({ ...preview, COREVIA_CAMPAIGN_PAYOUT_PROCESSOR_ENABLED: "false" }, "preview"), false);
+});
+
+test("campaign payout references are deterministic and bounded", () => {
+  assert.equal(campaignPayoutReference("allocation-123"), "cvc-allocation-123");
+  assert.equal(campaignPayoutReference(""), (() => { throw new Error("expected"); })());
+});
+
+test("provider response must match reference, amount and KES currency", () => {
+  const valid = { status: true, data: { reference: "cvc-a1", amount: 12500, currency: "KES" } };
+  assert.equal(validCampaignTransfer(valid, "cvc-a1", 125), true);
+  assert.equal(validCampaignTransfer({ ...valid, data: { ...valid.data, amount: 12499 } }, "cvc-a1", 125), false);
+  assert.equal(validCampaignTransfer({ ...valid, data: { ...valid.data, currency: "USD" } }, "cvc-a1", 125), false);
+  assert.equal(validCampaignTransfer({ ...valid, data: { ...valid.data, reference: "other" } }, "cvc-a1", 125), false);
+});
