@@ -28,20 +28,33 @@ export async function GET() {
       },
     });
 
-    const rewards = await prisma.referralReward.findMany({
-      where: {
-        recipientId: session.userId,
-        sourceUserId: { in: clients.map((client) => client.id) },
-      },
-      select: {
-        sourceUserId: true,
-        amount: true,
-        level: true,
-      },
-    });
+    const directIds = clients.map((client) => client.id);
+    const secondLevel = directIds.length
+      ? await prisma.user.findMany({
+          where: { referredById: { in: directIds } },
+          select: { id: true, membershipStatus: true },
+        })
+      : [];
 
+    const sourceIds = [...directIds, ...secondLevel.map((member) => member.id)];
+    const rewards = sourceIds.length
+      ? await prisma.referralReward.findMany({
+          where: {
+            recipientId: session.userId,
+            sourceUserId: { in: sourceIds },
+          },
+          select: {
+            sourceUserId: true,
+            amount: true,
+            level: true,
+          },
+        })
+      : [];
+
+    const directRewards = rewards.filter((reward) => reward.level === 1);
+    const indirectRewards = rewards.filter((reward) => reward.level === 2);
     const clientsWithRewards = clients.map((client) => {
-      const clientRewards = rewards.filter(
+      const clientRewards = directRewards.filter(
         (reward) => reward.sourceUserId === client.id,
       );
 
@@ -58,6 +71,9 @@ export async function GET() {
       };
     });
 
+    const sumRewards = (items: typeof rewards) =>
+      items.reduce((total, reward) => total + Number(reward.amount), 0);
+
     return NextResponse.json({
       status: true,
       total: clients.length,
@@ -68,6 +84,16 @@ export async function GET() {
         (client) => client.membershipStatus === "PENDING",
       ).length,
       clients: clientsWithRewards,
+      secondLevelTotal: secondLevel.length,
+      secondLevelActive: secondLevel.filter(
+        (member) => member.membershipStatus === "ACTIVE",
+      ).length,
+      secondLevelPending: secondLevel.filter(
+        (member) => member.membershipStatus === "PENDING",
+      ).length,
+      directRewardEarned: sumRewards(directRewards),
+      indirectRewardEarned: sumRewards(indirectRewards),
+      totalRewardEarned: sumRewards(rewards),
     });
   } catch (error) {
     console.error("Referral list error:", error);

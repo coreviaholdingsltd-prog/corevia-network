@@ -24,6 +24,12 @@ type ReferralData = {
   total: number;
   active: number;
   pending: number;
+  secondLevelTotal: number;
+  secondLevelActive: number;
+  secondLevelPending: number;
+  directRewardEarned: number;
+  indirectRewardEarned: number;
+  totalRewardEarned: number;
   clients: Referral[];
 };
 type DashboardResult = {
@@ -87,6 +93,8 @@ async function fetchDashboardData(signal?: AbortSignal): Promise<DashboardResult
       const referralResponse = await fetch("/api/my-referrals", { cache: "no-store", signal });
       const referralResult = (await referralResponse.json()) as {
         status?: boolean; total?: number; active?: number; pending?: number;
+        secondLevelTotal?: number; secondLevelActive?: number; secondLevelPending?: number;
+        directRewardEarned?: number; indirectRewardEarned?: number; totalRewardEarned?: number;
         clients?: Referral[]; error?: string;
       };
       if (!referralResponse.ok || referralResult.status !== true || !Array.isArray(referralResult.clients)) {
@@ -102,6 +110,12 @@ async function fetchDashboardData(signal?: AbortSignal): Promise<DashboardResult
           total: Number(referralResult.total) || 0,
           active: Number(referralResult.active) || 0,
           pending: Number(referralResult.pending) || 0,
+          secondLevelTotal: Number(referralResult.secondLevelTotal) || 0,
+          secondLevelActive: Number(referralResult.secondLevelActive) || 0,
+          secondLevelPending: Number(referralResult.secondLevelPending) || 0,
+          directRewardEarned: Number(referralResult.directRewardEarned) || 0,
+          indirectRewardEarned: Number(referralResult.indirectRewardEarned) || 0,
+          totalRewardEarned: Number(referralResult.totalRewardEarned) || 0,
           clients: referralResult.clients.map((client) => ({
             ...client, rewardEarned: Number(client.rewardEarned) || 0,
           })),
@@ -174,7 +188,7 @@ export default function Dashboard() {
       setCopyMessage("Automatic copying failed. Select and copy the referral link above.");
     }
   }
-  const totalRewards = referrals?.clients.reduce((sum, client) => sum + client.rewardEarned, 0) ?? 0;
+  const totalRewards = referrals?.totalRewardEarned ?? 0;
 
   async function handleSignOut() {
     try {
@@ -320,10 +334,13 @@ export default function Dashboard() {
               {referralError && <div role="alert" className="mb-4 rounded-xl border border-red-200 bg-white p-4 text-sm text-red-700">{referralError}</div>}
               <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
                 {[
-                  { label: "Total referrals", value: referrals ? String(referrals.total) : "—", note: "All registered referrals", icon: "◎" },
-                  { label: "Active members", value: referrals ? String(referrals.active) : "—", note: "Membership activated", icon: "✓" },
-                  { label: "Pending members", value: referrals ? String(referrals.pending) : "—", note: "Awaiting activation", icon: "◷" },
-                  { label: "Recorded rewards", value: referrals ? money(totalRewards) : "—", note: "Rewards recorded to date", icon: "◇" },
+                  { label: "Direct referrals", value: referrals ? String(referrals.total) : "—", note: "Members you invited", icon: "◎" },
+                  { label: "Active direct members", value: referrals ? String(referrals.active) : "—", note: "Direct memberships activated", icon: "✓" },
+                  { label: "Pending direct members", value: referrals ? String(referrals.pending) : "—", note: "Direct members awaiting activation", icon: "◷" },
+                  { label: "Second-level members", value: referrals ? String(referrals.secondLevelTotal) : "—", note: "Invited by your direct referrals", icon: "↗" },
+                  { label: "Direct rewards", value: referrals ? money(referrals.directRewardEarned) : "—", note: "Recorded level-one rewards", icon: "◇" },
+                  { label: "Indirect rewards", value: referrals ? money(referrals.indirectRewardEarned) : "—", note: "Recorded level-two rewards", icon: "◇" },
+                  { label: "Total recorded rewards", value: referrals ? money(totalRewards) : "—", note: "Direct + indirect rewards", icon: "◆" },
                 ].map((stat) => (
                   <article key={stat.label} className="rounded-2xl border border-[#182744]/[.08] bg-white p-4 shadow-sm shadow-[#182744]/[.03] sm:p-5">
                     <div className="flex items-center justify-between">
