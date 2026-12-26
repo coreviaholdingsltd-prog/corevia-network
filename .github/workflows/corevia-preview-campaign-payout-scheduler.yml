@@ -15,32 +15,45 @@ concurrency:
 jobs:
   invoke-preview-worker:
     runs-on: ubuntu-latest
+    environment: Preview
     timeout-minutes: 5
     steps:
-      - name: Check Preview scheduler credentials
+      - name: Check isolated Preview scheduler credentials
         id: credentials
         env:
-          PREVIEW_URL: ${{ secrets.COREVIA_PREVIEW_URL }}
-          PREVIEW_CRON_SECRET: ${{ secrets.COREVIA_PREVIEW_CRON_SECRET }}
-          VERCEL_BYPASS: ${{ secrets.COREVIA_PREVIEW_PROTECTION_BYPASS }}
+          PREVIEW_URL: ${{ vars.COREVIA_PREVIEW_BASE_URL }}
+          PREVIEW_CRON_SECRET: ${{ secrets.PREVIEW_CRON_SECRET }}
+          VERCEL_BYPASS: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
+          PREVIEW_DB_ISOLATED: ${{ vars.COREVIA_PREVIEW_DB_ISOLATED }}
         run: |
-          if [ -z "$PREVIEW_URL" ] || [ -z "$PREVIEW_CRON_SECRET" ] || [ -z "$VERCEL_BYPASS" ]; then
-            echo "::warning::Preview scheduler secrets are not configured; safely skipping."
-            echo "ready=false" >> "$GITHUB_OUTPUT"
-            exit 0
+          if [ "$PREVIEW_DB_ISOLATED" != "true" ]; then
+            echo "::error::Preview database isolation is not explicitly enabled."
+            exit 1
           fi
           case "$PREVIEW_URL" in
-            https://*.vercel.app) echo "ready=true" >> "$GITHUB_OUTPUT" ;;
+            https://*.vercel.app) ;;
             *) echo "::error::Preview URL must be an HTTPS Vercel deployment URL."; exit 1 ;;
           esac
-      - name: Invoke isolated Preview payout worker
+          if [ "$PREVIEW_URL" = "https://corevia-network-git-main-okerimaxwell8-2828.vercel.app" ]; then
+            echo "::error::Refusing to target the git-main alias because it resolves to Production."
+            exit 1
+          fi
+          test -n "$PREVIEW_CRON_SECRET" || { echo "::error::Preview CRON_SECRET is missing."; exit 1; }
+          test -n "$VERCEL_BYPASS" || { echo "::error::Preview deployment-protection bypass is missing."; exit 1; }
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+      - name: Invoke isolated Preview campaign payout worker
         if: steps.credentials.outputs.ready == 'true'
         env:
-          PREVIEW_URL: ${{ secrets.COREVIA_PREVIEW_URL }}
-          PREVIEW_CRON_SECRET: ${{ secrets.COREVIA_PREVIEW_CRON_SECRET }}
-          VERCEL_BYPASS: ${{ secrets.COREVIA_PREVIEW_PROTECTION_BYPASS }}
+          PREVIEW_URL: ${{ vars.COREVIA_PREVIEW_BASE_URL }}
+          PREVIEW_CRON_SECRET: ${{ secrets.PREVIEW_CRON_SECRET }}
+          VERCEL_BYPASS: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
         run: |
-          curl --silent --show-error --fail-with-body --max-time 45 \
+          status=$(curl --silent --show-error --max-time 45 -o response.json -w "%{http_code}" \
             -H "Authorization: Bearer $PREVIEW_CRON_SECRET" \
             -H "x-vercel-protection-bypass: $VERCEL_BYPASS" \
-            "$PREVIEW_URL/api/cron/process-corevia-campaign-payouts"
+            "$PREVIEW_URL/api/cron/process-corevia-campaign-payouts")
+          cat response.json
+          if [ "$status" -lt 200 ] || [ "$status" -ge 300 ]; then
+            echo "::error::Preview campaign payout worker returned HTTP $status."
+            exit 1
+          fi
