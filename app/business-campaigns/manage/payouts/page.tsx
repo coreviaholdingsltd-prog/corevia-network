@@ -51,7 +51,10 @@ export default function CampaignPayoutOperationsPage() {
     }
   }, []);
 
-  useEffect(() => { void load(); }, [load]);
+  useEffect(() => {
+    const timer = window.setTimeout(() => { void load(); }, 0);
+    return () => window.clearTimeout(timer);
+  }, [load]);
 
   async function submit(path: string, allocationId: string, body: Record<string, string>, success: string) {
     setSaving(allocationId);
