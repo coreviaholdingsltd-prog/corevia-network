@@ -16,7 +16,7 @@ export async function GET() {
       );
     }
 
-    const clients = await prisma.user.findMany({
+    const directClients = await prisma.user.findMany({
       where: { referredById: session.userId },
       orderBy: { createdAt: "desc" },
       select: {
@@ -28,19 +28,42 @@ export async function GET() {
       },
     });
 
-    const rewards = await prisma.referralReward.findMany({
-      where: {
-        recipientId: session.userId,
-        sourceUserId: { in: clients.map((client) => client.id) },
-      },
-      select: {
-        sourceUserId: true,
-        amount: true,
-        level: true,
-      },
-    });
+    const directIds = directClients.map((client) => client.id);
+    const indirectClients = directIds.length
+      ? await prisma.user.findMany({
+          where: { referredById: { in: directIds } },
+          orderBy: { createdAt: "desc" },
+          select: {
+            id: true,
+            name: true,
+            createdAt: true,
+            membershipStatus: true,
+            membershipPaidAt: true,
+          },
+        })
+      : [];
 
-    const clientsWithRewards = clients.map((client) => {
+    const networkClients = [
+      ...directClients.map((client) => ({ ...client, level: 1 })),
+      ...indirectClients.map((client) => ({ ...client, level: 2 })),
+    ];
+
+    const sourceUserIds = networkClients.map((client) => client.id);
+    const rewards = sourceUserIds.length
+      ? await prisma.referralReward.findMany({
+          where: {
+            recipientId: session.userId,
+            sourceUserId: { in: sourceUserIds },
+          },
+          select: {
+            sourceUserId: true,
+            amount: true,
+            level: true,
+          },
+        })
+      : [];
+
+    const clientsWithRewards = networkClients.map((client) => {
       const clientRewards = rewards.filter(
         (reward) => reward.sourceUserId === client.id,
       );
@@ -48,6 +71,7 @@ export async function GET() {
       return {
         id: client.id,
         name: client.name,
+        level: client.level,
         registeredAt: client.createdAt,
         membershipStatus: client.membershipStatus,
         membershipPaidAt: client.membershipPaidAt,
@@ -60,13 +84,15 @@ export async function GET() {
 
     return NextResponse.json({
       status: true,
-      total: clients.length,
-      active: clients.filter(
+      total: networkClients.length,
+      active: networkClients.filter(
         (client) => client.membershipStatus === "ACTIVE",
       ).length,
-      pending: clients.filter(
+      pending: networkClients.filter(
         (client) => client.membershipStatus === "PENDING",
       ).length,
+      directTotal: directClients.length,
+      indirectTotal: indirectClients.length,
       clients: clientsWithRewards,
     });
   } catch (error) {
