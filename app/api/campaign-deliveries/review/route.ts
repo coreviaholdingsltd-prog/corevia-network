@@ -94,7 +94,7 @@ export async function PATCH(request: Request) {
           },
         });
         if (changed.count !== 1) return { error: "Delivery changed during review. Refresh and try again.", status: 409 };
-        return { accepted: false as const, status: "REJECTED" };
+        return { accepted: false as const, deliveryStatus: "REJECTED" };
       }
 
       if (!delivery.assignmentId) {
