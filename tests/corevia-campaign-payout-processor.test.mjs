@@ -22,7 +22,8 @@ test("campaign payout test mode is strictly Preview and test-key only", () => {
 
 test("campaign payout references are deterministic and bounded", () => {
   assert.equal(campaignPayoutReference("allocation-123"), "cvc-allocation-123");
-  assert.equal(campaignPayoutReference(""), (() => { throw new Error("expected"); })());
+  assert.throws(() => campaignPayoutReference(""), /allocation id is required/);
+  assert.equal(campaignPayoutReference("x".repeat(80)).length, 44);
 });
 
 test("provider response must match reference, amount and KES currency", () => {
