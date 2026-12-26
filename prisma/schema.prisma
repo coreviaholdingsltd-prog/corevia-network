@@ -881,6 +881,8 @@ model CampaignPayoutAllocation {
   releaseApprovedBy        String?
   beneficiaryPhone         String?
   recipientCode            String?
+  recipientVerificationEvidence String? @db.Text
+  releaseApprovalEvidence String? @db.Text
   payoutReference          String?  @unique
   providerTransferCode     String?  @unique
   processorStatus          String?
