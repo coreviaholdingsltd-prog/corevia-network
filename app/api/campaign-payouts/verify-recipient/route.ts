@@ -46,7 +46,7 @@ export async function POST(request: Request) {
   }
 
   let response: Response;
-  let payload: any;
+  let payload: Record<string, unknown> | null;
   try {
     response = await fetch("https://api.paystack.co/transferrecipient", {
       method: "POST",
@@ -61,12 +61,18 @@ export async function POST(request: Request) {
       cache: "no-store",
       signal: AbortSignal.timeout(15000),
     });
-    payload = await response.json().catch(() => null);
+    const parsed: unknown = await response.json().catch(() => null);
+    payload = parsed && typeof parsed === "object" && !Array.isArray(parsed)
+      ? parsed as Record<string, unknown>
+      : null;
   } catch {
     return NextResponse.json({ error: "Paystack recipient registration could not be confirmed. No recipient was recorded; retry only after checking Paystack." }, { status: 503 });
   }
 
-  const recipientCode = clean(payload?.data?.recipient_code);
+  const recipientData = payload?.data && typeof payload.data === "object"
+    ? payload.data as Record<string, unknown>
+    : null;
+  const recipientCode = clean(recipientData?.recipient_code);
   if (!response.ok || !recipientCode || !validCampaignRecipient(payload, recipientCode, phone)) {
     return NextResponse.json({ error: "Paystack did not confirm an exact KES M-PESA recipient match. No payout release was approved." }, { status: 502 });
   }
