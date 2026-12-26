@@ -41,6 +41,12 @@ test("recipient verification binds the Paystack recipient to the verified Kenyan
     currency: "KES", type: "mobile_money", bank_code: "MPESA",
   } };
   assert.equal(validCampaignRecipient(payload, "RCP_test", "254712345678"), true);
+  const createResponse = { status: true, data: {
+    recipient_code: "RCP_create", currency: "KES", type: "mobile_money",
+    details: { account_number: "254712345678", bank_code: "MPESA" },
+  } };
+  assert.equal(validCampaignRecipient(createResponse, "RCP_create", "254712345678"), true);
+  assert.equal(validCampaignRecipient(createResponse, "RCP_create", "254700000000"), false);
   assert.equal(validCampaignRecipient(payload, "RCP_other", "254712345678"), false);
   assert.equal(validCampaignRecipient(payload, "RCP_test", "254700000000"), false);
   assert.equal(validCampaignRecipient({ ...payload, data: { ...payload.data, bank_code: "OTHER" } }, "RCP_test", "254712345678"), false);
