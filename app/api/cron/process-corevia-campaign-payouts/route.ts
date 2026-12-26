@@ -235,7 +235,6 @@ export async function GET(request: Request) {
       });
       return NextResponse.json({ outcome: "recipient_verification_pending_no_transfer", reference: payout.reference });
     }
-    const recipient = recipientPayload?.data as (PaystackPayload["data"] & { recipient_code?: string; account_number?: string; bank_code?: string; type?: string }) | undefined;
     if (
       !recipientResponse.ok ||
       !validCampaignRecipient(recipientPayload, payout.recipientCode, payout.phone)
