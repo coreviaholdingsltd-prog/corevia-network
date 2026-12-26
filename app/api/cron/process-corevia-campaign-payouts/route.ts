@@ -162,7 +162,7 @@ export async function GET(request: Request) {
     }, { maxWait: 10000, timeout: 20000 });
 
     if ("skipped" in lock) return NextResponse.json(lock);
-    if ("reconcile" in lock) {
+    if ("reconcile" in lock && lock.reconcile) {
       const payout = lock.reconcile;
       const reference = payout.payoutReference!;
       const response = await fetch(
@@ -213,7 +213,8 @@ export async function GET(request: Request) {
       return NextResponse.json({ outcome: "campaign_payout_pending", reference, providerStatus: status || "unknown" });
     }
 
-    const payout = lock.submit!;
+    if (!("submit" in lock) || !lock.submit) return NextResponse.json({ skipped: "no_campaign_payout_submission" });
+    const payout = lock.submit;
 
     // Confirm Paystack still maps the recipient code to the verified M-PESA destination.
     let recipientResponse: Response;
