@@ -80,7 +80,10 @@ export default function CampaignDeskPage() {
       <header className="border-b border-[#182744]/10 bg-white">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4">
           <Link href="/business-campaigns" className="font-black">COREVIA / CAMPAIGN DESK</Link>
-          <button onClick={() => { setLoading(true); void load(); }} className="rounded-full border border-[#182744]/20 px-4 py-2 text-sm font-semibold">Refresh</button>
+          <div className="flex items-center gap-3">
+            <Link href="/business-campaigns/manage/deliveries" className="text-sm font-semibold underline">Delivery reviews</Link>
+            <button onClick={() => { setLoading(true); void load(); }} className="rounded-full border border-[#182744]/20 px-4 py-2 text-sm font-semibold">Refresh</button>
+          </div>
         </div>
       </header>
       <section className="mx-auto max-w-7xl px-5 py-10">
