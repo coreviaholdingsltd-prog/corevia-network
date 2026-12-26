@@ -82,6 +82,7 @@ export default function CampaignDeskPage() {
           <Link href="/business-campaigns" className="font-black">COREVIA / CAMPAIGN DESK</Link>
           <div className="flex items-center gap-3">
             <Link href="/business-campaigns/manage/deliveries" className="text-sm font-semibold underline">Delivery reviews</Link>
+            <Link href="/business-campaigns/manage/payouts" className="text-sm font-semibold underline">Payout operations</Link>
             <button onClick={() => { setLoading(true); void load(); }} className="rounded-full border border-[#182744]/20 px-4 py-2 text-sm font-semibold">Refresh</button>
           </div>
         </div>
