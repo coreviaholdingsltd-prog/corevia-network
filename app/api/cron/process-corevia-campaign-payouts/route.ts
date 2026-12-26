@@ -5,6 +5,7 @@ import {
   campaignPayoutTestMode,
   campaignPayoutReference,
   validCampaignTransfer,
+  validCampaignRecipient,
 } from "@/lib/corevia-campaign-payout-processor.mjs";
 
 export const runtime = "nodejs";
@@ -232,13 +233,10 @@ export async function GET(request: Request) {
       });
       return NextResponse.json({ outcome: "recipient_verification_pending_no_transfer", reference: payout.reference });
     }
-    const recipient = recipientPayload?.data as (PaystackPayload["data"] & { account_number?: string; bank_code?: string; type?: string }) | undefined;
+    const recipient = recipientPayload?.data as (PaystackPayload["data"] & { recipient_code?: string; account_number?: string; bank_code?: string; type?: string }) | undefined;
     if (
-      !recipientResponse.ok || recipientPayload?.status !== true ||
-      recipient?.account_number !== payout.phone ||
-      String(recipient?.currency ?? "").toUpperCase() !== "KES" ||
-      String(recipient?.type ?? "").toLowerCase() !== "mobile_money" ||
-      String(recipient?.bank_code ?? "").toUpperCase() !== "MPESA"
+      !recipientResponse.ok ||
+      !validCampaignRecipient(recipientPayload, payout.recipientCode, payout.phone)
     ) {
       await prisma.campaignPayoutAllocation.updateMany({
         where: { id: payout.id, status: "PROCESSING", payoutReference: payout.reference },
