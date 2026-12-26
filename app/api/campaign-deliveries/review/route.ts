@@ -157,7 +157,7 @@ export async function PATCH(request: Request) {
           amountKsh,
           currency: "KES",
           status: "HELD",
-          processorStatus: "awaiting_recipient_verification",
+          processorStatus: "queued",
         },
         select: { id: true, status: true, amountKsh: true },
       });
