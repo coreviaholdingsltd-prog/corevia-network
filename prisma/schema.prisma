@@ -877,10 +877,17 @@ model CampaignPayoutAllocation {
   status                   String   @default("HELD")
   recipientVerifiedAt      DateTime?
   recipientVerifiedBy      String?
-  releaseApprovedAt       DateTime?
-  releaseApprovedBy       String?
+  releaseApprovedAt        DateTime?
+  releaseApprovedBy        String?
+  beneficiaryPhone         String?
+  recipientCode            String?
   payoutReference          String?  @unique
   providerTransferCode     String?  @unique
+  processorStatus          String?
+  attempts                 Int      @default(0)
+  initiatedAt              DateTime?
+  settledAt                DateTime?
+  lastVerifiedAt           DateTime?
   paidAt                   DateTime?
   lastError                String?  @db.Text
   createdAt                DateTime @default(now())
