@@ -98,26 +98,41 @@ export async function processCampaignFundingPayment(
       if (updated.count !== 1) throw new Error("Campaign funding payment changed during verification.");
     }
 
-    // Immediately classify the cleared gross receipt into Corevia revenue and
-    // the protected contributor pool. These are ledger allocations, not transfers.
-    await tx.ledgerEntry.createMany({
-      data: [
-        {
-          ownerType: "COREVIA",
-          amount: current.serviceFeeKsh,
-          type: "BUSINESS_CAMPAIGN_REVENUE",
-          reference: `CV-CAM-FEE-${current.id}`,
-          description: `Corevia campaign company fee for ${current.providerReference}`,
-        },
-        {
-          ownerType: "COREVIA",
-          amount: current.contributorBudgetKsh,
-          type: "BUSINESS_CAMPAIGN_CONTRIBUTOR_POOL",
-          reference: `CV-CAM-POOL-${current.id}`,
-          description: `Reserved contributor pool for ${current.providerReference}`,
-        },
-      ],
-      skipDuplicates: true,
+    // Classify the cleared receipt idempotently. Only the company fee enters
+    // the company Till queue; the contributor pool remains protected and is
+    // never treated as company revenue or remitted to the company Till.
+    const companyFeeEntry = await tx.ledgerEntry.upsert({
+      where: { reference: `CV-CAM-FEE-${current.id}` },
+      create: {
+        ownerType: "COREVIA",
+        amount: current.serviceFeeKsh,
+        type: "BUSINESS_CAMPAIGN_REVENUE",
+        reference: `CV-CAM-FEE-${current.id}`,
+        description: `Corevia campaign company fee for ${current.providerReference}`,
+      },
+      update: {},
+    });
+
+    await tx.ledgerEntry.upsert({
+      where: { reference: `CV-CAM-POOL-${current.id}` },
+      create: {
+        ownerType: "COREVIA",
+        amount: current.contributorBudgetKsh,
+        type: "BUSINESS_CAMPAIGN_CONTRIBUTOR_POOL",
+        reference: `CV-CAM-POOL-${current.id}`,
+        description: `Reserved contributor pool for ${current.providerReference}`,
+      },
+      update: {},
+    });
+
+    await tx.coreviaTillSettlement.upsert({
+      where: { ledgerEntryId: companyFeeEntry.id },
+      create: {
+        ledgerEntryId: companyFeeEntry.id,
+        amount: Number(current.serviceFeeKsh),
+        reference: `cvt-campaign-fee-${current.id}`,
+      },
+      update: {},
     });
 
     return {
