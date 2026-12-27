@@ -310,6 +310,8 @@ enum TransactionType {
   WALLET_DEPOSIT
   ACADEMY_COURSE_PAYMENT
   ACADEMY_PROGRAMME_PAYMENT
+  BUSINESS_CAMPAIGN_REVENUE
+  BUSINESS_CAMPAIGN_CONTRIBUTOR_POOL
 }
 
 enum TransactionStatus {
@@ -877,10 +879,19 @@ model CampaignPayoutAllocation {
   status                   String   @default("HELD")
   recipientVerifiedAt      DateTime?
   recipientVerifiedBy      String?
-  releaseApprovedAt       DateTime?
-  releaseApprovedBy       String?
+  releaseApprovedAt        DateTime?
+  releaseApprovedBy        String?
+  beneficiaryPhone         String?
+  recipientCode            String?
+  recipientVerificationEvidence String? @db.Text
+  releaseApprovalEvidence String? @db.Text
   payoutReference          String?  @unique
   providerTransferCode     String?  @unique
+  processorStatus          String?
+  attempts                 Int      @default(0)
+  initiatedAt              DateTime?
+  settledAt                DateTime?
+  lastVerifiedAt           DateTime?
   paidAt                   DateTime?
   lastError                String?  @db.Text
   createdAt                DateTime @default(now())

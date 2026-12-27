@@ -45,8 +45,11 @@ export async function POST(request: Request) {
     if (!Number.isFinite(budgetKsh) || budgetKsh < 1 || budgetKsh > MAX_BUDGET_KSH || !/^\d+(\.\d{1,2})?$/.test(String(body.budgetKsh).trim())) return NextResponse.json({ error: "Enter a campaign budget between KES 1 and KES 100,000,000." }, { status: 400 });
     if (!Object.prototype.hasOwnProperty.call(SERVICE_TIERS, serviceTier)) return NextResponse.json({ error: "Choose a valid Corevia service package." }, { status: 400 });
     const serviceFeePercent = SERVICE_TIERS[serviceTier];
-    const serviceFeeKsh = money(budgetKsh * serviceFeePercent / 100);
-    const totalAmountKsh = money(budgetKsh + serviceFeeKsh);
+    // The submitted budget is the gross amount the client pays into Corevia's Till.
+    // The company fee is carved out of cleared funds; contributors receive the remainder.
+    const totalAmountKsh = money(budgetKsh);
+    const serviceFeeKsh = money(totalAmountKsh * serviceFeePercent / 100);
+    const contributorBudgetKsh = money(totalAmountKsh - serviceFeeKsh);
     if (preferredDates.length > 240) return NextResponse.json({ error: "Preferred dates must be 240 characters or fewer." }, { status: 400 });
     if (successMetrics.length < 10 || successMetrics.length > 2000) return NextResponse.json({ error: "Describe how success will be measured." }, { status: 400 });
 
@@ -102,7 +105,7 @@ export async function POST(request: Request) {
       reference: proposal.id,
       createdAt: proposal.createdAt,
       screening: proposal.riskStatus,
-      pricing: { serviceTier, serviceFeePercent, contributorBudgetKsh: money(budgetKsh), serviceFeeKsh, totalAmountKsh, currency: "KES" },
+      pricing: { serviceTier, serviceFeePercent, grossCampaignAmountKsh: totalAmountKsh, contributorBudgetKsh, serviceFeeKsh, totalAmountKsh, currency: "KES" },
       message: "Your proposal has been received. Automated screening is not identity or business-registration verification; no campaign is public or funded at this stage.",
     }, { status: 201 });
   } catch (error) {
