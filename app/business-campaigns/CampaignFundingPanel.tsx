@@ -150,8 +150,9 @@ export default function CampaignFundingPanel() {
                   <p className="rounded-full bg-[#182744]/5 px-3 py-1 text-xs font-bold">{proposal.status.replaceAll("_", " ")}</p>
                 </div>
                 <div className="mt-3 grid grid-cols-2 gap-2 text-sm">
-                  <span className="text-[#182744]/60">Contributor budget</span><strong className="text-right">{ksh(proposal.budgetKsh)}</strong>
-                  <span className="text-[#182744]/60">Corevia service fee</span><strong className="text-right">{ksh(proposal.serviceFeeKsh)}</strong>
+                  <span className="text-[#182744]/60">Total campaign payment</span><strong className="text-right">{ksh(proposal.totalAmountKsh)}</strong>
+                  <span className="text-[#182744]/60">Contributor pool</span><strong className="text-right">{ksh(Number(proposal.totalAmountKsh) - Number(proposal.serviceFeeKsh))}</strong>
+                  <span className="text-[#182744]/60">Corevia company fee</span><strong className="text-right">{ksh(proposal.serviceFeeKsh)}</strong>
                   <span className="font-bold">Total</span><strong className="text-right">{ksh(proposal.totalAmountKsh)}</strong>
                 </div>
                 {funding && <p className="mt-3 text-xs font-semibold">Funding: {funding.status}{funding.verifiedAt ? " · verified" : ""} · Reference {funding.providerReference}</p>}
