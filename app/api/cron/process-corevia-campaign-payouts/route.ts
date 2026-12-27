@@ -71,7 +71,10 @@ export async function GET(request: Request) {
         where: {
           status: "HELD",
           payoutReference: null,
-          processorStatus: { in: [null, "queued", "recipient_verification_pending"] },
+          OR: [
+            { processorStatus: null },
+            { processorStatus: { in: ["queued", "recipient_verification_pending"] } },
+          ],
           recipientVerifiedAt: { not: null },
           recipientVerifiedBy: { not: null },
           recipientVerificationEvidence: { not: null },
