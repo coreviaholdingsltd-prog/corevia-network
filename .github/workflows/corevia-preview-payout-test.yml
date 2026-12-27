@@ -23,7 +23,7 @@ jobs:
     environment: Preview
     timeout-minutes: 5
     env:
-      PREVIEW_BASE_URL: ${{ github.ref == 'refs/heads/feat/campaign-payout-lifecycle-20261226' && 'https://corevia-network-pfejkqi6e-okerimaxwell8-2828.vercel.app' || vars.COREVIA_PREVIEW_BASE_URL }}
+      PREVIEW_BASE_URL: ${{ vars.COREVIA_PREVIEW_BASE_URL }}
     steps:
       - name: Verify Preview credentials are configured
         env:
@@ -38,6 +38,9 @@ jobs:
           esac
           if [ "$PREVIEW_BASE_URL" = "https://corevia-network-git-main-okerimaxwell8-2828.vercel.app" ]; then
             echo "::error::Refusing to target the git-main alias because it resolves to Production"; exit 1
+          fi
+          if [ "$PREVIEW_BASE_URL" = "https://network.coreviaholdingltd.com" ]; then
+            echo "::error::Refusing to target the public Production domain"; exit 1
           fi
           test -n "$PREVIEW_CRON_SECRET" || { echo "::error::PREVIEW_CRON_SECRET is missing"; exit 1; }
           test -n "$VERCEL_AUTOMATION_BYPASS_SECRET" || { echo "::error::VERCEL_AUTOMATION_BYPASS_SECRET is missing from GitHub Preview environment secrets"; exit 1; }
