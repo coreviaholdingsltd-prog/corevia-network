@@ -47,11 +47,14 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "This proposal must be approved and clear screening before checkout." }, { status: 409 });
     }
 
-    const budget = Number(proposal.budgetKsh);
+    const grossAmount = Number(proposal.budgetKsh);
     const fee = Number(proposal.serviceFeeKsh);
     const total = Number(proposal.totalAmountKsh);
-    if (!Number.isFinite(budget) || budget <= 0 || !Number.isFinite(fee) || fee < 0 ||
-        !Number.isFinite(total) || Math.abs(total - budget - fee) > 0.01 ||
+    const contributorBudget = Math.round((total - fee + Number.EPSILON) * 100) / 100;
+    if (!Number.isFinite(grossAmount) || grossAmount <= 0 || !Number.isFinite(fee) || fee < 0 ||
+        !Number.isFinite(total) || Math.abs(total - grossAmount) > 0.01 ||
+        !Number.isFinite(contributorBudget) || contributorBudget <= 0 ||
+        Math.abs(total - contributorBudget - fee) > 0.01 ||
         !Number.isSafeInteger(Math.round(total * 100))) {
       return NextResponse.json({ error: "The approved campaign pricing is invalid. Contact Corevia for review." }, { status: 409 });
     }
@@ -80,7 +83,7 @@ export async function POST(request: Request) {
           providerReference: reference,
           currency: "KES",
           totalAmountKsh: total,
-          contributorBudgetKsh: budget,
+          contributorBudgetKsh: contributorBudget,
           serviceFeeKsh: fee,
           status: "PENDING",
         },
