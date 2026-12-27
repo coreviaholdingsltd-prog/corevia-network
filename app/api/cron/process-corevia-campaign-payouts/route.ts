@@ -53,7 +53,25 @@ export async function GET(request: Request) {
       `;
       if (!locks[0]?.locked) return { skipped: "another_campaign_worker_running" as const };
 
-      // Always reconcile an existing transfer before considering another allocation.
+      // A process can stop after claiming an allocation but before recipient
+      // verification completes. That state is known not to have submitted a
+      // transfer, so safely release stale claims after the bounded provider timeout.
+      await tx.campaignPayoutAllocation.updateMany({
+        where: {
+          status: "PROCESSING",
+          processorStatus: "recipient_check_pending",
+          initiatedAt: { lt: new Date(Date.now() - 5 * 60 * 1000) },
+        },
+        data: {
+          status: "HELD",
+          payoutReference: null,
+          initiatedAt: null,
+          processorStatus: "recipient_verification_pending",
+          lastError: "A recipient check did not complete; no transfer was submitted. Safe to retry recipient verification.",
+        },
+      });
+
+      // Only states reached once the transfer request may have started are reconciled.
       const unresolved = await tx.campaignPayoutAllocation.findFirst({
         where: {
           status: "PROCESSING",
