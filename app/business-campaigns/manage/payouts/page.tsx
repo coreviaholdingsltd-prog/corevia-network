@@ -95,10 +95,10 @@ export default function CampaignPayoutOperationsPage() {
           Preview test mode only. Beneficiary verification requires independently checked ownership evidence.
           Release approval must be recorded by a third staff account, separate from the delivery reviewer and beneficiary verifier.
         </p>
-        <p className="mt-2 text-xs text-[#182744]/60">Signed in as {staffEmail || "authorised staff"}</p>
+        <p className="mt-2 text-xs text-[#182744]/60">{staffEmail ? `Authenticated staff: ${staffEmail}` : "Staff session not yet verified."}</p>
         {error && <p role="alert" className="mt-6 rounded-xl bg-[#a52e3f]/10 p-4 text-sm font-semibold text-[#a52e3f]">{error}</p>}
         {message && <p role="status" className="mt-6 rounded-xl bg-[#176b4a]/10 p-4 text-sm font-semibold text-[#176b4a]">{message}</p>}
-        {loading ? <p className="mt-8">Loading campaign payouts…</p> : allocations.length === 0 ? (
+        {loading ? <p className="mt-8">Loading campaign payouts…</p> : error ? null : allocations.length === 0 ? (
           <p className="mt-8 rounded-2xl border border-[#182744]/10 bg-white p-6">No campaign payout allocations have been created yet.</p>
         ) : (
           <div className="mt-8 space-y-5">
