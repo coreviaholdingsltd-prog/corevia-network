@@ -6,6 +6,7 @@ import {
   campaignPayoutReference,
   validCampaignTransfer,
   validCampaignRecipient,
+  CAMPAIGN_PAYOUT_RECONCILIATION_STATUSES,
 } from "@/lib/corevia-campaign-payout-processor.mjs";
 
 export const runtime = "nodejs";
@@ -54,7 +55,11 @@ export async function GET(request: Request) {
 
       // Always reconcile an existing transfer before considering another allocation.
       const unresolved = await tx.campaignPayoutAllocation.findFirst({
-        where: { status: "PROCESSING", payoutReference: { not: null } },
+        where: {
+          status: "PROCESSING",
+          payoutReference: { not: null },
+          processorStatus: { in: CAMPAIGN_PAYOUT_RECONCILIATION_STATUSES },
+        },
         orderBy: { initiatedAt: "asc" },
         select: {
           id: true, payoutReference: true, amountKsh: true, providerTransferCode: true,
@@ -66,7 +71,7 @@ export async function GET(request: Request) {
         where: {
           status: "HELD",
           payoutReference: null,
-          OR: [{ processorStatus: null }, { processorStatus: "queued" }],
+          processorStatus: { in: [null, "queued", "recipient_verification_pending"] },
           recipientVerifiedAt: { not: null },
           recipientVerifiedBy: { not: null },
           recipientVerificationEvidence: { not: null },
@@ -147,7 +152,7 @@ export async function GET(request: Request) {
         where: { id: candidate.id, status: "HELD", payoutReference: null },
         data: {
           status: "PROCESSING",
-          processorStatus: "submission_started",
+          processorStatus: "recipient_check_pending",
           payoutReference: reference,
           attempts: { increment: 1 },
           initiatedAt: new Date(),
@@ -231,7 +236,11 @@ export async function GET(request: Request) {
     } catch {
       await prisma.campaignPayoutAllocation.updateMany({
         where: { id: payout.id, status: "PROCESSING", payoutReference: payout.reference },
-        data: { processorStatus: "recipient_verification_pending", lastError: "Paystack recipient could not be re-verified; no transfer submitted." },
+        data: {
+          status: "HELD", payoutReference: null, initiatedAt: null,
+          processorStatus: "recipient_verification_pending",
+          lastError: "Paystack recipient could not be re-verified; no transfer submitted. Safe to retry recipient verification.",
+        },
       });
       return NextResponse.json({ outcome: "recipient_verification_pending_no_transfer", reference: payout.reference });
     }
@@ -241,9 +250,26 @@ export async function GET(request: Request) {
     ) {
       await prisma.campaignPayoutAllocation.updateMany({
         where: { id: payout.id, status: "PROCESSING", payoutReference: payout.reference },
-        data: { processorStatus: "recipient_mismatch_review", lastError: "Paystack recipient did not match the verified M-PESA beneficiary; no transfer submitted." },
+        data: {
+          status: "HELD", payoutReference: null, initiatedAt: null,
+          recipientVerifiedAt: null, recipientVerifiedBy: null,
+          recipientVerificationEvidence: null, beneficiaryPhone: null, recipientCode: null,
+          releaseApprovedAt: null, releaseApprovedBy: null, releaseApprovalEvidence: null,
+          processorStatus: "recipient_mismatch_review",
+          lastError: "Paystack recipient did not match the verified M-PESA beneficiary; no transfer submitted. Beneficiary and release checks must be repeated.",
+        },
       });
       return NextResponse.json({ outcome: "recipient_mismatch_no_transfer", reference: payout.reference });
+    }
+
+    // From this point onward the provider submission may occur. Mark it before
+    // the network call so a crash is reconciled by the same reference, never retried.
+    const submissionStarted = await prisma.campaignPayoutAllocation.updateMany({
+      where: { id: payout.id, status: "PROCESSING", payoutReference: payout.reference },
+      data: { processorStatus: "submission_started", lastError: null },
+    });
+    if (submissionStarted.count !== 1) {
+      return NextResponse.json({ outcome: "submission_claim_changed_no_transfer", reference: payout.reference }, { status: 409 });
     }
 
     let response: Response;
