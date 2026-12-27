@@ -5,6 +5,7 @@ import {
   campaignPayoutReference,
   validCampaignTransfer,
   validCampaignRecipient,
+  CAMPAIGN_PAYOUT_RECONCILIATION_STATUSES,
 } from "../lib/corevia-campaign-payout-processor.mjs";
 
 const preview = {
@@ -50,4 +51,14 @@ test("recipient verification binds the Paystack recipient to the verified Kenyan
   assert.equal(validCampaignRecipient(payload, "RCP_other", "254712345678"), false);
   assert.equal(validCampaignRecipient(payload, "RCP_test", "254700000000"), false);
   assert.equal(validCampaignRecipient({ ...payload, data: { ...payload.data, bank_code: "OTHER" } }, "RCP_test", "254712345678"), false);
+});
+
+test("recipient checks are not treated as submitted transfers during reconciliation", () => {
+  assert.equal(CAMPAIGN_PAYOUT_RECONCILIATION_STATUSES.includes("submission_started"), true);
+  assert.equal(CAMPAIGN_PAYOUT_RECONCILIATION_STATUSES.includes("submission_ambiguous"), true);
+  assert.equal(CAMPAIGN_PAYOUT_RECONCILIATION_STATUSES.includes("pending"), true);
+  assert.equal(CAMPAIGN_PAYOUT_RECONCILIATION_STATUSES.includes("success"), true);
+  assert.equal(CAMPAIGN_PAYOUT_RECONCILIATION_STATUSES.includes("recipient_check_pending"), false);
+  assert.equal(CAMPAIGN_PAYOUT_RECONCILIATION_STATUSES.includes("recipient_verification_pending"), false);
+  assert.equal(CAMPAIGN_PAYOUT_RECONCILIATION_STATUSES.includes("recipient_mismatch_review"), false);
 });
