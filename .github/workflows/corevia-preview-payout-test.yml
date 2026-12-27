@@ -23,13 +23,12 @@ jobs:
     environment: Preview
     timeout-minutes: 5
     env:
-      PREVIEW_BASE_URL: ${{ vars.COREVIA_PREVIEW_BASE_URL }}
+      PREVIEW_BASE_URL: https://corevia-network-git-feat-campaign-pay-326e4d-okerimaxwell8-2828.vercel.app
     steps:
       - name: Verify Preview credentials are configured
         env:
           PREVIEW_CRON_SECRET: ${{ secrets.PREVIEW_CRON_SECRET }}
           VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
-          PREVIEW_BASE_URL: ${{ vars.COREVIA_PREVIEW_BASE_URL }}
         run: |
           echo "::add-mask::$VERCEL_AUTOMATION_BYPASS_SECRET"
           case "$PREVIEW_BASE_URL" in
