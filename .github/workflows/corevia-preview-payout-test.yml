@@ -7,6 +7,7 @@ on:
   push:
     branches:
       - main
+      - feat/campaign-payout-lifecycle-20261226
 
 permissions:
   contents: read
@@ -17,7 +18,7 @@ concurrency:
 
 jobs:
   reconcile-preview-transfers:
-    if: github.ref == 'refs/heads/main' && vars.COREVIA_PREVIEW_DB_ISOLATED == 'true'
+    if: (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feat/campaign-payout-lifecycle-20261226') && vars.COREVIA_PREVIEW_DB_ISOLATED == 'true'
     runs-on: ubuntu-latest
     environment: Preview
     timeout-minutes: 5
