@@ -23,7 +23,7 @@ jobs:
     environment: Preview
     timeout-minutes: 5
     env:
-      PREVIEW_BASE_URL: ${{ vars.COREVIA_PREVIEW_BASE_URL }}
+      PREVIEW_BASE_URL: ${{ github.ref == 'refs/heads/feat/campaign-payout-lifecycle-20261226' && 'https://corevia-network-mxu9d0mw9-okerimaxwell8-2828.vercel.app' || vars.COREVIA_PREVIEW_BASE_URL }}
     steps:
       - name: Verify Preview credentials are configured
         env:
