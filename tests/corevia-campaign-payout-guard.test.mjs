@@ -87,6 +87,17 @@ test("requires three distinct people for delivery review, recipient verification
   assert.ok(sameVerifierAndApprover.blockers.includes("SEPARATION_OF_DUTIES_FAILED"));
 });
 
+test("blocks a contributor from reviewing their own delivery", () => {
+  const result = evaluateCampaignPayout({
+    ...valid,
+    delivery: { ...valid.delivery, reviewedBy: "member-1" },
+  });
+  assert.equal(result.eligible, false);
+  assert.equal(result.status, "HELD");
+  assert.ok(result.blockers.includes("DELIVERY_REVIEW_NOT_INDEPENDENT"));
+  assert.equal(result.transferInitiated, false);
+});
+
 test("blocks wrong payout currency and allocations that are no longer held", () => {
   const wrongCurrency = evaluateCampaignPayout({ ...valid, allocation: { ...valid.allocation, currency: "USD" } });
   const alreadyProcessed = evaluateCampaignPayout({
@@ -103,7 +114,6 @@ test("eligible result is only a handoff state and never initiates a transfer", (
   assert.equal(result.status, "READY_FOR_SEPARATE_PROCESSOR");
   assert.equal(result.transferInitiated, false);
 });
-
 
 test("rejects malformed or empty funding and review timestamps", () => {
   const invalidFundingDate = evaluateCampaignPayout({
@@ -132,7 +142,6 @@ test("rejects malformed or empty funding and review timestamps", () => {
     assert.equal(result.transferInitiated, false);
   }
 });
-
 
 test("rejects impossible calendar dates and out-of-range clock or timezone fields", () => {
   const invalidValues = [
