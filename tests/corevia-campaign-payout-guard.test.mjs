@@ -98,6 +98,30 @@ test("blocks a contributor from reviewing their own delivery", () => {
   assert.equal(result.transferInitiated, false);
 });
 
+test("blocks contributor self-review when actor identifiers contain case or whitespace differences", () => {
+  const result = evaluateCampaignPayout({
+    ...valid,
+    delivery: { ...valid.delivery, reviewedBy: "  MEMBER-1  " },
+  });
+  assert.equal(result.eligible, false);
+  assert.ok(result.blockers.includes("DELIVERY_REVIEW_NOT_INDEPENDENT"));
+  assert.equal(result.transferInitiated, false);
+});
+
+test("normalizes reviewer identities before enforcing three-person separation", () => {
+  const result = evaluateCampaignPayout({
+    ...valid,
+    delivery: { ...valid.delivery, reviewedBy: "Reviewer@Example.Test" },
+    allocation: {
+      ...valid.allocation,
+      recipientVerifiedBy: " reviewer@example.test ",
+    },
+  });
+  assert.equal(result.eligible, false);
+  assert.ok(result.blockers.includes("SEPARATION_OF_DUTIES_FAILED"));
+  assert.equal(result.transferInitiated, false);
+});
+
 test("blocks wrong payout currency and allocations that are no longer held", () => {
   const wrongCurrency = evaluateCampaignPayout({ ...valid, allocation: { ...valid.allocation, currency: "USD" } });
   const alreadyProcessed = evaluateCampaignPayout({
