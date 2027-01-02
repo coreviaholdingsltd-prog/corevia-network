@@ -1,6 +1,7 @@
 name: Corevia dependency remediation
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - feature/corevia-rise-delivery-payout-guardrails
